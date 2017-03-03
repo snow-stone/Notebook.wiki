@@ -18,9 +18,11 @@ int main () {
   Dummy a;
   //Dummy* b = a; 
                  /* 
-                   error: cannot convert 'Dummy'to 'Dummy*' in initializat: Dummy* b = a;
-		   compiler don't understand what this mean. Even if the left hand side is a pointer variable
-		   and the right hand side is a variable normally with only one adressi (its own adress).
+                   error: cannot convert 'Dummy'to 'Dummy*'. 
+		   Compiler don't understand what "Dummy* b = a ;" mean.
+                   Even if the left hand side is a pointer variable
+		   and the right hand side is a variable normally with only one adress
+                  (its own adress).
 		   You must add explicitly '&'. [syntax]
 	         */
   //Dummy* b = &a; 
