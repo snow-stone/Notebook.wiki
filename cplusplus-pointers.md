@@ -8,6 +8,7 @@ array + k = &array[k]
 *(arry +k) = array[k]
 ```
 Note: normally C and Cpp does not check if the indice is in legal range.
+The following example is tested by g++ version 4.8 : 
 ```cpp
 #include <iostream>
 using namespace std;
