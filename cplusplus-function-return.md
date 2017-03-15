@@ -17,4 +17,5 @@ its reference.
 
 If by reference, the reference of T0_ must be legal and valid **AFTER** the return. 
 Once the return is done. The expression `SomeObject.T0()` will have its value (of a 
-scalarField type _not a scalarField& type !_) then procede to the assignment step.
+scalarField type _not a scalarField& type !_) then procede to the assignment step: the value
+of a scalarField assigns to a scalarField typed variable a.
