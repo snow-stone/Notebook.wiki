@@ -1,4 +1,23 @@
-**Lecture 9**
+**Lecture 7 Object-Oriented Programming (OOP) and Inheritance**
+
+1. Basic ideas  
+   a. Encapsulation : all data is relating to objects and accessing data need its defined _interface_.  
+   b. Inheritance : programming by difference  
+   c. Polymorphism : allowing a value to be one of several types and determining at RUN-TIME which function to call based on its type.  
+
+         1). initialize a Vehicle pointer :  
+             Car c("VANITY", 2003);  
+             Vehicle *vPtr = &c;  
+             vPtr->memberFuntion;  
+         2). pointer->memberFunction whereas object.memberFunction  
+         3). dynamic dispatch : making memberFunction in the father class virual, a father class pointer (Vehicle*) pointing to a child object (Car c) -- **vPtr** will call the child's version of memberFunction.  
+         4). pure virtual function : a member function that has no function body, a function ends with "= 0".  
+             virtual memberFunction() = 0;
+         5). abstract class : making a member function pure virtual makes a class abstract. Note that as there is no implementation of memberFuntion, an abstract class cannot be instantiated.  
+         6). multiple inheritance.  
+
+
+**Lecture 9 Advanced Topics I**
 
 1. Function templates
 2. class templates  
