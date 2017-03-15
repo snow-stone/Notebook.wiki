@@ -9,9 +9,23 @@ array + k = &array[k]
 ```
 Note: normally C and Cpp does not check if the indice is in legal range.
 ```cpp
-int array[10];
-array[-2]=2; // may crashes with memery conflict but the compiler will not
-say -2 is illegal indice.
+#include <iostream>
+using namespace std;
+
+int main(){
+
+     int array[10];
+     array[3] = 4;
+     array[-2] = 2;
+
+     cout << array[3] << endl;
+     cout << array[-2] << endl; 
+                  /* 
+                     may crashes with memory conflict but 
+                     the compiler will not say -2 is illegal
+                     indice.
+                  */
+}
 ```
 
 **Reference and pointer**
