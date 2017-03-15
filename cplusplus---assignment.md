@@ -1,4 +1,4 @@
-``` c++
+``` cpp
 // example on this
 #include <iostream>
 using namespace std;
