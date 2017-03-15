@@ -15,6 +15,6 @@ Return by value or by reference is the way that the `return T0_` in the function
 body passes to the SomeObject.T0(), if this is done by copy (value) or by passing/returning
 its reference.
 
-If by reference, the reference of T0_ must be legal and valid **AFTER **the return. 
+If by reference, the reference of T0_ must be legal and valid **AFTER** the return. 
 Once the return is done. The expression `SomeObject.T0()` will have its value (of a 
 scalarField type _not a scalarField& type !_) then procede to the assignment step.
