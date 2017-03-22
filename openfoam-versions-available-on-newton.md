@@ -15,6 +15,9 @@ LocalInstall-2.3.x (v) compiles SISM, Ok for running the case. Both _Debug_ and 
 OpenFOAM/3.0.0-foss-2016a (v), use Smagorinsky standard, Ok for running the case.  
 OpenFOAM-Extend/4.0-manual (x), need adaptation of the case. Most important thing : in tutorials of pimpleDyMFoam Foam-extend library used in constant/dynamicMeshDict is "libfvMotionSolver.so" where as in OpenFOAM/3.0.0-foss-2016a (v) and LocalInstall-2.3.x (v) it is "libfvMotionSolvers.so". Need to pay attention.  
 
+**Doing NOW**  
+Reproduce the results: Running the post-processing scripts (mapFields, fieldAverage) and paraview plots.
+
 **Towards Cuve de melange Non-newtonian**  
 Step1. Make the moving mesh well set and use the viscoelasticfluidFoam with Smagorinsky std or DNS test of the Cuve case.  
 Step2. Adaptation of the SISM LES model to OpenFOAM-Extend/4.0-manual (x)
