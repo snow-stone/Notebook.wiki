@@ -8,7 +8,7 @@ kEps : k-espilon RAS model
 | thinlong    |     Cuve32sism     |              |                              |  
 | test        |                    | Cuve16dyns   |       Cuve16kespilon         |
 
-Obligations :
+Obligations :  
 0. validate the cases for dyns and kEps and run with 32 cores.   
 1. get post-processing right  
 2. test redistribution to processor* folders  
