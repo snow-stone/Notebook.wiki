@@ -9,9 +9,9 @@ kEps : k-espilon RAS model
 | test        |                    | Cuve16dyns   |       Cuve16kespilon         |
 
 Obligations :  
-0. validate the cases for dyns and kEps and run with 32 cores.   
+0. validate the cases for dyns and kEps [x] and run with 32 cores.   
 1. get post-processing right  
-2. test redistribution to processor* folders  
+2. test redistribution to processor* folders [v] (redistributePar is complicated for 2.3.x. reconstructPar takes time, but... do not delete the data in processors, I can't re-create them from the overall time directory.) 
 3. uniform all the directory naming by Cuve+numberofcoeur+Model(four letters)  
  
 Make things clear :   
