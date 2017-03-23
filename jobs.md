@@ -4,7 +4,7 @@ kEps : k-espilon RAS model
 
 | Queue/Model |     sism            |  dyns        |       kEps                   |  
 | :---        |     :---:           |  :---:       |          ---:                |  
-| thin        |Cuve64(0.2s ~ 24h)   |              |                              |  
+| thin        |Cuve64sism(0.2s ~ 24h)   |              |                              |  
 | thinlong    |Cuve32sism(0.1s ~ 24h)|              |                              |  
 | test        |                     | Cuve16dyns   |       Cuve16keps         |
 
