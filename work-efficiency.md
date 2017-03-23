@@ -14,7 +14,7 @@ $ decomposePar -force -time '4:8' [v]
 ```
 Or after -time we can specifiy time directory like this ':10,20,40:70,1000:'  
 
-For the Cuve case : It takes ~10 min for a 12-processor-case to be decomposed.
+For the Cuve case : It takes ~10 min for a 12-processor-case to be decomposed and ~7 min for 64-processor-case.
 Usage    :  
 ```bash
 #-latestTime does not work
