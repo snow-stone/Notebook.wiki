@@ -19,5 +19,6 @@ Usage    :
 ```bash
 #-latestTime does not work
 $ decomposePar -force -time '0.04'
+$ reconstructPar -time '0.18'
 ```
 
