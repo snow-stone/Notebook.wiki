@@ -9,4 +9,5 @@ kEps : k-espilon RAS model
 | test        |                    | Cuve16dyns   |       Cuve16kespilon         |
 
 1. get post-processing right
-2. uniform all the directory naming by Cuve+numberofcoeur+Model(four letters)   
+2. test redistribution to processor* folders
+3. uniform all the directory naming by Cuve+numberofcoeur+Model(four letters)   
