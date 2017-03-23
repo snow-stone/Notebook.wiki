@@ -2,18 +2,18 @@ sism : shear improved smagorinksy
 dyns : dynamic smagorinsky
 kEps : k-espilon RAS model
 
-| Queue/Model |     sism            |  dyns        |       kEps                   |  
-| :---        |     :---:           |  :---:       |          ---:                |  
-| thin        |Cuve64sism(0.2s ~ 24h)   |              |                              |  
+| Queue/Model |     sism             |  dyns        |       kEps                   |  
+| :---        |     :---:            |  :---:       |          ---:                |  
+| thin        |Cuve64sism(0.2s ~ 24h)|Cuve64dyns    |                              |  
 | thinlong    |Cuve32sism(0.1s ~ 24h)|              |                              |  
-| test        |                     | Cuve16dyns   |       Cuve16kEps         |
+| test        |                      |Cuve16dyns    |       Cuve16kEps         |
 
 Obligations :  
-0. validate the cases for dyns and kEps [x] and run with 32 cores.  
+0. validate the cases for dyns [v] and kEps [x] and run with 64 cores.  
 1. get post-processing right  
-2. test redistribution to processor* folders [v] (redistributePar is complicated for 2.3.x. reconstructPar takes time, but... do not delete the data in processors, I can't re-create them from the overall time directory.) 
-3. uniform all the directory naming by Cuve+numberofcoeur+Model(four letters)
-4. decomposePar the last time directory in order to continue a case run.    
+
+3. [v] uniform all the directory naming by Cuve+numberofcoeur+Model(four letters)
+4. [v] decomposePar the last time directory in order to continue a case run.    
  
 Make things clear :   
 1. make a point of parabolicForcedInletFvPatchVectorField (including scalarField is not a List<scalar>)  
