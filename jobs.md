@@ -6,7 +6,7 @@ kEps : k-espilon RAS model
 | :---        |     :---:           |  :---:       |          ---:                |  
 | thin        |Cuve64sism(0.2s ~ 24h)   |              |                              |  
 | thinlong    |Cuve32sism(0.1s ~ 24h)|              |                              |  
-| test        |                     | Cuve16dyns   |       Cuve16keps         |
+| test        |                     | Cuve16dyns   |       Cuve16kEps         |
 
 Obligations :  
 0. validate the cases for dyns and kEps [x] and run with 32 cores.  
