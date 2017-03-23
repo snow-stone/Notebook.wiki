@@ -2,11 +2,11 @@ sism : shear improved smagorinksy
 dyns : dynamic smagorinsky
 kEps : k-espilon RAS model
 
-| Queue/Model |     sism           |  dyns        |       kEps                   |  
-| :---        |     :---:          |  :---:       |          ---:                |  
-| thin        |     Cuve64         |              |                              |  
-| thinlong    |     Cuve32sism     |              |                              |  
-| test        |                    | Cuve16dyns   |       Cuve16kespilon         |
+| Queue/Model |     sism            |  dyns        |       kEps                   |  
+| :---        |     :---:           |  :---:       |          ---:                |  
+| thin        |Cuve64(0.2s ~ 24h)   |              |                              |  
+| thinlong    |Cuve32sism(0.1s ~ 24h)|              |                              |  
+| test        |                     | Cuve16dyns   |       Cuve16keps         |
 
 Obligations :  
 0. validate the cases for dyns and kEps [x] and run with 32 cores.  
