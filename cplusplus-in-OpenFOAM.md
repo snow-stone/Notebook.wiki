@@ -68,5 +68,5 @@ The Zero in parenthese is defined (eclipse finds it way to) zero.H
 static const zero Zero;
 ```
 _Details_: in the call above vsType(Zero), it is not vsType(Foam::Zero), Maybe it's not necessary.  
-_Conclusion_: vsType(Zero) is not a Car(data for initialization), it merely use Zero (a constructor other than data) as the Vector's constructor. But a constructor in parenthese. Maybe because it's static??
+**_Conclusion_**: vsType(Zero) is not a Car(data for initialization), it merely use Zero (a constructor other than data) as the Vector's constructor. But a constructor in parenthese. Maybe because it's static??
 
