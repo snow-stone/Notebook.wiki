@@ -27,6 +27,9 @@
    d. defaut values can be set to template parameters _defautValueTemplate.C_. Inheriting from a parametrized template is tricky _defautValueTemplate1.C_ : OpenFOAM class _VectorSpace_  
 
 3. STL : Standard Template Library  
+   a. Containers are lists, maps, queues, sets, stacks and vectors.  
+   b. Operations includes sequence operation, sorts, searches, merges, heap operations and min/max operatins.  
+   c. Most of containers provide iterators.  
 4. Operator overloading. _operatorOverloading.C_  
    a. list of overloadable operators.
 
