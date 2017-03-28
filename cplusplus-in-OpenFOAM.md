@@ -25,7 +25,48 @@ Class Vector
 // some lines
 // then begins the constructors declaration, the inlined constructors
       inline Vector();
+// more inlined constructors
+// some other lines
 
-
+// outside the class declaration
+#include "VectorI.H"  // do the implementation of all inlined functions in "vectorI.H".
 ```
-  
+
+**Examples: Class Vector**
+Vector is father class of vector(vector of scalar), labelVector, floatVector, complexVector.  
+In folder vector: vector.H contains typedef
+```cpp
+typedef Vector<scalar> vector;
+```
+And in vector.C contains static members' initialization (static members need absolutely initialization and must be outside the declaration, maybe this is why they made vector.C outside the vector.H). Take a closer look at these members (inherited from VectorSpace, didn't see initialization at level VectorSpace though...), we see something like
+```cpp
+const Foam::vector Foam::vector::vsType::one(vector::uniform(1));
+//    type         namespace::vector::vsType::one(vector::uniform(1));
+//                            class name defined in vector.H     
+//                                    vsType is defined in VectorSpace, inherited (as a member) by Vector thus vector
+//                                            one is a function of father class
+//                                                wait a minite, why referering back to vector....?? Except that uniform is recongnizable by vector
+```
+Here the vsType is defined by typedef so it's a type or class, but it is at the same time member of father class, so we can do things like : 
+```cpp
+vector::vsType::one
+// son class :: father class :: father class methods. I think this is what this means.
+```
+Go back to Class Vector. In file VectorI.H
+```cpp
+template<class Cmpt>
+inline Foam::Vector<Cmpt>::Vector(const Foam::zero)
+:
+    Vector::vsType(Zero)
+{}
+```
+This may be confusing, there seems to be an excess use of word "Vector". But remember Vector<Cmpt> is declared as class template so if we say Class Vector we mean Class Vector<Cmpt>. And this is outside the class delcaration, we must have the **complete naming** of the class then name of function (here, Vector is a constructor, which will bear the same name "Vector", but remember it is still a templated constructor). And this templated constructor defines itself by using vsType(Zero). Hope this is a Car(data for initialization) expression.  
+The Zero in parenthese is defined (eclipse finds it way to) zero.H
+```cpp
+// Attention, this is outside declaration class zero, so Global in the meanning of namespace Foam
+// Global zero
+static const zero Zero;
+```
+_Details_: in the call above vsType(Zero), it is not vsType(Foam::Zero), Maybe it's not necessary.  
+_Conclusion_: vsType(Zero) is not a Car(data for initialization), it merely use Zero (a constructor other than data) as the Vector's constructor. But a constructor in parenthese. Maybe because it's static??
+
