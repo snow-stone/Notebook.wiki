@@ -15,7 +15,7 @@ void checkword(const string& s){...}
 **Inline:**  
 When compiling, inlined functions will be, in the form of part of the executable, at the place of the function call so that at execuation the program need not to search for this function. This increases the size of executable but reduce the memory required.  
 **Includes:**  
-Normally, Class.cpp or Class.C will include Class.H. But it seems in OpenFOAM, .H includes also .C.  
+Normally, .cpp or .C will include .H. But it seems in OpenFOAM, .H includes also .C.  
 **Inline and includes:**  
 Take Vector.H (openFOAM-4.0) as exemple
 ```cpp
