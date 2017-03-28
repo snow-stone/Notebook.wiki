@@ -72,6 +72,7 @@ _Details_: in the call above vsType(Zero), it is not vsType(Foam::Zero), Maybe i
 
 This is a CarObject(data for initilization)   
 **A primitive class template instantiation example:**  
+[cplusplus.com](http://www.cplusplus.com/doc/tutorial/templates/)
 ```cpp
 template <class T>
 class mypair {
