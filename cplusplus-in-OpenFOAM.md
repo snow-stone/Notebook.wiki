@@ -68,5 +68,23 @@ The Zero in parenthese is defined (eclipse finds it way to) zero.H
 static const zero Zero;
 ```
 _Details_: in the call above vsType(Zero), it is not vsType(Foam::Zero), Maybe it's not necessary.  
-**_Conclusion_**: vsType(Zero) is not a Car(data for initialization), it merely use Zero (a constructor other than data) as the Vector's constructor. But a constructor in parenthese. Maybe because it's static??
+**_Conclusion_**: vsType(Zero) is not a CarObject(data for initialization), it merely use Zero (a constructor other than data) as the Vector's constructor. But a constructor in parenthese. Maybe because it's static??
+
+This is a CarObject(data for initilization)   
+**A primitive class template instantiation example:**  
+```cpp
+template <class T>
+class mypair {
+    T values [2];
+  public:
+    mypair (T first, T second)
+    {
+      values[0]=first; values[1]=second;
+    }
+};
+// Object initialization
+mypair<int> myobject (115, 36);
+mypair<double> myfloats (3.0, 2.18);
+```
+**Conclusion**: this is an object instantiation and initialization whereas above is not. _**Need to see implementation of constructors.**_
 
