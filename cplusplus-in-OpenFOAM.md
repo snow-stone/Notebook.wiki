@@ -68,6 +68,27 @@ The Zero in parenthese is defined (eclipse finds it way to) zero.H
 static const zero Zero;
 ```
 _Details_: in the call above vsType(Zero), it is not vsType(Foam::Zero), Maybe it's not necessary.  
+Apart from this, we need to pay very attention to the inheritage relationship : the class VectorSpace is not exactly the same at all places because:
+```cpp
+// VectorSpace.H
+template<class Form, class Cmpt, direction Ncmpts>
+class VectorSpace
+{
+public:
+// some lines
+
+    //- VectorSpace type
+    typedef VectorSpace<Form, Cmpt, Ncmpts> vsType;
+
+// Vector.H
+template<class Cmpt>
+class Vector
+:
+    public VectorSpace<Vector<Cmpt>, Cmpt, 3>
+{...}
+```
+The `Form` in the general template is replcaced by `Vector<Cmpt>` and `Ncmpts` by `3`. So the `vsType` may already changes in the scope of Vector. Its equivalence may be `VectorSpace<Vector<Cmpt>, Cmpt, 3>`. We at abstraction (here more of replacement of arguments) level.
+
 **_Conclusion_**: vsType(Zero) is not a CarObject(data for initialization), it merely use Zero (a constructor other than data) as the Vector's constructor. But a constructor in parenthese. Maybe because it's static??
 
 This is a CarObject(data for initilization)   
@@ -87,5 +108,5 @@ class mypair {
 mypair<int> myobject (115, 36);
 mypair<double> myfloats (3.0, 2.18);
 ```
-**Conclusion**: this is an object instantiation and initialization whereas above is not. _**Need to see implementation of constructors.**_
+**Conclusion**: this is an object instantiation and initialization whereas above is not (nothing objects, we are at level of class templates and more specifically its constructor). _**Need to see implementation of constructors.**_
 
