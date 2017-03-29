@@ -6,3 +6,8 @@
 [autoPtr](https://github.com/snow-stone/Notebook/wiki/autoPtr-in-OpenFOAM)
 4. operator return
 [operator return](https://github.com/snow-stone/Notebook/wiki/cplusplus-return)
+5. How do you choose between versions, like OpenFOAM-4.x and OpenFOAM-1606+ (Foam+) ?  
+Tobi has an answer refering to the C++11 standard for which 4.x respects but not for 1606+.
+[cfd-forum](https://www.cfd-online.com/Forums/openfoam/174109-what-differences-between-openfoam-4-0-openfoam-v1606.html)  
+But, what is c++11 standard?  
+[c++11](http://stackoverflow.com/questions/10363646/compiling-c11-with-g)
