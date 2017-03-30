@@ -8,7 +8,7 @@ Mesh :
 2. gmesh
 3. Salome
 4. Ansys
-5. Pointwise
+5. Pointwise V17.3R5
 6. SnappyHexMesh (too tricky to get the right *.stl. What do I mean the right *.stl? The files provided by David Mas has also differenct blocks/parts of the surface geometry: In the case of T, it's COND (wall), A, B, C (three entries/exits). I tried freecad and salome. Cannot do. Neither pointwise. Found almost nothing on internet for this *.stl file decomposition. Martin's software cannot do either. He can name it but when exporting as *.stl cannot do. 
 David Mas has quick response : Visual-CFD can do this...)
 7. simflow
@@ -24,6 +24,7 @@ David Mas has quick response : Visual-CFD can do this...)
 
 **Compilation mess**  
 1. OpenFOAM ThirdParty swak4Foam (more or less managed to do: precompiled, local install, Debug build)
+2. Foam-extend (not yet succeed)
 2. MPI library : MPI_intel & traceAnalyser, OpenMPI, Mpich & MPE & jumpshot (Sure on the libary compiling and setting, not sure on visualization tools)
 
 **IDE**  
