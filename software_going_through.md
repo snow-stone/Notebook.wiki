@@ -13,6 +13,7 @@ Mesh :
 David Mas has quick response : Visual-CFD can do this...)
 7. simflow
 8. Visual-CFD (future)
+9. Fluent (tried with very simple settings on tetraedre mesh, diverges. Bad quality)
 
 **Processing part**  
 1. OpenFOAM
