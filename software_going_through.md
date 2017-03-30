@@ -1,5 +1,5 @@
 **Preprocessing part**  
-CAO : 
+CAO :  
 0. freecad (some trouble with conge)
 1. dependant of Martin Buisson (he create the *.igs)
 
@@ -15,17 +15,18 @@ David Mas has quick response : Visual-CFD can do this...)
 7. Visual-CFD (future)
 
 **Processing part**  
-0. OpenFOAM
-1. simflow (snappyHexMesh get some errors, need to retry)
-2. Fluent (Vigon has fluent case, can run at the salle d'information I11 a cote.)
+1. OpenFOAM
+2. simflow (snappyHexMesh get some errors, need to retry)
+3. Fluent (Vigon has fluent case, can run at the salle d'information I11 a cote.)
 
 **post-processing**
-0. paraview (higher version 5+ can read no-reconstrutPar case !! Try)
+1. paraview (higher version 5+ can read no-reconstrutPar case !! Try)
 
 **Compilation mess**  
-0. OpenFOAM ThirdParty swak4Foam 
-1. MPI_intel & traceAnalyser
-2. OpenMPI
-3. Mpich & MPE & jumpshot
+1. OpenFOAM ThirdParty swak4Foam (more or less managed to do)
+2. MPI_intel & traceAnalyser
+3. OpenMPI
+4. Mpich & MPE & jumpshot
 
-
+**IDE**  
+1. Eclipse (both on windows and linux)
