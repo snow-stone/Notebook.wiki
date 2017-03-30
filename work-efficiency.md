@@ -122,3 +122,13 @@ openjdk version "1.8.0_111"
 OpenJDK Runtime Environment (build 1.8.0_111-8u111-b14-3~14.04.1-b14)
 OpenJDK 64-Bit Server VM (build 25.111-b14, mixed mode)
 ```
+
+**Using eclipse**  
+Eclipse on windows:  
+1. Download the latest gcc version from [equation](http://www.equation.com/servlet/equation.cmd?fa=fortran) and run as administrator, change the path to C:\MinGW (meaning *Minimalist GNU for windows*). May need to logout and login.
+2. Download JRE 8 (if eclipse neon.1) from oracle
+3. Download the eclipse package from [ptp_neon](http://download.eclipse.org/tools/ptp/updates/neon/), no need to install, just extract and run the application. Wo... JRE not set?
+4. Put the JRE at the right place (inside eclipse) as the error reported.  
+5. Run application again and creat project choosing *MinGW GCC* appears as tool chain
+Functionality:  
+Zoom - ctrl shift + 
