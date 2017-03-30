@@ -23,7 +23,7 @@ David Mas has quick response : Visual-CFD can do this...)
 1. paraview (higher version 5+ can read no-reconstrutPar case !! Try)
 
 **Compilation mess**  
-1. OpenFOAM ThirdParty swak4Foam (more or less managed to do)
+1. OpenFOAM ThirdParty swak4Foam (more or less managed to do: precompiled, local install, Debug build)
 2. MPI library : MPI_intel & traceAnalyser, OpenMPI, Mpich & MPE & jumpshot (Sure on the libary compiling and setting, not sure on visualization tools)
 
 **IDE**  
