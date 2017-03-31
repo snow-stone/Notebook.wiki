@@ -21,7 +21,7 @@ David Mas has quick response : Visual-CFD can do this...)
 3. Fluent (Vigon has fluent case, can run at the salle d'information I11 a cote.)
 
 **post-processing**
-1. paraview (higher version 5+ can read no-reconstrutPar case !! Try)
+1. paraview (4.4.0 on visu can read no-reconstrutPar case (Case Type: Decomposed Case) !! YES.)
 
 **Compilation mess**  
 1. OpenFOAM ThirdParty swak4Foam (more or less managed to do: precompiled, local install, Debug build)
