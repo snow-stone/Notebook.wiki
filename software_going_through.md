@@ -10,8 +10,8 @@ Mesh :
 4. Ansys
 5. Pointwise V17.3R5
 6. SnappyHexMesh (too tricky to get the right *.stl. What do I mean the right *.stl? The files provided by David Mas has also differenct blocks/parts of the surface geometry: In the case of T, it's COND (wall), A, B, C (three entries/exits). I tried freecad and salome. Cannot do. Neither pointwise. Found almost nothing on internet for this *.stl file decomposition. Martin's software cannot do either. He can name it but when exporting as *.stl cannot do. 
-David Mas has quick response : Visual-CFD can do this...)
-7. simflow
+David Mas has quick response : Visual-CFD can do this...) 
+7. simflow [Stria proposed to try this, but again, *.stl problem. An example of snappyHexMesh, but how did he got the right *.stl?]
 8. Visual-CFD (future)
 9. Fluent (tried with very simple settings on tetraedre mesh, diverges. Bad quality)
 
