@@ -10,7 +10,7 @@ int main(int argc, char* argv[]) {
    return 0; 
 }
 ```
-`argc` is the number of arguments where as `argv` is a character array passed into the main.
+`argc` is the number of arguments where as `argv[i]` is a character array passed into the main (so `argv` is an array of character array).
 ```bash
 $ g++ mainParameters.C
 $ ./a.out
