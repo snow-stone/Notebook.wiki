@@ -17,3 +17,4 @@ But, what is c++11 standard?
 6. Does eclipse take typedef in to consideration? Have a test and erase the doubt from : 
 [typedef cause eclipse to confuse](https://www.cfd-online.com/Forums/openfoam-programming-development/126736-openfoam-2-x-eclipse-kepler.html)
 7. Learn C++ [French web site C++](https://openclassrooms.com/courses/programmez-avec-le-langage-c)
+8. Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/)
