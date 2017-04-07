@@ -14,3 +14,4 @@ But, what is c++11 standard?
 [c++11](http://stackoverflow.com/questions/10363646/compiling-c11-with-g)
 6. Does eclipse take typedef in to consideration? Have a test and erase the doubt from : 
 [typedef cause eclipse to confuse](https://www.cfd-online.com/Forums/openfoam-programming-development/126736-openfoam-2-x-eclipse-kepler.html)
+7. Learn C++ [French web site C++](https://openclassrooms.com/courses/programmez-avec-le-langage-c)
