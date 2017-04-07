@@ -1,3 +1,5 @@
+-2. [find coordinates](https://www.cfd-online.com/Forums/openfoam-meshing-technical/75108-order-points-boundary-patch.html)  
+-1. [RTS and bananas](http://openfoamwiki.net/index.php/OpenFOAM_guide/objectRegistry)  
 0. We had two Smagorinsky Model in OpenFOAM-2.3.x : one for incompressible one for compressible. But in OpenFOAM-3.0, there is only one Smagorinsky. Reduce at least by 2 the number of source files. But **HOW?**  
 1. templated constructor : vector - Vector - VectorSpace  
 [Examples: Class Vector](https://github.com/snow-stone/Notebook/wiki/cplusplus-in-OpenFOAM)  
