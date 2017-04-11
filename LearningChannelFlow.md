@@ -8,7 +8,7 @@ Following the procedure to 3.3 changeDictionary and mapFields.
 3. For the version 3.0.1 that works, map a boundary with cyclic conditions just need half of the boundary names in `mapFieldsDict` meaning that they don't need in the dictionary all the boundaries (#Todo but adding all up is good. To verify!). But mapFields has no longer option `-fields` as did in 2.3.x. So the mapping is done only for **nut p U**.
 4. mapFields' source and target has different meshes, target fields need to be uniform (Ex: to be 0). Non-uniform list are not accepted. [bug fix on version 2.3.x on year 2015](https://bugs.openfoam.org/view.php?id=1495) is not the same problem but indicates the possibility that earlier version may have problems.
 
-**As only 3.x works with mapping. Procede with 3.x.**
+**As only 3.x works with mapping. Procede with 3.x.**  
 **procede with 2.x**
 
 Step 3.4
@@ -16,14 +16,14 @@ Step 3.4
 $ g++ -std=c++11 boxes.C -o boxes // c++11 standard !
 ```
 
-At the end of 3.6
+At the end of 3.6  
 Saying that fieldAverage may not be able to do for volSymmTensorField. #Todo Good example to do write a template! Try 4.x first.
 
-Step 3.7
-Some diffence on `fvSolution` **3.x**
+Step 3.7  
+Some diffence on `fvSolution` **3.x**  
 little diffence on `fvSolution` **2.x**
 
-Step 3.10
+Step 3.10  
 There's no `oneEqEddy` LESModel for 3.x as did in 2.x. Choose `kEqn` instead.
 ```bash
 --> FOAM FATAL ERROR:
@@ -44,5 +44,5 @@ dynamicLagrangian
 kEqn
 )
 ```
-There's no `pressureGradientExplicitSource` neither... **3.x**
+There's no `pressureGradientExplicitSource` neither... **3.x**  
 dictionary error of DarcyForchHeimer. **2.x**
