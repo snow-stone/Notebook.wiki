@@ -50,3 +50,6 @@ kEqn
 There's no `pressureGradientExplicitSource` neither... **3.x**  
 dictionary error of DarcyForchHeimer => fixed; maybe the difference between version 2.2.x and 2.3.x .
 run the case with standard pimpleFoam, figuring that flow is zero everywhere => make U internalField (1 0 0) at folder 0 **2.x**
+
+Results on Newton
+1. suspect in roughChannel case. Imposing Ubar is not done. In log of channel395, there is output "pressure gradient" at each time step.
