@@ -5,6 +5,7 @@ $ rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexcl
 $ mkdir processor{0..11}
 ```
 **vi**
+When editing mulitple files at the same time.
 ```bash
 :bf            # Go to first file.
 :bl            # Go to last file
