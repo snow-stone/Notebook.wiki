@@ -18,3 +18,27 @@ $ git branch
 * (detached from 2606b81)
   master
 ```
+
+```bash
+$ git remote add ss-hello https://github.com/snow-stone/hello-world
+$ git fetch ss-hello
+# after this I didn't see any files in the repository hello-world
+```
+
+Git 又是怎么知道当前在哪一个分支上呢？ 也很简单，它有一个名为 HEAD 的特殊指针是一个指针，指向当前所在的本地分支（译注：将 HEAD 想象为当前分支的别名）
+如果在当前分支下加入一个新分支：
+```bash
+$ git branch testing # 在当前分支HEAD=2606b81上建立新分支testing
+$ git status
+HEAD detached from 2606b81
+nothing to commit, working directory clean
+$ git log --oneline --decorate # 当前分支所指对象 --decorate
+c16854b (HEAD, testing) add 3rd linel
+1811399 mv helloWorld.C helloWorld.cpp
+1b68122 rm haha.text
+2fe707c haha.text
+2606b81 add text to project.tex
+95be73c first deposit
+```
+
+`git log --oneline --decorate --graph --all` 会输出你的提交历史、各个分支的指向以及项目的分支分叉情况。
