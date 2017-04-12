@@ -1,5 +1,7 @@
 May need no more sample the surface. Neither using the functionObject (which didn't produce even the repository test/Cuve_LMFA-SISM.Opt.smalldT) nor using paraview to do this.
 
+some pages on cfd-forum may be useful.
+
 Since the rotating domain is actually within r*=0.467 :
 0. Use paraview to do the plot over line 
 1. sample first the static domain at r*=0.6 for one time step
