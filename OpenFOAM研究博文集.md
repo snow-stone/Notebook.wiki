@@ -26,7 +26,7 @@ fvMatrix类里面还有重要变量psi_存储当前object的地址，以防将`f
         //  Converted into a non-const reference at the point of solution.
         const GeometricField<Type, fvPatchField, volMesh>& psi_;
 ```
-ClassName类中有static int debug
+ClassName类中定义有static int debug
 
 5. OpenFOAM 中雷诺时均湍流求解器turbFoam 使用  
 RASProperties里面：
