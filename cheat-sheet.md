@@ -19,4 +19,10 @@ When editing mulitple files at the same time.
 **matlab**  
 To run script : `$ run matlabScript.m`  
 Start matlab without desktop `matlab -nodesktop`. In this mode `plot` is supported and figures appear in a small new window. `matlab -nodesktop -nojvm` will lose any graphic support since java virtual machine is down. Not even the `save image` funcionality.
- 
+
+**Python**  
+```python
+import pylab        # names in this namespace must be preceded by pylab to be recognized (like std::cout)
+import pylab as plt # same as above just an alias
+from pylab import * # names that is in pylab namespace need no longer preceded by pylab or its alias: pylab.figure/plt.figure => figure (just like "using namespace pylab")
+``` 
