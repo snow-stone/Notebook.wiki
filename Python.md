@@ -7,6 +7,16 @@
 6. buffer : Buffer objects are not directly supported by Python syntax, but can be created by calling the built-in function buffer()
 7. xrange : similar to buffers in that there is no specific syntax to create them, but they are created using the xrange() function
 
+**Operators on list**  
+```python
+>>> myList = ["The", "earth", "revolves", "around", "sun"] # initialize a list with double quotes
+>>> myList
+ ['The', 'earth', 'revolves', 'around', 'sun'] # output are single quoted
+>>> myList = myList + ["sure"]  # need a list to perform operator+ on list objects
+>>> myList
+ ['The', 'earth', 'revolves', 'around', 'sun', 'sure'] # list + list = list
+```
+
 **Sequence Types** -- dict  
 A mapping object maps hashable values to arbitrary objects. Mappings are mutable objects (in c++ there are also mutable objects, what are they?). There is currently **only one** standard mapping type, the dictionary.  
 Dictionaries can be created by placing a comma-separated list of key: value pairs within braces, for example: {'jack': 4098, 'sjoerd': 4127} or {4098: 'jack', 4127: 'sjoerd'}, or by the dict constructor.
