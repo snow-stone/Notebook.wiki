@@ -16,3 +16,7 @@ When editing mulitple files at the same time.
 :bp            # Go to previous file.
 :bw            # Close file.
 ```
+**matlab**  
+To run script : `$ run matlabScript.m`  
+Start matlab without desktop `matlab -nodesktop`. In this mode `plot` is supported and figures appear in a small new window. `matlab -nodesktop -nojvm` will lose any graphic support since java virtual machine is down. Not even the `save image` funcionality.
+ 
