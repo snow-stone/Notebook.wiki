@@ -9,6 +9,8 @@ $ sort slice00.csv -n -t "," -k 22 -k 23 -o output # sort file *.csv by colon 22
 $ find . -type d | grep "2.3625" # find directories in . and grep the str (**fast**)
 $ find . -type d -name '2.365' -print # (**slower**) but only will not produce results of sub directory of '2.365' as the previous one did.
 
+$ find . -maxdepth 1 -type d -print| wc -l # counts for the number of directories including it self so the number of directories are 7 this returns 8. But this also counts the hidden directories prefixed by '.'
+
 ```
 **Ubuntu**  
 pdf : evince
