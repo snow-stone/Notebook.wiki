@@ -10,6 +10,10 @@ $ find . -type d | grep "2.3625" # find directories in . and grep the str (**fas
 $ find . -type d -name '2.365' -print # (**slower**) but only will not produce results of sub directory of '2.365' as the previous one did.
 
 ```
+**Ubuntu**  
+pdf : evince
+png : eog (eye of gnome)
+
 **vi**
 When editing mulitple files at the same time.
 ```bash
