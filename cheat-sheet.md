@@ -4,7 +4,10 @@ $ rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexcl
 
 $ mkdir processor{0..11}
 
-sort slice00.csv -n -t "," -k 22 -k 23 -o output # sort file *.csv by colon 22 then by colon 23
+$ sort slice00.csv -n -t "," -k 22 -k 23 -o output # sort file *.csv by colon 22 then by colon 23
+
+$ find . -type d | grep "2.3625" # find directories in . and grep the str (**fast**)
+$ find . -type d -name '2.365' -print # (**slower**) but only will not produce results of sub directory of '2.365' as the previous one did.
 
 ```
 **vi**
