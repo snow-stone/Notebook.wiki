@@ -1,0 +1,164 @@
+## function main(int argc, char* argv[])
+C++ can accept command-line arguments by passing it to main parameters:  
+```cpp
+#include <iostream> 
+using namespace std;
+
+int main(int argc, char* argv[]) { 
+   cout << "argc = " << argc << endl; 
+   for(int i = 0; i < argc; i++) 
+      cout << "argv[" << i << "] = " << argv[i] << endl; 
+   return 0; 
+}
+```
+`argc` is the number of arguments where as `argv[i]` is a character array passed into the main (so `argv` is an array of character array).
+```bash
+$ g++ mainParameters.C
+$ ./a.out
+argc = 1
+argv[0] = ./a.out
+$ ./c++/a.out
+argc = 1
+argv[0] = ./c++/a.out
+$ ./a.out -n -option
+argc = 3
+argv[0] = ./a.out
+argv[1] = -n
+argv[2] = -option
+
+```
+`argv[0]` is always the path to the executable. And `char* argv[]` can also be written as `char** argv`. You can convert `argv[i]` to other types by using functions in `<cstdlib>` : `atoi( ), atol( ), atof( ) etc`. [ascii to int, ascii to long, ascii to double]. see more [Parse Command Line](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/CommandLineArguments.html)
+
+## Return
+### Function return:
+functions can return by value or reference: 
+
+```cpp
+
+  175             scalarField& T0()
+  176             {
+  177                 return T0_;
+  178             }
+
+```
+
+returning by reference does not mean that assignment `scalarField a = SomeObject.T0()`
+will be interpreted as `scalarField object = scalarField&`. In fact **NOT AT ALL**!
+Return by value or by reference is the way that the `return T0_` in the function
+body passes to the SomeObject.T0(), if this is done by copy (value) or by passing/returning
+its reference.
+
+If by reference, the reference of T0_ must be legal and valid **AFTER** the return. 
+Once the return is done. The expression `SomeObject.T0()` will have its value (of a 
+scalarField type _not a scalarField& type !_) then procede to the assignment step: the value
+of a scalarField assigns to a scalarField typed variable a.
+
+### Operator return:
+cplusplus.com class(II)  
+it is also frequently used in operator= member functions that return objects by reference. Following with the examples on cartesian vector seen before, its operator= function could have been defined as
+```cpp
+CVector& CVector::operator= (const CVector& param)
+{
+  x=param.x;
+  y=param.y;
+  return *this;
+}
+```
+I suppose operator is the same logic as function. Operator returns a CVector Object but the way it returns (from inside to ouside the operator) is by reference.
+
+## assignment (always by value. Pointers? Value of the pointer!)
+``` cpp
+// example on keyword this
+#include <iostream>
+using namespace std;
+
+class Dummy {
+  public:
+    bool isitme (Dummy& param);
+};
+
+bool Dummy::isitme (Dummy& param)
+{
+  if (&param == this) return true;
+  else return false;
+}
+
+int main () {
+  Dummy a;
+  //Dummy* b = a; 
+                 /* 
+                   error: cannot convert 'Dummy'to 'Dummy*': 
+		   Compiler don't understand "Dummy* b = a ;".
+                   Even if the left hand side is a pointer variable
+		   and the right hand side is a variable normally 
+                   with only one adress (its own adress).
+		   [syntax] You must add explicitly '&'. 
+	         */
+  //Dummy* b = &a; 
+	         /*
+		    this one is good. Pointers must be initialized 
+                    with explicite adress '&' of something; [syntax]
+		    the value of the right hand side &a (adress of a) 
+                    is the adress of a (this evaluation do not require
+                    any "Type" information, it is the absolute adress
+                    of a. Whether it is assignable to b is another 
+                    question and void typed pointer will be able to but
+                    it is dangerous to use void typed pointer).
+	         */
+  //Dummy* b = new Dummy; 
+		 /* 
+		    At right hand side, "new" returns a pointer 
+                    (variablewhose value is the adress of new instance 
+                    of class Dummy) ; and '=' is a value assignement: 
+                    both sides are pointers. Assigning by value of pointers
+                    is assigning by adress. And there will be two pointer
+                    pointing at the same adress if assignment is well done:
+                    "new Dummy" and b. (the first one will be no longer
+                    useful though, because when we do another "new Dummy" it
+                    will be pointing another adress). Pratically new is used
+                    for dynamically allocating memory. Need to "delete" after
+                    use and "delete" is operator that erase a pointer variable.
+		 */
+  Dummy& b = a; 
+		  /* 
+		    [syntax] accepting reference at the left hand side with &, 
+                    no need to add at right hand side the '&'. In this case b 
+                    is the same instance as a, looks like something pointer. 
+                    But b is no pointer (its value is not an adress). a and b 
+                    are two names that compiler understands and they are names 
+                    of one instance actually.
+
+                    Similarity in functions :
+		    Functions that transfer references is then defined 
+                    (and declared) using explicitly '&'. When using the function, 
+                    calls are always without '&' : when passing a variable into 
+                    the function say f(a, b) and suppose in the delcaration we 
+                    have f(&x, &y). As assignement (or pass) is always done by 
+                    value. What takes place with this pass, only the pass, before
+                    the function body ?
+                    Here it is :
+				&x = a;
+				&y = b;
+		    Compiler do this because it understands already "&x = a;" 
+		    and someone has programmed the compiler so that the call 
+                    f(a,b) is equivalent to f(&x = a, &y = b). 
+		  */
+
+  if ( b->isitme(a) )
+    cout << "yes, &a is b\n";
+  return 0;
+}
+```
+
+## static members
+cplusplus.com class(II) static members  
+static member must be intilized outside the class to avoid mulitple definition.  
+code available
+Objective : to explain `vsType(Zero)` where Zero is static in **page** cplusplus in OpenFOAM **Examples: Class Vector**  
+
+inheritage - constructor - static  
+[cplusplus](http://www.cplusplus.com/doc/tutorial/templates/)
+Ex work/c++/static/staticFieldsInherited.C
+Static members can be taken as "class members" because every objects of the same class share the same static member. Whereas non-static members are "object members" because each object posses its own non-static member.
+
+If father class is abstract (cannot be instantiated), its derived classes objects will or will not call the father constructor (if there is no override of constructor in child classes)?
