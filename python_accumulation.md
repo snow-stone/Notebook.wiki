@@ -1,3 +1,4 @@
+# basic types
 **Sequence Types** — str, unicode, list, tuple, bytearray, buffer, xrange  
 1. str : string, written in single or double quotes
 2. unicode : unicode string, much like string
@@ -20,3 +21,12 @@
 **Sequence Types** -- dict  
 A mapping object maps hashable values to arbitrary objects. Mappings are mutable objects (in c++ there are also mutable objects, what are they?). There is currently **only one** standard mapping type, the dictionary.  
 Dictionaries can be created by placing a comma-separated list of key: value pairs within braces, for example: {'jack': 4098, 'sjoerd': 4127} or {4098: 'jack', 4127: 'sjoerd'}, or by the dict constructor.
+
+# matplotlib
+## sources
+Resources from [Nicolas P. Rougier](http://www.labri.fr/perso/nrougier/teaching/matplotlib/)
+
+No module named basemap  
+solved by `$ conda install basemap`
+
+Plot csv data with mask [basic-plotting-in-python](http://research.endlessfernweh.com/basic-plotting-in-python/)
