@@ -1,8 +1,9 @@
-## prevent win10 from auto-updating only via WIFI-control. Not valid for wired-Ethernet connections
+## prevent win10 from auto-updating 
+### only via WIFI-control. Not valid for wired-Ethernet connections
 network settings - wifi - manage known networks - choose one - properties - **set as metered connection**
-### How to know my win10 version?
-at start "about your PC"  
-if you are win10 PRO or higher : settings - update & security - windows update - Advanced options - defer updates
+### if you are win10 PRO or higher - defer the update !
+How to know my win10 version? at start "about your PC"  
+settings - update & security - windows update - Advanced options - defer updates
 
 ## BASH
 ```bash
