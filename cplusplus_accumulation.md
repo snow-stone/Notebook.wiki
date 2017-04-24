@@ -1,3 +1,7 @@
+## sources
+Learn C++ [French web site C++](https://openclassrooms.com/courses/programmez-avec-le-langage-c)  
+Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/)
+
 ## function main(int argc, char* argv[])
 C++ can accept command-line arguments by passing it to main parameters:  
 ```cpp
