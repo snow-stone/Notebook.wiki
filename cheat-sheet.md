@@ -1,4 +1,10 @@
-**BASH**
+## prevent win10 from auto-updating only via WIFI-control. Not valid for wired-Ethernet connections
+network settings - wifi - manage known networks - choose one - properties - **set as metered connection**
+### How to know my win10 version?
+at start "about your PC"  
+if you are win10 PRO or higher : settings - update & security - windows update - Advanced options - defer updates
+
+## BASH
 ```bash
 $ rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
 
@@ -12,7 +18,7 @@ $ find . -type d -name '2.365' -print # (**slower**) but only will not produce r
 $ find . -maxdepth 1 -type d -print| wc -l # counts for the number of directories including it self so the number of directories are 7 this returns 8. But this also counts the hidden directories prefixed by '.'
 
 ```
-**Ubuntu**  
+## Ubuntu  
 pdf : evince
 png : eog (eye of gnome)
 
@@ -25,11 +31,11 @@ When editing mulitple files at the same time.
 :bp            # Go to previous file.
 :bw            # Close file.
 ```
-**matlab**  
+## matlab  
 To run script : `$ run matlabScript.m`  
 Start matlab without desktop `matlab -nodesktop`. In this mode `plot` is supported and figures appear in a small new window. `matlab -nodesktop -nojvm` will lose any graphic support since java virtual machine is down. Not even the `save image` funcionality.
 
-**Python**  
+## Python
 ```python
 import pylab        # names in this namespace must be preceded by pylab to be recognized (like std::cout)
 import pylab as plt # same as above just an alias
