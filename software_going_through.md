@@ -30,3 +30,7 @@ David Mas has quick response : Visual-CFD can do this...)
 
 **IDE**  
 1. Eclipse ptp neon.1 (both on windows and linux)
+
+
+**Maybe Mesh**
+enGrid [enGrid *.stl](https://github.com/enGits/engrid/wiki/Complete-Mesh-for-a-damper-in-a-duct-%28starting-from-an-STL-geometry%29)
