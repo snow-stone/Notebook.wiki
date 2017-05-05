@@ -10,3 +10,7 @@ scilab
 ### Payants (1D 2D)
 excel
 kaleidag
+
+### visualisation couplage avec le code du calcul (catalyst du paraview) : pas necessaire pour le moment.
+
+### palette on matplotlib [choosing colormaps](https://matplotlib.org/users/colormaps.html)
