@@ -6,10 +6,10 @@ Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/co
 use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library : `gcc *.C -lstdc++`. "cout" is one of the function in c++ standard library. It may not be recognized using `gcc *.C`.
 
 ## template
-Two phases are proceeded when a compiler sees a template [compiler & template](https://stackoverflow.com/questions/4643074/why-do-i-have-to-access-template-base-class-members-through-the-this-pointer) 
-### phase1 : figure out the template without knowing the template parameter `T` before any instantiation. 
+Two phases (at least) are proceeded when a compiler sees a template (two phase lookup) [compiler & template](https://stackoverflow.com/questions/4643074/why-do-i-have-to-access-template-base-class-members-through-the-this-pointer) 
+### phase1 : figure out the template without knowing the template parameter `T` before any instantiation (Ex: some obvious syntax error). 
 Now, the standard says that names which aren't dependent on template parameters must be resolvable in phase 1.  If (a name example) A is not a dependent name, it refers to the same thing regardless of type T. So it needs to be defined before the template is defined in order to be found and checked in phase 1. 
-If A is a dependant name say A is of type T or another name T::A, compiler will check the grammar to make sure the template is not ill-formed ,without requring that A must be defined before the template.
+If A is a dependant name say A is of type T or another name T::A, compiler will check the grammar to make sure the template is not ill-formed, without requring that A must be defined before the template.
 ### phase2 : ...
 
 Example to acess member of templated base class by making it dependant name using `this->`
