@@ -3,7 +3,7 @@ Learn C++ [French web site C++](https://openclassrooms.com/courses/programmez-av
 Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/)
 
 ## basics
-use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library `gcc *.C -lstdc++`. So "cout" is one of the function in c++ standard library. 
+use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library : `gcc *.C -lstdc++`. So "cout" is one of the function in c++ standard library. 
 
 ## function main(int argc, char* argv[])
 C++ can accept command-line arguments by passing it to main parameters:  
