@@ -5,6 +5,50 @@ Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/co
 ## basics
 use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library : `gcc *.C -lstdc++`. "cout" is one of the function in c++ standard library. It may not be recognized using `gcc *.C`.
 
+## template
+When a compiler sees a template 
+### phase1 : figure out the template without knowing the template parameter `T` before any instantiation. 
+Now, the standard says that names which aren't dependent on template parameters must be resolvable in phase 1.  If (a name example) A is not a dependent name, it refers to the same thing regardless of type T. So it needs to be defined before the template is defined in order to be found and checked in phase 1. 
+If A is a dependant name say A is of type T or another name T::A, compiler will check the grammar to make sure the template is not ill-formed ,without requring that A must be defined before the template.
+### phase2 : ...
+
+An example to acess member of templated base class by making it dependant name using `this->`
+```cpp
+#include <iostream>
+using namespace std;
+
+template <typename T>
+class base {
+
+  protected:
+	  int x;
+};
+
+template <typename T>
+class derived : public base<T> {
+
+  public:
+	  int f() { return this->x; }
+	  //int f() { return x; }
+	  /*
+	   $ g++ templateInheritance1.C 
+	   templateInheritance1.C: In member function 'int derived<T>::f()':
+	   templateInheritance1.C:16:21: error: 'x' was not declared in this scope
+	       int f() { return x; }
+		                        ^
+	   */
+};
+
+int main() {
+
+    derived<int> d;
+    cout << d.f() << endl;
+
+return 0;
+}
+```
+My note is to access a base protected class (templated) member by using child class function. Need to make the member (which is inherited and to be accessed) a dependant name using `this->`. So `x` (in the following code) is dependant in child class function. In this way `x` will not be required to be *defined*. Well... it is defined in base class, but not enough for compiler.
+
 ## function main(int argc, char* argv[])
 C++ can accept command-line arguments by passing it to main parameters:  
 ```cpp
