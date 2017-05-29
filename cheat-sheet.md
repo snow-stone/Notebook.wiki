@@ -1,3 +1,7 @@
+## easybuild
+`$ eb -S OpenFOAM` will return the matched string.
+`$ eb -D OpenFOAM-2.3.1-foss-2015a.eb` will check the dependency.
+`$ eb -S OpenFOAM-2.3.1-foss-2015a.eb` will lance the build using *.eb file at the robot search directory.
 ## prevent win10 from auto-updating 
 ### only via WIFI-control. Not valid for wired-Ethernet connections
 network settings - wifi - manage known networks - choose one - properties - **set as metered connection**
