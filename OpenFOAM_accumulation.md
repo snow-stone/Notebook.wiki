@@ -9,8 +9,10 @@
 8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation
 
 ## 天天向上
-vim插件可以补充一大部分的openfoam关键词，有两个相关链接： 
-[中文](http://xiaopingqiu.github.io/2015/08/16/vimExtensionOpenFOAM/)和[source code，是那个叫holzmann的家伙的个人网站](https://bitbucket.org/shor-ty/vimextensionopenfoam)
+vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
+[中文](http://xiaopingqiu.github.io/2015/08/16/vimExtensionOpenFOAM/)和[source code，是那个叫holzmann的家伙的个人网站](https://bitbucket.org/shor-ty/vimextensionopenfoam).  
+安装按照源码页就没问题  
+使用：输入关键字的头几个字母，只需要按 ctrl n 或 ctrl p 就会显示出所有候选补全选项。但是，这个插件没有包括所有的 OpenFOAM 关键字，比如标准求解器以及 LES 湍流模型就没有包括。可以通过编辑 ~/.vim/syntax/foam256目录下的相应设置文件进行修改来对其进行扩展。
 
 ## QList
 -2. [find coordinates](https://www.cfd-online.com/Forums/openfoam-meshing-technical/75108-order-points-boundary-patch.html)  
