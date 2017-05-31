@@ -8,6 +8,10 @@
 7. Where to ask questions [stack exchange](http://scicomp.stackexchange.com/) recommended by Zihan
 8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation
 
+## 天天向上
+vim插件可以补充一大部分的openfoam关键词，有两个相关链接： 
+[中文](http://xiaopingqiu.github.io/2015/08/16/vimExtensionOpenFOAM/)和[source code，是那个叫holzmann的家伙的个人网站](https://bitbucket.org/shor-ty/vimextensionopenfoam)
+
 ## QList
 -2. [find coordinates](https://www.cfd-online.com/Forums/openfoam-meshing-technical/75108-order-points-boundary-patch.html)  
 -1. [RTS and bananas](http://openfoamwiki.net/index.php/OpenFOAM_guide/objectRegistry)  
