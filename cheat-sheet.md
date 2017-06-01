@@ -27,6 +27,8 @@ $ find . -type d -name '2.365' -print # (**slower**) but only will not produce r
 
 $ find . -maxdepth 1 -type d -print| wc -l # counts for the number of directories including it self so the number of directories are 7 this returns 8. But this also counts the hidden directories prefixed by '.'
 
+$ find . -type f -name 'plotoverline.*.csv' -delete # find folder/dir matching pattern then delete them.
+
 ```
 ## Ubuntu  
 pdf : evince
