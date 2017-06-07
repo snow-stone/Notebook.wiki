@@ -1,6 +1,19 @@
 ## CentOS yum
 `sudo yum history list` This will give a list of operations with corresponding ID  
-`sudo yum history info $ID` will give detailed info for `$ID`
+`sudo yum history info $ID` will give detailed info for `$ID`  
+if you have done some stupid things, no worries :  
+`$ sudo yum history undo`
+### When lacking a library like below :   
+`$ ./pointwise 
+/home/hluo/bin/Pointwise/PointwiseV18.0R3/linux_x86_64/bin/pointwise: error while loading shared libraries: libXss.so.1: cannot open shared object file: No such file or directory`  
+### How to find the package name which will correspond to the need?  
+`$ yum provides libXss.so.1
+Loaded plugins: fastestmirror, langpacks
+Loading mirror speeds from cached hostfile
+libXScrnSaver-1.2.2-6.1.el7.i686 : X.Org X11 libXss runtime library
+Repo        : base
+Matched from:
+Provides    : libXss.so.1`
 
 ## meld > vimdiff
 `meld OpenFOAM-4.0-foss-2016*` or `meld OpenFOAM-4.0-foss-2016a.eb OpenFOAM-4.0-foss-2016b.eb` will give the comparison bewtween two files with nice graphic.
