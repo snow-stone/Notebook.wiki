@@ -1,3 +1,10 @@
+## CentOS yum
+`sudo yum history list` This will give a list of operations with corresponding ID  
+`sudo yum history info $ID` will give detailed info for `$ID`
+
+## meld > vimdiff
+`meld OpenFOAM-4.0-foss-2016*` or `meld OpenFOAM-4.0-foss-2016a.eb OpenFOAM-4.0-foss-2016b.eb` will give the comparison bewtween two files with nice graphic.
+
 ## easybuild
 `$ eb -S OpenFOAM` will return the matched string.  
 `$ eb -D OpenFOAM-2.3.1-foss-2015a.eb` will check the dependency. If there is error, check the packages and do the same for the dependant package. If still missing packages, create the *.eb missing if it does not exist and do `eb -D`. Until all packages missing have no error output on `eb -D`. At this stage, check the `eb -D OpenFOAM-2.3.1-foss-2015a.eb` and see if it will work.  
