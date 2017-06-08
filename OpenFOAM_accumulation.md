@@ -6,7 +6,21 @@
 4. CFD-china [cfd-china](http://www.cfd-china.com/) [cfd-china-李东岳](http://www.cfd-china.com/user/%E6%9D%8E%E4%B8%9C%E5%B2%B3)
 5. [blog-东岳流体](http://www.dyfluid.com/) [blog-xiaopingqiu](http://xiaopingqiu.github.io/) [blog-WayneWangY](http://blog.sina.com.cn/s/articlelist_2546654082_4_1.html) [blog-Fumiya Nozaki](http://caefn.com/)
 7. Where to ask questions [stack exchange](http://scicomp.stackexchange.com/) recommended by Zihan
-8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation
+8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation  
+
+## FVM 与 网格
+CFD界：网格对FVM计算重要性如何？
+
+Henry：当然网格大小对流体结构的求解是一个关键的因素。网格对LES/DES更加重要，因为在LES/DES中，网格和湍流尺度有关。网格大小、密度、分布应该小心处理。
+
+并且FVM对网格类型非常敏感，因为FVM使用体心或者面心作为高斯积分点。在做局部插值的时候，例如，面心只从相邻网格获取的时候，如果网格比较有序，FVM只是2阶精度。我在算法中提供了高阶多项式插值方法，这种方法在不规则以及混乱的网格也可以提供2阶精度。但是这些方法很耗费计算资源并且不是很稳定。能避免就避免。总之，网格质量和分布是非常重要的。
+
+另外，有关精度的问题，在对立的面中，存在一种误差对消。例如规则的六面体网格要比规则的四面体网格更加精准（CFD界注：六面体存在3个对立的面，四面体没有），虽然俩种网格在使用中心差分的时候都具有2阶精度。但对于混乱的网格，FVM中，多面体网格要比四面体网格更加精准。
+
+所以基本上说，六面体网格是最好的，并且应该尽量避免不规则和混乱的网格。对于复杂几何，OpenFOAM对网格生成有严格的限制。其求解器对大部分网格也可运行收敛。但是网格这个东西，还是尽可能的做成最好吧！
+
+foamyHexMesh的理念很好，它会生成规则的六面体网格，对于一些复杂的几何区域，它会生成多面体而不是四面体（CFD界：不同于snappyHexMesh生成的夹杂楔形的网格）。然而，foamyHexMesh并不是一个资助的项目并且目前也没有人资助。目前这个程序是VERY脆弱的，因此只是一个演示。
+[来源自](https://mp.weixin.qq.com/s/FpcrD7io4JuJp58ILKGbiQ)
 
 ## 天天向上
 vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
