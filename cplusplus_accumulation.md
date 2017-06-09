@@ -8,7 +8,7 @@ use `g++` as compiler instead of `gcc` because gcc will require explicite link t
 ## functions
 Functions can be members of a certain class. In that way calling the function must require `object.method`.  
 Or  
-Functions can, not being member of a certain class, take objects of certain classes as arguments and so can be used as "normal" functions in the main.
+Functions can, not being member of a certain class (declaration outside the class and without `class::`), take objects of certain classes as arguments and so can be used as "normal" functions in the main.
 
 ## polymorphism & virtual functions
 This is also related to class inheritage. A mother class will be general and have some virtually implemented functions and son classes inherite and have its own specialized version of the function. When treating objects of son classes or say a list of son objects, it would be much better to use a mother class pointer pointing at the list of son objects (which are of different type normally cannot be put into one array, well since they all inherited from the same type and reference are always of the same type : right hand side an array of son objects' references left hand side a mother class pointer table).
