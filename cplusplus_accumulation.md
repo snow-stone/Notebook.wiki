@@ -72,7 +72,7 @@ int main()
 // So getName() in B is virtual down to C, found its own identity => call getName() at level class C.
 ```
 [code from learncpp](http://www.learncpp.com/cpp-tutorial/121-pointers-and-references-to-the-base-class-of-derived-objects/)
-
+[code from learncpp](http://www.learncpp.com/cpp-tutorial/122-virtual-functions/)
 ## template
 Two phases (at least) are proceeded when a compiler sees a template (two phase lookup) [compiler & template](https://stackoverflow.com/questions/4643074/why-do-i-have-to-access-template-base-class-members-through-the-this-pointer) 
 ### phase1 : figure out the template without knowing the template parameter `T` before any instantiation (Ex: some obvious syntax error). 
