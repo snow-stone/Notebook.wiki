@@ -33,4 +33,5 @@ David Mas has quick response : Visual-CFD can do this...)
 
 
 **Maybe Mesh**
-enGrid [enGrid *.stl](https://github.com/enGits/engrid/wiki/Complete-Mesh-for-a-damper-in-a-duct-%28starting-from-an-STL-geometry%29)
+enGrid [enGrid *.stl](https://github.com/enGits/engrid/wiki/Complete-Mesh-for-a-damper-in-a-duct-%28starting-from-an-STL-geometry%29)  
+foamyHexMesh [OpenFOAM_accumulation](https://github.com/snow-stone/Notebook/wiki/OpenFOAM_accumulation)
