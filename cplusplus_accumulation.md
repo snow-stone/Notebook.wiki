@@ -70,7 +70,8 @@ int main()
 // execute the program will print C on the screen
 // Even though B and C aren’t marked as virtual functions, A::getName() is virtual and B::getName() and C::getName() are overrides. Therefore, B::getName() and C::getName() are considered implicitly virtual.
 // So getName() in B is virtual down to C, found its own identity => call getName() at level class C.
-```    
+```
+[code from learncpp](http://www.learncpp.com/cpp-tutorial/121-pointers-and-references-to-the-base-class-of-derived-objects/)
 
 ## template
 Two phases (at least) are proceeded when a compiler sees a template (two phase lookup) [compiler & template](https://stackoverflow.com/questions/4643074/why-do-i-have-to-access-template-base-class-members-through-the-this-pointer) 
