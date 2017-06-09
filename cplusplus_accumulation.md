@@ -1,4 +1,5 @@
 ## sources
+Good pratice [Very Nice code paste and explaination](http://www.learncpp.com/cpp-tutorial/122-virtual-functions/)
 Learn C++ [French web site C++](https://openclassrooms.com/courses/programmez-avec-le-langage-c)  
 Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/)
 
