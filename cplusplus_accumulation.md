@@ -5,6 +5,68 @@ Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/co
 ## basics
 use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library : `gcc *.C -lstdc++`. "cout" is one of the function in c++ standard library. It may not be recognized using `gcc *.C`.
 
+## polymorphism & virtual functions
+This is also related to class inheritage. A mother class will be general and have some virtually implemented functions and son classes inherite and have its own specialized version of the function. When treating objects of son classes or say a list of son objects, it would be much better to use a mother class pointer pointing at the list of son objects (which are of different type normally cannot be put into one array, well since they all inherited from the same type and reference are always of the same type : right hand side an array of son objects' references left hand side a mother class pointer table).
+```cpp
+#include <iostream>
+ 
+int main()
+{
+    Cat fred("Fred"), misty("Misty"), zeke("Zeke");
+    Dog garbo("Garbo"), pooky("Pooky"), truffle("Truffle");
+ 
+    // Set up an array of pointers to animals, and set those pointers to our Cat and Dog objects
+    Animal *animals[] = { &fred, &garbo, &misty, &pooky, &truffle, &zeke };
+    for (int iii=0; iii < 6; ++iii)
+        std::cout << animals[iii]->getName() << " says " << animals[iii]->speak() << '\n';
+ 
+    return 0;
+}
+```
+In summary, polymorphism permits manipulation of son objects by a mother object pointer and if a function is declared virtual in mother class, then when calling from this mother object pointer (which is actually pointing at a son object, which is constructed by : constructor of the mother class; constructor of its own (having its own implementation on the virtual function)) will want to call the function of mother class only to find it virtual so it will at run time/dynamically look for its "original identity" which is in fact of son class and execute the function implemented at the very son class level.  
+**In this way, son classes are sort of hided and manipulations are concentrated on mother class pointer.**
+
+Note : In fact if a function is implemented as virtual, it will be virtual in all son classes whether it is marked as `virtual` or not. So the dynamic dispatch will trace down the inheritage tree to find its original identity for which in the following example is "c is actually an object of class C".
+
+```cpp
+class A
+{
+public:
+    virtual const char* getName() { return "A"; }
+};
+ 
+class B: public A
+{
+public:
+    const char* getName() { return "B"; }  // note: not virtual
+};
+ 
+class C: public B
+{
+public:
+    const char* getName() { return "C"; } // note: not virtual
+};
+ 
+class D: public C
+{
+public:
+    const char* getName() { return "D"; } // note: not virtual
+};
+ 
+int main()
+{
+    C c;
+    B &rBase = c; // note: rBase is a B this time
+    std::cout << rBase.getName() << '\n';
+ 
+    return 0;
+}
+
+// execute the program will print C on the screen
+// Even though B and C aren’t marked as virtual functions, A::getName() is virtual and B::getName() and C::getName() are overrides. Therefore, B::getName() and C::getName() are considered implicitly virtual.
+// So getName() in B is virtual down to C, found its own identity => call getName() at level class C.
+```    
+
 ## template
 Two phases (at least) are proceeded when a compiler sees a template (two phase lookup) [compiler & template](https://stackoverflow.com/questions/4643074/why-do-i-have-to-access-template-base-class-members-through-the-this-pointer) 
 ### phase1 : figure out the template without knowing the template parameter `T` before any instantiation (Ex: some obvious syntax error). 
