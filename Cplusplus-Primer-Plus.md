@@ -9,7 +9,7 @@ It is an example of C++ **polymorphism **because functions can have the same nam
 Salesperson operator+(Salesperson s){...}
 
 // here in the main
-district2 = sid + sara;   // this is more operator-like
+district2 = sid + sara;   // this is more binary (actting on two objects) operator-like
 /*
 The compiler, recognizing the operands as belonging to the Salesperson class,
 replaces the operator with the corresponding operator function:
@@ -19,10 +19,103 @@ district2 = sid.operator+(sara);  // this is the funtional form of operator
 
 ### overloading restrictions
 1. Arguments should have at least one user-defined types : cannot redefine for example - for two doubles.
-2. operators that cannot be overloaded : 
+2. operators that cannot be overloaded :  
+
 |  Operator  | Description |
 | ---------- | ---         |
 | sizeof     |  The sizeof operator |
 | const_cast |  A type cast operator| 
-| const_cast |  A type cast operator| 
-| const_cast |  A type cast operator| 
+| dynamic_cast |  A type cast operator| 
+| reinterpret_cast |  A type cast operator|
+| static_cast |  A type cast operator|
+
+3. There are operators that can only be overloaded as member functions which means must be defined in the class body.  
+
+|  Operator  | Description |
+| ---------- | ---         |
+|    =       |  Assignment operator |
+|    ()      |  Function call operator |
+|    []      |  Take index of array operator/Subscripting operator |
+|    ->      |  Class member access by pointer operator |
+  
+## Friends
+Friends come in three varieties:
+1. friend functions
+2. friend classes
+3. friend member functions
+
+###　Why we need to make friends ?
+```cpp
+// mytime2.h -- Time class after operator overloading
+#ifndef MYTIME2_H_
+#define MYTIME2_H_
+class Time
+{
+private:
+int hours;
+int minutes;
+public:
+Time();
+Time(int h, int m = 0);
+void AddMin(int m);
+void AddHr(int h);
+void Reset(int h = 0, int m = 0);
+Time operator+(const Time & t) const;
+Time operator-(const Time & t) const;
+Time operator*(double n) const;         // from delcaration we cannot say operator* is a member function or not
+void Show() const;
+};
+#endif
+
+// whereas in the definition, the following QUALIFIER "Time::" makes it a member function.
+Time Time::operator*(double mult) const
+{
+Time result;
+long totalminutes = hours * mult * 60 + minutes * mult;
+result.hours = totalminutes / 60;
+result.minutes = totalminutes % 60;
+return result;
+}
+```
+The operator* implemented above can only treat `TimeObject * doubleObject` but not `doubleObject * TimeObject`. Use a nonmember function solves the problem of getting the operands in the desired order. But a nonmember function may not have access to private data of the class. How to resolve this ? **By making friends** like this.
+```cpp
+friend Time operator*(double m, const Time & t); // goes in class declaration
+
+Time operator*(double m, const Time & t) // key word friend not used in definition nor "Time::" due to its nonmember nature.
+{
+Time result;
+long totalminutes = t.hours * mult * 60 +t. minutes * mult;  // need to access private data : t.hours and t.mininutes !!
+result.hours = totalminutes / 60;
+result.minutes = totalminutes % 60;
+return result;
+}
+```
+With the above implementation, the statement
+`A = 2.75 * B;` translates to `A = operator*(2.75, B);` and invoke(interpreted by compiler as the nonmember function above).
+Well, there is another way to do and the function doesn't have to be a friend:
+```cpp
+Time operator*(double m, const Time & t)
+{
+    return t * m; // use t.operator*(m), so in this function we DO NOT require access !! No need to be friend !! Just let the member function to handle the data.
+}
+```
+Tips : If you want to overload an operator for a class and you want to use the operator _with a nonclass_
+_term as the first operand_, you can use a friend function to reverse the operand order.
+
+### A Common kind of friend: overloading the `<<` Operator
+The operator `<<` is already heavily overloaded : in its most basic incarnation, it is a bit (bit as the basic unit of computer) manipulation. The `ostream` overloads the operator and make it a ouput tool. `cout` is actually a `ostream` objects which makes sense can be operated by `<<` and it is smart enough to recognize all the basic C++ types. Because in the `ostream` there are overloaded `operator<<()` defninition for all these types.
+
+So, how to make `cout << TimeObject` work as we want?  
+Version 1.  
+Option 1. If using a member function to overload `<<`, the usage would be `TimeObject << cout`.
+Option 2. Make a friend function.
+```cpp
+void operator<<(ostream & os, const Time & t)
+{
+os << t.hours << " hours, " << t.minutes << " minutes";
+}
+```
+In this way, the function/operator `<<` is friend to `Time` class but not to `ostream` class. It must be friend to `Time` because in the function body we need to access private data and it does not have to be (or not prefered to be friend to `ostream` class) because we only use ostreamObject as a whole and we don't want to add this function to mess the standard `ostream` class.  
+For Info : ostream objects other than `cout`: `cerr` for standard error stream.
+For more info : `ofstream` (Chapter 13) objects _by inheritage_ can use `ostream` methods thus `operator<<`. Thus you can use the above operator<<() definition to write Time data to files as well as to the screen. You just pass a suitably initialized
+ofstream object instead of cout as the first argument.
