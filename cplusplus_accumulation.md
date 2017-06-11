@@ -3,6 +3,14 @@ Good pratice [Very Nice code paste and explaination](http://www.learncpp.com/cpp
 Learn C++ [French web site C++](https://openclassrooms.com/courses/programmez-avec-le-langage-c)  
 Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/)
 
+## compiling
+```cpp
+$ g++ main.cpp class.cpp // with both #include "class.h" in main.cpp and class.cpp
+
+$ g++ main.cpp // with #include "class.cpp" in main.cpp and #include "class.h" in class.cpp
+```
+If got error like `no reference to main`, maybe there is no main in files that we try to compile. `No reference to someFunction` may also reveal that compile cannot find the corresponding someFunction in the list of includes.
+
 ## basics
 use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library : `gcc *.C -lstdc++`. "cout" is one of the function in c++ standard library. It may not be recognized using `gcc *.C`.
 
