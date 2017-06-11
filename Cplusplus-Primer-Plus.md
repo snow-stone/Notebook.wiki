@@ -116,6 +116,7 @@ os << t.hours << " hours, " << t.minutes << " minutes";
 }
 ```
 In this way, the function/operator `<<` is friend to `Time` class but not to `ostream` class. It must be friend to `Time` because in the function body we need to access private data and it does not have to be (or not prefered to be friend to `ostream` class) because we only use ostreamObject as a whole and we don't want to add this function to mess the standard `ostream` class.  
-For Info : ostream objects other than `cout`: `cerr` for standard error stream.
-For more info : `ofstream` (Chapter 13) objects _by inheritage_ can use `ostream` methods thus `operator<<`. Thus you can use the above operator<<() definition to write Time data to files as well as to the screen. You just pass a suitably initialized
-ofstream object instead of cout as the first argument.
+For Info : ostream objects other than `cout`: `cerr` for standard error stream.  
+For more info : `ofstream` (Chapter 13) objects _by inheritage_ can use `ostream` methods thus `operator<<`. Thus you can use the above `operator<<()` definition to write `Time` data to files as well as to the screen. You just pass a suitably initialized `ofstream` object instead of cout as the first argument.
+
+Attention: The call `cout << trip` should use the cout object itself, NOT A COPY, so the function passes the object as _a reference instead of by value_. The Time object can be passed by value or by reference because either form makes the object values available to the function.
