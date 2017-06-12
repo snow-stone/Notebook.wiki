@@ -133,3 +133,17 @@ return os;
 }
 ```
 Well... Why return by reference? Tried to return by copy and the compiler won't accept. On the other hand, it is natural to have only one object `cout` on just one line of code to do the output while doing a chain of `<<`. So the initial `cout` object will persist **in reference's sense** after doing the first `<<` meaning that `cout << "Trip time: "` have the same reference as the initial `cout` and so on as long as the chain goes on.
+
+## Overloaded Operators : Member V.S. Nonmember Functions
+You will have a choice between using a member function or a non-member one. Typically, a nonmember function is a friend function which will have acess to private data. And in the _delaration_ we can see the **difference** : _A friend implementation requires explicitly two operands while the member version require only one because one is passed implicitly by `this`_.
+```cpp
+// member version
+Time operator+(const Time & t) const;
+// nonmember version
+friend Time operator+(const Time & t1, const Time & t2);
+```
+The expression `T1 = T2 + T3;` can be interpreted as either of the following. So **MUST CHOOSE ONLY ONE** to implement.
+```cpp
+T1 = T2.operator+(T3); // member function
+T1 = operator+(T2, T3); // nonmember function
+```
