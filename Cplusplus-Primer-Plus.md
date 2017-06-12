@@ -42,9 +42,9 @@ district2 = sid.operator+(sara);  // this is the funtional form of operator
 Friends come in three varieties:
 1. friend functions
 2. friend classes
-3. friend member functions
+3. friend member functions  
 
-###　Why we need to make friends ?
+### Why we need to make friends ?
 ```cpp
 // mytime2.h -- Time class after operator overloading
 #ifndef MYTIME2_H_
@@ -79,9 +79,9 @@ return result;
 ```
 The operator* implemented above can only treat `TimeObject * doubleObject` but not `doubleObject * TimeObject`. Use a nonmember function solves the problem of getting the operands in the desired order. But a nonmember function may not have access to private data of the class. How to resolve this ? **By making friends** like this.
 ```cpp
-friend Time operator*(double m, const Time & t); // goes in class declaration
+friend Time operator*(double m, const Time & t); // goes in Time class declaration
 
-Time operator*(double m, const Time & t) // key word friend not used in definition nor "Time::" due to its nonmember nature.
+Time operator*(double m, const Time & t) // key word friend not used in definition nor does qualifer "Time::" due to its nonmember nature.
 {
 Time result;
 long totalminutes = t.hours * mult * 60 +t. minutes * mult;  // need to access private data : t.hours and t.mininutes !!
@@ -106,7 +106,7 @@ _term as the first operand_, you can use a friend function to reverse the operan
 The operator `<<` is already heavily overloaded : in its most basic incarnation, it is a bit (bit as the basic unit of computer) manipulation. The `ostream` overloads the operator and make it a ouput tool. `cout` is actually a `ostream` objects which makes sense can be operated by `<<` and it is smart enough to recognize all the basic C++ types. Because in the `ostream` there are overloaded `operator<<()` defninition for all these types.
 
 So, how to make `cout << TimeObject` work as we want?  
-Version 1.  
+### Version 1
 Option 1. If using a member function to overload `<<`, the usage would be `TimeObject << cout`.
 Option 2. Make a friend function.
 ```cpp
@@ -120,3 +120,16 @@ For Info : ostream objects other than `cout`: `cerr` for standard error stream.
 For more info : `ofstream` (Chapter 13) objects _by inheritage_ can use `ostream` methods thus `operator<<`. Thus you can use the above `operator<<()` definition to write `Time` data to files as well as to the screen. You just pass a suitably initialized `ofstream` object instead of cout as the first argument.
 
 Attention: The call `cout << trip` should use the cout object itself, NOT A COPY, so the function passes the object as _a reference instead of by value_. The Time object can be passed by value or by reference because either form makes the object values available to the function.
+
+However version1 cannot do : `cout << "Trip time: " << trip << " (Tuesday)\n";` because there's no return for `operator<<` to chain down.
+
+### Version 2
+Just modify the return in Version1
+```cpp
+ostream & operator<<(ostream & os, const Time & t)
+{
+os << t.hours << " hours, " << t.minutes << " minutes";
+return os;
+}
+```
+Well... Why return by reference? Tried to return by copy and the compiler won't accept. On the other hand, it is natural to have only one object `cout` on just one line of code to do the output while doing a chain of `<<`. So the initial `cout` object will persist **in reference's sense** after doing the first `<<` meaning that `cout << "Trip time: "` have the same reference as the initial `cout` and so on as long as the chain goes on.
