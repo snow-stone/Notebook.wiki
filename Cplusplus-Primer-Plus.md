@@ -155,3 +155,6 @@ Note: binary operator acts between two objects while unary operator acts before 
 
 ## An Implementation Comment
 It can happen that the user interface will not change while the implementation changes, meaning that the user's vision can be seperated from the implementation. That's one of the goal of OOP.
+
+## Automatic Conversions and Type Casts for Classes
+To be read
