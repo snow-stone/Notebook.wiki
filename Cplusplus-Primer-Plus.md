@@ -2,7 +2,7 @@
 
 ## Another Object Lesson: Objects, Inheritance, and Reference
 1. A derived class inherits the base class methods
-2. A base class reference can refer to a derived class object _without requiring a type cast_. Main usage : a function accepting a base class reference parameter can be used with base class objects and also with derived objects. Ex: a function with a type ostream & parameter can accept an `ostream` object such as cout or an `ofstream` object (derived class). Which means the function which can print on screen with `cout` (which passes by `& ostream`) can do in principle output to file using the same function just replacing the `cout` by an `ofstream` object.
+2. A base class reference can refer to a derived class object **_without requiring a type cast_**. Main usage : a function accepting a base class reference parameter can be used with base class objects and also with derived objects. Ex: a function with a type ostream & parameter can accept an `ostream` object such as cout or an `ofstream` object (derived class). Which means the function which can print on screen with `cout` (which passes by `& ostream`) can do in principle output to file using the same function just replacing the `cout` by an `ofstream` object.
 
 # Chapiter 11
 
