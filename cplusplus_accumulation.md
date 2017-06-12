@@ -3,6 +3,9 @@ Good pratice [Very Nice code paste and explaination](http://www.learncpp.com/cpp
 Learn C++ [French web site C++](https://openclassrooms.com/courses/programmez-avec-le-langage-c)  
 Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/)
 
+## built-in math functions
+C++’s built-in math functions use angles in radians.
+
 ## compiling
 ```cpp
 $ g++ main.cpp class.cpp // with both #include "class.h" in main.cpp and class.cpp
