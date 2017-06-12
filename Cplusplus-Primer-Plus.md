@@ -147,3 +147,11 @@ The expression `T1 = T2 + T3;` can be interpreted as either of the following. So
 T1 = T2.operator+(T3); // member function
 T1 = operator+(T2, T3); // nonmember function
 ```
+
+## overloading an overloaded operator
+In ordinary C++, the `operator-` already has two meanings thus two implementations. A binary operator and a unary operator. Why is it possible? Because they have different argument list.  
+So we can overload this already-overloaded operator in a class like `Vector` and make two corresponding `operator-` for Vectors.  
+Note: binary operator acts between two objects while unary operator acts before the object (ex. `-x` is the inverse of x).
+
+## An Implementation Comment
+It can happen that the user interface will not change while the implementation changes, meaning that the user's vision can be seperated from the implementation. That's one of the goal of OOP.
