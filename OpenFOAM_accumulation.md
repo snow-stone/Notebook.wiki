@@ -8,6 +8,11 @@
 7. Where to ask questions [stack exchange](http://scicomp.stackexchange.com/) recommended by Zihan
 8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation  
 
+## OpenFOAM 的使用
+1. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
+2. 计算的时候可以试一试不要满载，因为communication也很重要，用全部的核也许会让mpi更吃力也说不定
+3. vim的自动补全和高亮的插件用起来
+
 ## FVM 与 网格
 CFD界：网格对FVM计算重要性如何？
 
