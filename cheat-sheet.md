@@ -14,6 +14,8 @@ libXScrnSaver-1.2.2-6.1.el7.i686 : X.Org X11 libXss runtime library
 Repo        : base
 Matched from:
 Provides    : libXss.so.1`
+### check what is in the package
+`$ repoquery -l packageName`
 
 ## meld > vimdiff
 `meld OpenFOAM-4.0-foss-2016*` or `meld OpenFOAM-4.0-foss-2016a.eb OpenFOAM-4.0-foss-2016b.eb` will give the comparison bewtween two files with nice graphic.
