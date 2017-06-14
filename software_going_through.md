@@ -6,7 +6,7 @@ CAO :
 Mesh : 
 1. blockMesh (very easy to make mistakes, learned macro language *m4* to generate blockMeshDict more compactly)
 2. gmesh
-3. Salome
+3. Salome (Can output a histogram of cell size)
 4. Ansys (Good mesh generator according to ZiHan. But too complicated to get it quickly)
 5. **Pointwise** V17.3R5 (very nice tool but OpenFOAM just don't work the mesh created. How to improve quality?)
 6. SnappyHexMesh (too tricky to get the right *.stl. What do I mean the right *.stl? The files provided by David Mas has also differenct "solid block" of the surface geometry: In the case of T, it's COND (wall), A, B, C (three entries/exits). I tried freecad and salome. Cannot do. Neither pointwise. Found almost nothing on internet for this *.stl file decomposition. Martin's software cannot do either. He can name it but when exporting as *.stl cannot do. 
