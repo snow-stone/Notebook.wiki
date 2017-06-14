@@ -7,3 +7,6 @@ Normalement la presence des polymers sont la pour reduire/resister au gradient d
  
 ### Coup de bélier
 Quand on ferme le robinet, il y aura une sur-pression et ca se propage tres vite.
+
+## 14 juin 2017
+Make a rendez-vous with Satish and discuss with him the C++ object conflicts thing, the interface etc...
