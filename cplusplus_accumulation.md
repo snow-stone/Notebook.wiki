@@ -20,6 +20,33 @@ If got error like `no reference to main`, maybe there is no main in files that w
 ## basics
 use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library : `gcc *.C -lstdc++`. "cout" is one of the function in c++ standard library. It may not be recognized using `gcc *.C`.
 
+## upcasting & downcasting
+Upcasting means to take a child type as a parent type. As inheritance says "child is a parent", child type is a parent type. However "is-a" is not symmetric in general, the following code (downcasting) won't compile : 
+```cpp
+Child *pChild =  &parent; // actually this won't compile
+        // error: cannot convert from 'Parent *' to 'Child *'
+```
+However (again), C++ provides a special explicit cast called **dynamic_cast** that performs this conversion. Downcasting is the opposite of the basic object-oriented rule, which states objects of a derived class, can always be assigned to variables of a base class.  
+Here is the syntax of dynamic_cast.  
+```cpp
+Child *p = dynamic_cast<Child *>(pParent)
+/* 
+    It returns the address of the object, if it can.
+    It returns 0, otherwise.
+*/
+```
+To safely use dynamic_cast
+```
+void f(Parent* p) {
+  Child *ptr = dynamic_cast<Child*>(p);
+   if(ptr) { 
+    // we can safely use ptr
+  } 
+}
+```
+### Why downcasting and dynamic casting?
+"The need for dynamic_cast generally arises because we want perform derived class operation on a derived class object, but we have only a pointer or reference to base." -Scott Meyers 
+
 ## functions
 Functions can be members of a certain class. In that way calling the function must require `object.method`.  
 Or  
