@@ -1,4 +1,8 @@
 **Preprocessing part**  
+
+Converters:
+Geometrie -> stl : http://www.3dtransform.com/
+
 CAO :  
 1. freecad (some trouble with conge)
 2. dependant of Martin Buisson (he create the *.igs)
