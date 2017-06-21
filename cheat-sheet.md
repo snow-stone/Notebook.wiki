@@ -51,6 +51,9 @@ $ find . -maxdepth 1 -type d -print| wc -l # counts for the number of directorie
 
 $ find . -type f -name 'plotoverline.*.csv' -delete # find folder/dir matching pattern then delete them.
 
+$ cp -r css images js backups ar/  # copy folders into folder ar
+$ cp -r css/ images/ js/ backups/ ar/ # copy contents into folder ar 
+
 ```
 ## Ubuntu  
 pdf : evince
