@@ -28,7 +28,7 @@ foamyHexMesh的理念很好，它会生成规则的六面体网格，对于一�
 [来源自](https://mp.weixin.qq.com/s/FpcrD7io4JuJp58ILKGbiQ)
 
 ## blockMesh
-配合m4使用可以减少错误的发生，尤其是pimpleDyMFoam/mixerVesselAMI2D里面的用于一般的2D extruded Mesh  
+配合m4使用可以减少错误的发生，尤其是pimpleDyMFoam/mixerVesselAMI2D里面的Macro Script可以用于一般的2D extruded Mesh  
 SimpleGrading 计算器
 https://openfoamwiki.net/index.php/Scripts/blockMesh_grading_calculation
 
