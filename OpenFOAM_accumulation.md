@@ -27,6 +27,11 @@ Henry：当然网格大小对流体结构的求解是一个关键的因素。网
 foamyHexMesh的理念很好，它会生成规则的六面体网格，对于一些复杂的几何区域，它会生成多面体而不是四面体（CFD界：不同于snappyHexMesh生成的夹杂楔形的网格）。然而，foamyHexMesh并不是一个资助的项目并且目前也没有人资助。目前这个程序是VERY脆弱的，因此只是一个演示。
 [来源自](https://mp.weixin.qq.com/s/FpcrD7io4JuJp58ILKGbiQ)
 
+## blockMesh
+配合m4使用可以减少错误的发生，尤其是pimpleDyMFoam/mixerVesselAMI2D里面的用于一般的2D extruded Mesh  
+SimpleGrading 计算器
+https://openfoamwiki.net/index.php/Scripts/blockMesh_grading_calculation
+
 ## 天天向上
 vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
 [中文](http://xiaopingqiu.github.io/2015/08/16/vimExtensionOpenFOAM/)和[source code，是那个叫holzmann的家伙的个人网站](https://bitbucket.org/shor-ty/vimextensionopenfoam).  
