@@ -10,3 +10,10 @@ Quand on ferme le robinet, il y aura une sur-pression et ca se propage tres vite
 
 ## 14 juin 2017
 Make a rendez-vous with Satish and discuss with him the C++ object conflicts thing, the interface etc...
+
+## 6 juillet 2017
+### Serge
+objective :  
+1. DNS en T
+2. Bibliographie 1-2 articles par semaine. Commencer par LES du Portugal. Ecrire quelques lignes et lui enovyer **SYSTEMATIQUEMENT**!
+3. Note down what I have learned. Write ! Take the time to repeate and practice !
