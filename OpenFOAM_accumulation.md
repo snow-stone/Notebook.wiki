@@ -7,6 +7,7 @@
 5. [blog-东岳流体](http://www.dyfluid.com/) [blog-xiaopingqiu](http://xiaopingqiu.github.io/) [blog-WayneWangY](http://blog.sina.com.cn/s/articlelist_2546654082_4_1.html) [blog-Fumiya Nozaki](http://caefn.com/)
 7. Where to ask questions [stack exchange](http://scicomp.stackexchange.com/) recommended by Zihan
 8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation  
+9. Github wyldckat (utilities, OpenFOAM-ibm... ) [wyldckat](https://github.com/wyldckat)
 
 ## OpenFOAM 的使用
 1. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
@@ -31,6 +32,10 @@ foamyHexMesh的理念很好，它会生成规则的六面体网格，对于一�
 配合m4使用可以减少错误的发生，尤其是pimpleDyMFoam/mixerVesselAMI2D里面的Macro Script可以用于一般的2D extruded Mesh  
 SimpleGrading 计算器
 https://openfoamwiki.net/index.php/Scripts/blockMesh_grading_calculation
+
+### OpenFOAM build
+Official instructions : [OpenFOAM_LinuxBuild](http://openfoamwiki.net/index.php/Installation/Linux)  
+Auxiliary scripts for compiling 3rd Party dependencies for OpenFOAM : [scripts4OpenFOAM3rdParty](https://github.com/wyldckat/scripts4OpenFOAM3rdParty)
 
 ## 天天向上
 vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
