@@ -1,6 +1,6 @@
 ## job management
 ```bash
-$ readlink -e /proc/<PID>/cwd  # find the working dir corresponding to some job ID.
+$ readlink -e /proc/<PID>/cwd  # find the working dir corresponding to some process ID.
 ```
 
 ## CentOS yum
