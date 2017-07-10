@@ -38,6 +38,7 @@ If the first step is well done, there will be an "authentication" option - addit
 
 ## BASH
 ```bash
+$ rsync --dry-run -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
 $ rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
 
 $ mkdir processor{0..11}
