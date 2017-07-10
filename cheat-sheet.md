@@ -1,3 +1,8 @@
+## job management
+```bash
+$ readlink -e /proc/<PID>/cwd  # find the working dir corresponding to some job ID.
+```
+
 ## CentOS yum
 `sudo yum history list` This will give a list of operations with corresponding ID  
 `sudo yum history info $ID` will give detailed info for `$ID`  
