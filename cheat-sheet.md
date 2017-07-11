@@ -36,7 +36,7 @@ network settings - wifi - manage known networks - choose one - properties - **se
 How to know my win10 version? at start "about your PC"  
 settings - update & security - windows update - Advanced options - defer updates
 
-## win10 connexion ethernet
+## win10 connexion ethernet ADOMA
 ### services - wired AutoConfig - change to "automatic" - start - OK
 ### control panel - Network and internet - Network Connections - choose ethernet and see its properties
 If the first step is well done, there will be an "authentication" option - additional settings - user authentication - enter the login and passwd. In the settings - make sure it's protected EAP (PEAP)
