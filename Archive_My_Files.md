@@ -5,6 +5,7 @@
 2. Fonction Holomorphes
 3. Géométrie 2
 4. Analyse 1 : 数列，开集，闭集，Taylor展开，黎曼积分，Fubini，级数求和(Fourier)
+5. Probability (Cours d'ECPk)
 #### Some simple document : OpenFOAM, parview, MPI, turbulence
 1. pyFoam : Happy foaming with Python. - Bernhard F.W. Gschaider.
 2. paraview doc
