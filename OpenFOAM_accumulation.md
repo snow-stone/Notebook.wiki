@@ -9,10 +9,31 @@
 8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation  
 9. Github wyldckat (utilities, OpenFOAM-ibm... ) [wyldckat](https://github.com/wyldckat)
 
-## OpenFOAM 的使用
+## OpenFOAM 容易忽略的setting
 1. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
 2. 计算的时候可以试一试不要满载，因为communication也很重要，用全部的核也许会让mpi更吃力也说不定
 3. vim的自动补全和高亮的插件用起来
+
+## OpenFOAM部分关键词 vim 高亮+自动补全
+vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
+[中文](http://xiaopingqiu.github.io/2015/08/16/vimExtensionOpenFOAM/)和[source code，是那个叫holzmann的家伙的个人网站](https://bitbucket.org/shor-ty/vimextensionopenfoam).  
+安装按照源码页就没问题  
+使用：输入关键字的头几个字母，只需要按 ctrl n 或 ctrl p 就会显示出所有候选补全选项。但是，这个插件没有包括所有的 OpenFOAM 关键字，比如标准求解器以及 LES 湍流模型就没有包括。可以通过编辑 ~/.vim/syntax/foam256目录下的相应设置文件进行修改来对其进行扩展。
+
+## OpenFOAM variations
+### FOAM-extend
+### [Rheologic](https://rheologic.net/en)
+For more info : [RheologicRemix](https://gumroad.com/l/wumiA#). 付费($10)：What you are paying for here is not the software but the (considerable) effort to compile it for CentOS.  
+#### Included features  
+1. OpenFOAM-4.1 solvers ready to run  
+2. wmake build system  
+3. GCC-4.8.4  
+4. OpenMPI / Open Run Time Environment for parallel execution  
+#### Not included  
+1. Paraview (visualisation software)  
+2. foamyHexMesh (experimental mesh generator)  
+3. sloanRenumber (node renumbering algorithm)  
+4. CGAL (used **only** by foamyHexMesh) **which is suggesting CGAL maybe not necessary for OpenFOAM compilation**
 
 ## FVM 与 网格
 CFD界：网格对FVM计算重要性如何？
@@ -37,11 +58,6 @@ https://openfoamwiki.net/index.php/Scripts/blockMesh_grading_calculation
 Official instructions : [OpenFOAM_LinuxBuild](http://openfoamwiki.net/index.php/Installation/Linux)  
 Auxiliary scripts for compiling 3rd Party dependencies for OpenFOAM : [scripts4OpenFOAM3rdParty](https://github.com/wyldckat/scripts4OpenFOAM3rdParty)
 
-## 天天向上
-vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
-[中文](http://xiaopingqiu.github.io/2015/08/16/vimExtensionOpenFOAM/)和[source code，是那个叫holzmann的家伙的个人网站](https://bitbucket.org/shor-ty/vimextensionopenfoam).  
-安装按照源码页就没问题  
-使用：输入关键字的头几个字母，只需要按 ctrl n 或 ctrl p 就会显示出所有候选补全选项。但是，这个插件没有包括所有的 OpenFOAM 关键字，比如标准求解器以及 LES 湍流模型就没有包括。可以通过编辑 ~/.vim/syntax/foam256目录下的相应设置文件进行修改来对其进行扩展。
 
 ## QList
 -2. [find coordinates](https://www.cfd-online.com/Forums/openfoam-meshing-technical/75108-order-points-boundary-patch.html)  
