@@ -11,6 +11,10 @@
 2. paraview doc
 3. notes/ppt on MPI (Cours d'idris)
 4. Physique des écoulements turbulents - Christophe Bailly
+#### hikari
+1. 全新法语语法
+2. DELF-A1
+3. 笔袋
 
 ### Tiroir à gauche au milieu
 1. Numerical Heat Transfer and Fluid Flow & README of the source code on the book - Suhas V. Patankar (lmfa)
