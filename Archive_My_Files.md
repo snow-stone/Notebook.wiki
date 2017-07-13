@@ -12,8 +12,8 @@
 3. notes/ppt on MPI (Cours d'idris)
 4. Physique des écoulements turbulents - Christophe Bailly
 #### hikari
-1. 全新法语语法
-2. DELF-A1
+1. 全新法语语法 (lmfa)
+2. DELF-A1 (lmfa)
 3. 笔袋
 
 ### Tiroir à gauche au milieu
