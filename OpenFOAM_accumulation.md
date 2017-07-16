@@ -1,64 +1,3 @@
-## sources
-0. UML... And software desgne ... [101 things to read](http://www.sourceflux.de/blog/101-things-read-starting-openfoam/)
-1. Doxygen [Doxygen OpenFOAM](https://cpp.openfoam.org/v4/)
-2. C++ guide for plus version [OpenFOAM+](http://www.openfoam.com/documentation/cpp-guide/html/index.html)
-3. CFD forum [cfd-forum](https://www.cfd-online.com/Forums/openfoam/)
-4. CFD-china [cfd-china](http://www.cfd-china.com/) [cfd-china-李东岳](http://www.cfd-china.com/user/%E6%9D%8E%E4%B8%9C%E5%B2%B3)
-5. [blog-东岳流体](http://www.dyfluid.com/) [blog-xiaopingqiu](http://xiaopingqiu.github.io/) [blog-WayneWangY](http://blog.sina.com.cn/s/articlelist_2546654082_4_1.html) [blog-Fumiya Nozaki](http://caefn.com/)
-7. Where to ask questions [stack exchange](http://scicomp.stackexchange.com/) recommended by Zihan
-8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation  
-9. Github wyldckat (utilities, OpenFOAM-ibm... ) [wyldckat](https://github.com/wyldckat)
-
-## OpenFOAM 容易忽略的setting
-1. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
-2. 计算的时候可以试一试不要满载，因为communication也很重要，用全部的核也许会让mpi更吃力也说不定
-3. vim的自动补全和高亮的插件用起来
-
-## OpenFOAM部分关键词 vim 高亮+自动补全
-vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
-[中文](http://xiaopingqiu.github.io/2015/08/16/vimExtensionOpenFOAM/)和[source code，是那个叫holzmann的家伙的个人网站](https://bitbucket.org/shor-ty/vimextensionopenfoam).  
-安装按照源码页就没问题  
-使用：输入关键字的头几个字母，只需要按 ctrl n 或 ctrl p 就会显示出所有候选补全选项。但是，这个插件没有包括所有的 OpenFOAM 关键字，比如标准求解器以及 LES 湍流模型就没有包括。可以通过编辑 ~/.vim/syntax/foam256目录下的相应设置文件进行修改来对其进行扩展。
-
-## OpenFOAM variations
-### FOAM-extend
-### [Rheologic](https://rheologic.net/en)
-For more info : [RheologicRemix](https://gumroad.com/l/wumiA#). 付费($10)：What you are paying for here is not the software but the (considerable) effort to compile it for CentOS.  
-#### Included features  
-1. OpenFOAM-4.1 solvers ready to run  
-2. wmake build system  
-3. GCC-4.8.4  
-4. OpenMPI / Open Run Time Environment for parallel execution  
-#### Not included  
-1. Paraview (visualisation software)  
-2. foamyHexMesh (experimental mesh generator)  
-3. sloanRenumber (node renumbering algorithm)  
-4. CGAL (used **only** by foamyHexMesh) **which is suggesting CGAL maybe not necessary for OpenFOAM compilation**
-
-## FVM 与 网格
-CFD界：网格对FVM计算重要性如何？
-
-Henry：当然网格大小对流体结构的求解是一个关键的因素。网格对LES/DES更加重要，因为在LES/DES中，网格和湍流尺度有关。网格大小、密度、分布应该小心处理。
-
-并且FVM对网格类型非常敏感，因为FVM使用体心或者面心作为高斯积分点。在做局部插值的时候，例如，面心只从相邻网格获取的时候，如果网格比较有序，FVM只是2阶精度。我在算法中提供了高阶多项式插值方法，这种方法在不规则以及混乱的网格也可以提供2阶精度。但是这些方法很耗费计算资源并且不是很稳定。能避免就避免。总之，网格质量和分布是非常重要的。
-
-另外，有关精度的问题，在对立的面中，存在一种误差对消。例如规则的六面体网格要比规则的四面体网格更加精准（CFD界注：六面体存在3个对立的面，四面体没有），虽然俩种网格在使用中心差分的时候都具有2阶精度。但对于混乱的网格，FVM中，多面体网格要比四面体网格更加精准。
-
-所以基本上说，六面体网格是最好的，并且应该尽量避免不规则和混乱的网格。对于复杂几何，OpenFOAM对网格生成有严格的限制。其求解器对大部分网格也可运行收敛。但是网格这个东西，还是尽可能的做成最好吧！
-
-foamyHexMesh的理念很好，它会生成规则的六面体网格，对于一些复杂的几何区域，它会生成多面体而不是四面体（CFD界：不同于snappyHexMesh生成的夹杂楔形的网格）。然而，foamyHexMesh并不是一个资助的项目并且目前也没有人资助。目前这个程序是VERY脆弱的，因此只是一个演示。
-[来源自](https://mp.weixin.qq.com/s/FpcrD7io4JuJp58ILKGbiQ)
-
-## blockMesh
-配合m4使用可以减少错误的发生，尤其是pimpleDyMFoam/mixerVesselAMI2D里面的Macro Script可以用于一般的2D extruded Mesh  
-SimpleGrading 计算器
-https://openfoamwiki.net/index.php/Scripts/blockMesh_grading_calculation
-
-### OpenFOAM build
-Official instructions : [OpenFOAM_LinuxBuild](http://openfoamwiki.net/index.php/Installation/Linux)  
-Auxiliary scripts for compiling 3rd Party dependencies for OpenFOAM : [scripts4OpenFOAM3rdParty](https://github.com/wyldckat/scripts4OpenFOAM3rdParty)
-
-
 ## QList
 -2. [find coordinates](https://www.cfd-online.com/Forums/openfoam-meshing-technical/75108-order-points-boundary-patch.html)  
 -1. [RTS and bananas](http://openfoamwiki.net/index.php/OpenFOAM_guide/objectRegistry)  
@@ -78,6 +17,69 @@ But, what is c++11 standard?
 [c++11](http://stackoverflow.com/questions/10363646/compiling-c11-with-g)
 6. Does eclipse take typedef in to consideration? Have a test and erase the doubt from : 
 [typedef cause eclipse to confuse](https://www.cfd-online.com/Forums/openfoam-programming-development/126736-openfoam-2-x-eclipse-kepler.html)
+
+## sources
+0. UML... And software desgne ... [101 things to read](http://www.sourceflux.de/blog/101-things-read-starting-openfoam/)
+1. Doxygen [Doxygen OpenFOAM](https://cpp.openfoam.org/v4/)
+2. C++ guide for plus version [OpenFOAM+](http://www.openfoam.com/documentation/cpp-guide/html/index.html)
+3. CFD forum [cfd-forum](https://www.cfd-online.com/Forums/openfoam/)
+4. CFD-china [cfd-china](http://www.cfd-china.com/) [cfd-china-李东岳](http://www.cfd-china.com/user/%E6%9D%8E%E4%B8%9C%E5%B2%B3)
+5. [blog-东岳流体](http://www.dyfluid.com/) [blog-xiaopingqiu](http://xiaopingqiu.github.io/) [blog-WayneWangY](http://blog.sina.com.cn/s/articlelist_2546654082_4_1.html) [blog-Fumiya Nozaki](http://caefn.com/)
+7. Where to ask questions [stack exchange](http://scicomp.stackexchange.com/) recommended by Zihan
+8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation  
+9. Github wyldckat (utilities, OpenFOAM-ibm... ) [wyldckat](https://github.com/wyldckat)
+
+## OpenFOAM variations
+### FOAM-extend
+### [Rheologic](https://rheologic.net/en)
+For more info : [RheologicRemix](https://gumroad.com/l/wumiA#). 付费($10)：What you are paying for here is not the software but the (considerable) effort to compile it for CentOS.  
+#### Included features  
+1. OpenFOAM-4.1 solvers ready to run  
+2. wmake build system  
+3. GCC-4.8.4  
+4. OpenMPI / Open Run Time Environment for parallel execution  
+#### Not included  
+1. Paraview (visualisation software)  
+2. foamyHexMesh (experimental mesh generator)  
+3. sloanRenumber (node renumbering algorithm)  
+4. CGAL (used **only** by foamyHexMesh) **which is suggesting CGAL maybe not necessary for OpenFOAM compilation**
+
+## OpenFOAM build
+Official instructions : [OpenFOAM_LinuxBuild](http://openfoamwiki.net/index.php/Installation/Linux)  
+Auxiliary scripts for compiling 3rd Party dependencies for OpenFOAM : [scripts4OpenFOAM3rdParty](https://github.com/wyldckat/scripts4OpenFOAM3rdParty)
+
+## OpenFOAM 容易忽略的setting
+1. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
+2. 计算的时候可以试一试不要满载，因为communication也很重要，用全部的核也许会让mpi更吃力也说不定
+3. vim的自动补全和高亮的插件用起来
+
+## OpenFOAM 助力
+### eclispe
+### vim 部分关键词高亮+自动补全
+vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
+[中文](http://xiaopingqiu.github.io/2015/08/16/vimExtensionOpenFOAM/)和[source code，是那个叫holzmann的家伙的个人网站](https://bitbucket.org/shor-ty/vimextensionopenfoam).  
+安装按照源码页就没问题  
+使用：输入关键字的头几个字母，只需要按 ctrl n 或 ctrl p 就会显示出所有候选补全选项。但是，这个插件没有包括所有的 OpenFOAM 关键字，比如标准求解器以及 LES 湍流模型就没有包括。可以通过编辑 ~/.vim/syntax/foam256目录下的相应设置文件进行修改来对其进行扩展。
+### swak4Foam
+
+## Mesh
+CFD界：网格对FVM计算重要性如何？
+
+Henry：当然网格大小对流体结构的求解是一个关键的因素。网格对LES/DES更加重要，因为在LES/DES中，网格和湍流尺度有关。网格大小、密度、分布应该小心处理。
+
+并且FVM对网格类型非常敏感，因为FVM使用体心或者面心作为高斯积分点。在做局部插值的时候，例如，面心只从相邻网格获取的时候，如果网格比较有序，FVM只是2阶精度。我在算法中提供了高阶多项式插值方法，这种方法在不规则以及混乱的网格也可以提供2阶精度。但是这些方法很耗费计算资源并且不是很稳定。能避免就避免。总之，网格质量和分布是非常重要的。
+
+另外，有关精度的问题，在对立的面中，存在一种误差对消。例如规则的六面体网格要比规则的四面体网格更加精准（CFD界注：六面体存在3个对立的面，四面体没有），虽然俩种网格在使用中心差分的时候都具有2阶精度。但对于混乱的网格，FVM中，多面体网格要比四面体网格更加精准。
+
+所以基本上说，六面体网格是最好的，并且应该尽量避免不规则和混乱的网格。对于复杂几何，OpenFOAM对网格生成有严格的限制。其求解器对大部分网格也可运行收敛。但是网格这个东西，还是尽可能的做成最好吧！
+
+foamyHexMesh的理念很好，它会生成规则的六面体网格，对于一些复杂的几何区域，它会生成多面体而不是四面体（CFD界：不同于snappyHexMesh生成的夹杂楔形的网格）。然而，foamyHexMesh并不是一个资助的项目并且目前也没有人资助。目前这个程序是VERY脆弱的，因此只是一个演示。
+[来源自](https://mp.weixin.qq.com/s/FpcrD7io4JuJp58ILKGbiQ)
+
+### blockMesh
+配合m4使用可以减少错误的发生，尤其是pimpleDyMFoam/mixerVesselAMI2D里面的Macro Script可以用于一般的2D extruded Mesh  
+SimpleGrading 计算器
+https://openfoamwiki.net/index.php/Scripts/blockMesh_grading_calculation
 
 ## cplusplus in OpenFOAM
 ### Overloading:
@@ -192,7 +194,7 @@ mypair<double> myfloats (3.0, 2.18);
 ```
 **_Conclusion_**: this is an object instantiation and initialization whereas above is not (nothing objects, we are at level of class templates and more specifically its constructor). _**Need to see implementation of constructors.**_
 
-## autoPtr
+### autoPtr
 in file autoPtr.H  
 Class   
 `Foam::autoPtr`  
