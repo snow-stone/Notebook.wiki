@@ -30,6 +30,8 @@ But, what is c++11 standard?
 9. Github wyldckat (utilities, OpenFOAM-ibm... ) [wyldckat](https://github.com/wyldckat)
 
 ## OpenFOAM variations
+### Between versions
+C++ 11 standards... [OF-4.x and OF-1606+](https://www.cfd-online.com/Forums/openfoam/174109-what-differences-between-openfoam-4-0-openfoam-v1606.html)
 ### FOAM-extend
 ### [Rheologic](https://rheologic.net/en)
 For more info : [RheologicRemix](https://gumroad.com/l/wumiA#). 付费($10)：What you are paying for here is not the software but the (considerable) effort to compile it for CentOS.  
