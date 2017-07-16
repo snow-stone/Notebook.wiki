@@ -1,3 +1,16 @@
+## latex
+### In Equations 
+make the letter bold and italic.
+```
+\usepackage{bm}
+...
+$ ... \bm{letter or symbol} ... $
+```
+write derivative using prime
+```
+$ ... f' ...$
+```
+
 ## job management
 ```bash
 $ readlink -e /proc/<PID>/cwd  # find the working dir corresponding to some process ID.
