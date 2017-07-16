@@ -47,6 +47,10 @@ For more info : [RheologicRemix](https://gumroad.com/l/wumiA#). 付费($10)：Wh
 ## OpenFOAM build
 Official instructions : [OpenFOAM_LinuxBuild](http://openfoamwiki.net/index.php/Installation/Linux)  
 Auxiliary scripts for compiling 3rd Party dependencies for OpenFOAM : [scripts4OpenFOAM3rdParty](https://github.com/wyldckat/scripts4OpenFOAM3rdParty)
+### build with icc
+Not recommended. See [scotch may not be built by icc](https://www.cfd-online.com/Forums/blogs/kindle/3323-scotch-may-not-built-icc.html)
+### Debug build on HPC 
+[Debug build](https://gitlab.mecaflu.ec-lyon.fr/hluo/openfoamNewtonian_CuveMelange/wikis/installation-and-setting-of-localinstall-2.3.x-on-newton)
 
 ## OpenFOAM 容易忽略的setting
 1. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
@@ -55,6 +59,7 @@ Auxiliary scripts for compiling 3rd Party dependencies for OpenFOAM : [scripts4O
 
 ## OpenFOAM 助力
 ### eclispe
+Setting eclipse for openfoam [Setting](https://gitlab.mecaflu.ec-lyon.fr/hluo/openfoamNewtonian_CuveMelange/wikis/archive/setting-eclipse-for-openfoam)  
 ### vim 部分关键词高亮+自动补全
 vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
 [中文](http://xiaopingqiu.github.io/2015/08/16/vimExtensionOpenFOAM/)和[source code，是那个叫holzmann的家伙的个人网站](https://bitbucket.org/shor-ty/vimextensionopenfoam).  
