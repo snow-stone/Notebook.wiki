@@ -62,10 +62,13 @@ $ cp -r css/ images/ js/ backups/ ar/ # copy contents into folder ar
 
 ```
 ## Ubuntu  
-pdf : evince
-png : eog (eye of gnome)
+pdf : evince  
+png : eog (eye of gnome)  
 
-**vi**
+equivalence to `yum history`. Check the file `/var/log/apt/history.log and /var/log/dpkg.log`  
+equivalence to `repoquery -l packageName` there is `dpkg -L packageName`
+
+## vi
 When editing mulitple files at the same time.
 ```bash
 :bf            # Go to first file.
