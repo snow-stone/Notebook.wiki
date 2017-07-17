@@ -18,6 +18,14 @@ But, what is c++11 standard?
 6. Does eclipse take typedef in to consideration? Have a test and erase the doubt from : 
 [typedef cause eclipse to confuse](https://www.cfd-online.com/Forums/openfoam-programming-development/126736-openfoam-2-x-eclipse-kepler.html)
 
+## Q&A
+Q1 : In the Cuve case in the 0 folder there is "k", but it is zero throughout the simulation. Is it normal?  
+A1 : Normal, the LES model implemented is inheritting from the others which will take "k" as an necessity. Don't bother to change it. (Satish)  
+Q2 : Why U_0 and ddt_0(U) ?  
+A2 : I guess it is the fvScheme indicating using CrankNicolson.  
+Q3 : Why Uf?
+A3 : Uf is specific for pimpleDyMFoam for the face velocity.
+
 ## sources
 0. UML... And software desgne ... [101 things to read](http://www.sourceflux.de/blog/101-things-read-starting-openfoam/)
 1. Doxygen [Doxygen OpenFOAM](https://cpp.openfoam.org/v4/)
