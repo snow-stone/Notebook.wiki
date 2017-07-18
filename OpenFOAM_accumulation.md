@@ -218,3 +218,19 @@ An auto-pointer similar to the STL `auto_ptr` but with automatic casting to a re
 
 this is expected to work (to my understanding) with `runTimeSelectionTables.H` with many macros. 
 
+### pTraits 封装 (scalar, label, bool)
+在各种比较顶层的类中还在用到非常底层的类pTraits，为什么？为了flexibility，比如在fixedValueFvPatchField的构造函数中赋值处出现：
+```cpp
+// In file fvPatchField.C
+        fvPatchField<Type>::operator=(pTraits<Type>::zero);
+```
+代码里面的pTraits<Type>::zero是一个static成员，是template specialization后的具体实现
+```cpp
+// scalar
+pTraits<Scalar>::zero = 0.0; // 此处为Scalar，最终编译器会明白其实是pTraits<scalar>::zero = 0.0
+// label
+pTraits<label>::zero = 0;
+// bool
+Foam::pTraits<bool>::zero = false;
+```
+Scalar类 = pTraits<Scalar>，属于pTraits模板(C++)类的一种可能，而它又是doubleScalar和floatScalar两个类的模板(Macro)，这样减少了代码的量，用Scalar类衍生出（非继承）了doubleScalar和floatScalar，最后再运用Macro通过WM_DP的值typedef(typedef可以理解成别名)其中一个为scalar。最终暴露在外面的就仅仅有scalar而已。
