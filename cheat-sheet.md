@@ -12,8 +12,18 @@ $ ... f' ...$
 ```
 
 ## job management
+### find the working dir corresponding to some process ID
 ```bash
-$ readlink -e /proc/<PID>/cwd  # find the working dir corresponding to some process ID.
+$ readlink -e /proc/<PID>/cwd
+```
+### Use screen
+```bash
+$ screen
+$ # get the environmental variables ready. Ex: loading modules
+$ # run the program
+$ # Ctrl+A D for detatch
+$ screen -ls # check running screen sessions
+$ screen -r  # re-attach to session
 ```
 
 ## CentOS yum
