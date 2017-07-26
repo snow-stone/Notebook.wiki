@@ -70,6 +70,7 @@ $ rsync --dry-run -av --progress sourcefolder /destinationfolder --exclude thefo
 $ rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
 
 $ mkdir processor{0..11}
+$ rm -r processor{0..3}/0.002865 # rm directories under processor0, processor1, processor2, processor3
 
 $ sort slice00.csv -n -t "," -k 22 -k 23 -o output # sort file *.csv by colon 22 then by colon 23
 
