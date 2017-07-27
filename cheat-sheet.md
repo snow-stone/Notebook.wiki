@@ -25,6 +25,14 @@ $ # Ctrl+A D for detatch
 $ screen -ls # check running screen sessions
 $ screen -r  # re-attach to session
 ```
+## Centos extract from windows rar
+Follow [Install unar](http://elearning.wsldp.com/pcmagazine/unrar-centos-rar-file-format/):  
+```bash
+$ yum install epel-release
+$ yum install unar
+# don't miss spell "unar"
+# unar example.rar
+```
 
 ## CentOS yum
 `sudo yum history list` This will give a list of operations with corresponding ID  
