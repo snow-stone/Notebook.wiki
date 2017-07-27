@@ -31,7 +31,7 @@ Follow [Install unar](http://elearning.wsldp.com/pcmagazine/unrar-centos-rar-fil
 $ yum install epel-release
 $ yum install unar
 # don't miss spell "unar"
-# unar example.rar
+$ unar example.rar
 ```
 
 ## CentOS yum
