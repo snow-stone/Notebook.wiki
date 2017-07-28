@@ -23,5 +23,6 @@
 4. A First Course in Turbulence - Tennekes and Lumley (lmfa)
 5. Dynamics of Polymetric Liquids (Volume I & II) -  R. Byron Bird (serge)
 6. OpenFOAM : A little User-Manual - Gerhad Holzinger (version pdf, update to 5th May 2017, OF version from 2.0.x to all major point releases. Some facts of listings may outdate. But pyFoam have being continuously updated)
-7. OpenFOAM : summer school at Reims. Victor Pozzobon
+7. OpenFOAM : summer school at Reims. - Victor Pozzobon
+8. Turbulence en mecanique des fluides - P. Chassaing (alex)
 
