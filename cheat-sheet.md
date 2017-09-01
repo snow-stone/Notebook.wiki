@@ -1,3 +1,7 @@
+## hotmail
+### problem with some contacts solved
+Found out why. Several contacts have multiple phone numbers. When synchronizing with Huawei P9 via android APP Outlook, only the first number will appear. Therefore the most used number is then edited on outlook web. These number in France just appear properly !
+
 ## latex
 ### In Equations 
 make the letter bold and italic.
