@@ -34,4 +34,3 @@
 9. DALF C1-C2 - Richard Lescure, Samuelle Chenard, Anna Mubanga Beya... [et al.]
 10. Réussir le DELF B1 - Gilles Breton, Sylvie Lepage, Marie Rousse
 11. Réussir le DELF B2 - Auréliane Baptiste, Roselyne Marty
-12. Turbulence en mécanique des fluides - Patrick Chassaing
