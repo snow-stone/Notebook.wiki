@@ -1,5 +1,9 @@
+## French input method
+### French alphabet with accent
+Sometimes when you type with "Canadian Multilingual Standard" in a .docx file, you found bizzare "é à ç". That may be you are having them in a Chinese format like "宋体".
+
 ## hotmail
-### problem with some contacts solved
+### problem with some contacts : always not the right number. solved
 Found out why. Several contacts have multiple phone numbers. When synchronizing with Huawei P9 via android APP Outlook, only the first number will appear. Therefore the most used number is then edited on outlook web. These number in France just appear properly !
 
 ## latex
