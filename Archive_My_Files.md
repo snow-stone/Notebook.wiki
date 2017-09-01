@@ -21,3 +21,17 @@
 6. OpenFOAM : A little User-Manual - Gerhad Holzinger (version pdf, update to 5th May 2017, OF version from 2.0.x to all major point releases. Some facts of listings may outdate. But pyFoam have being continuously updated)
 7. OpenFOAM : summer school at Reims. - Victor Pozzobon
 8. Turbulence en mecanique des fluides - P. Chassaing (ecl)
+
+### A la maison
+1. Programmer en langage C++ - Claude Delannoy
+2. Je voudrais que quelqu'un m'attende quelque part - Anna Gavalda
+3. Les eaux troubles du mojito - Philippe Delerm (chez gzhu)
+4. Dictionnaire de français Compact Larousse
+5. Fa yu TEF ci hui jing jie yu zi ce - Huo Feng, Su Zi
+6. Lectures d'auteurs - Marie Barthe, Bernadette Chovelon
+7. Expression orale - Michèle Barféty
+8. Réussir le DALF - Dominique Chevallier-Wixler, Dorothée Dupleix, Ingrid Jouette... [et al.]
+9. DALF C1-C2 - Richard Lescure, Samuelle Chenard, Anna Mubanga Beya... [et al.]
+10. Réussir le DELF B1 - Gilles Breton, Sylvie Lepage, Marie Rousse
+11. Réussir le DELF B2 - Auréliane Baptiste, Roselyne Marty
+12. Turbulence en mécanique des fluides - Patrick Chassaing
