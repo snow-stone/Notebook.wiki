@@ -29,8 +29,5 @@
 4. Dictionnaire de français Compact Larousse
 5. Fa yu TEF ci hui jing jie yu zi ce - Huo Feng, Su Zi
 6. Lectures d'auteurs - Marie Barthe, Bernadette Chovelon
-7. Expression orale - Michèle Barféty
-8. Réussir le DALF - Dominique Chevallier-Wixler, Dorothée Dupleix, Ingrid Jouette... [et al.]
-9. DALF C1-C2 - Richard Lescure, Samuelle Chenard, Anna Mubanga Beya... [et al.]
-10. Réussir le DELF B1 - Gilles Breton, Sylvie Lepage, Marie Rousse
-11. Réussir le DELF B2 - Auréliane Baptiste, Roselyne Marty
+7. Réussir le DELF B1 - Gilles Breton, Sylvie Lepage, Marie Rousse
+8. Réussir le DELF B2 - Auréliane Baptiste, Roselyne Marty
