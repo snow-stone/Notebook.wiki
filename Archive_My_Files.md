@@ -11,6 +11,10 @@
 2. paraview doc
 3. notes/ppt on MPI (Cours d'idris)
 4. Physique des écoulements turbulents - Christophe Bailly
+#### French Learning
+5. Lectures d'auteurs - Marie Barthe, Bernadette Chovelon
+6. Réussir le DELF B1 - Gilles Breton, Sylvie Lepage, Marie Rousse
+7. Réussir le DELF B2 - Auréliane Baptiste, Roselyne Marty
 
 ### Tiroir à gauche au milieu
 1. Numerical Heat Transfer and Fluid Flow & README of the source code on the book - Suhas V. Patankar (lmfa)
@@ -26,8 +30,4 @@
 1. Programmer en langage C++ - Claude Delannoy
 2. Je voudrais que quelqu'un m'attende quelque part - Anna Gavalda
 3. Les eaux troubles du mojito - Philippe Delerm (chez gzhu)
-4. Dictionnaire de français Compact Larousse
-5. Fa yu TEF ci hui jing jie yu zi ce - Huo Feng, Su Zi
-6. Lectures d'auteurs - Marie Barthe, Bernadette Chovelon
-7. Réussir le DELF B1 - Gilles Breton, Sylvie Lepage, Marie Rousse
-8. Réussir le DELF B2 - Auréliane Baptiste, Roselyne Marty
+4. Fa yu TEF ci hui jing jie yu zi ce - Huo Feng, Su Zi
