@@ -98,7 +98,10 @@ $ find . -maxdepth 1 -type d -print| wc -l # counts for the number of directorie
 $ find . -type f -name 'plotoverline.*.csv' -delete # find folder/dir matching pattern then delete them.
 
 $ cp -r css images js backups ar/  # copy folders into folder ar
-$ cp -r css/ images/ js/ backups/ ar/ # copy contents into folder ar 
+$ cp -r css/ images/ js/ backups/ ar/ # copy contents into folder ar
+
+$ find somedir -type d -exec chmod 775 {} \;  # find in somedir all subdirectories and chmod to defaut 775
+$ chmod -R 755 somedir  # this will change subdirectories and files ! Which is normally not GOOD. You don't want to have files all green/executable. 
 
 ```
 ## Ubuntu  
