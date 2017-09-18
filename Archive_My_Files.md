@@ -31,3 +31,7 @@
 2. Je voudrais que quelqu'un m'attende quelque part - Anna Gavalda
 3. Les eaux troubles du mojito - Philippe Delerm (chez gzhu)
 4. Fa yu TEF ci hui jing jie yu zi ce - Huo Feng, Su Zi
+
+### A la maison tiroir de la desserte
+1. Dossier 10k : manque la convocation !
+2. Papier de soin. Envoyer-le apres re-inscription.
