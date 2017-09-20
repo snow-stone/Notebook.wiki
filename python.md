@@ -1,3 +1,7 @@
+# sources
+[python object oriented](https://jeffknupp.com/blog/2014/06/18/improve-your-python-python-classes-and-object-oriented-programming/)   
+[python course](https://www.python-course.eu/object_oriented_programming.php)
+
 # basic types
 **Sequence Types** — str, unicode, list, tuple, bytearray, buffer, xrange  
 1. str : string, written in single or double quotes
