@@ -1,3 +1,12 @@
+## Latex decoding **directly** French Alphabet like "é"
+### Env : Win10 bash texmaker and x11
+After setting the environment variable DISPLAY, invoke texmaker we get a GUI. However, typing French using Canadian Multilanguage input method (which is in principle in windows OS) won't do in this GUI.   
+More importantly, Incoding by UTF-8 will not give the right "é" decoded, instead it gives "Ã©".
+Whereas incode by ISO-8859-1 and all special characters are then well decoded.   
+Even if we can convert a ISO-8859-1 file to UTF-8 using texmaker, it won't change the incoding for these characters or UTF-8 doesn't do that. Anyway, converting is tested and it won't work.   
+### No-direct way? 
+法文断词 （一份不太简短的LATEX 2ε 介绍）
+
 ## French input method
 ### French alphabet with accent
 Sometimes when you type with "Canadian Multilingual Standard" in a .docx file, you found bizzare "é à ç". That may be you are having them in a Chinese format like "宋体".
