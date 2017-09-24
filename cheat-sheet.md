@@ -70,9 +70,9 @@ kaleidag
 2. 跟踪 track
 3. 暂存 stage (git add)
 4. 提交 commit (提交就会留下快照(trace/snapshot) 用 git status 检查是否还有文件需要commit[也就是说找出所有当前文件夹下还没有commit的文件])
-5. 推送 push (至远端)
+5. 推送 push (至远端)　[git push origin branch1:branch2] 把本地的branch1分支推到origin并命名为branch2
 6. 提取 pull
-7. 分支 branch (master 主分支 HEAD 当前指针)
+7. 分支 branch (master 主分支 HEAD 当前指针) [git branch] 查看分支
 8. 检出 checkout (git checkout -b someBranch 做两件事 1. **在当前HEAD处**创建someBranch [git branch someBranch] 2. 让HEAD指向someBranch [git checkout someBranch])
 
 查看commit历史：git log --oneline -p（查看文件差异） -2（最近两次commit） --graph（查看分支） --stat（统计信息） --since=2.weeks --since="2008-10-01" --before="2008-11-01"
