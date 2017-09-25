@@ -3,10 +3,20 @@
 - [OS linux](#os-linux)
   - [Useful copy-paste commands](#useful-copy-paste-commands)
     - [easybuild](#easybuild)
-    - [unar [CentOS]](#unar-centos)
-    - [meld > vimdiff](#meld-vimdiff)
     - [BASH](#bash)
     - [vi](#vi)
+  - [softs](#softs)
+    - [*.pdf : evince](#pdf-evince)
+    - [*.djvu : atril](#djvu-atril)
+    - [*.png : eog](#png-eog)
+    - [extract data from pictures : engauge-digitize](#extract-data-from-pictures-engauge-digitize)
+    - [meld > vimdiff](#meld-vimdiff)
+    - [*.tex : texmaker](#tex-texmaker)
+    - [*.py : spyder](#py-spyder)
+    - [*.c *.cpp : eclipse](#c-cpp-eclipse)
+    - [visualization : gnuplot, matplotlib, paraview](#visualization-gnuplot-matplotlib-paraview)
+    - [*.stl : paraview](#stl-paraview)
+    - [*tar : unar [CentOS]](#tar-unar-centos)
   - [manage different version of executable](#manage-different-version-of-executable)
     - [java or gcc](#java-or-gcc)
     - [python](#python)
@@ -49,6 +59,9 @@
 
 
 
+
+
+
 # OS linux
 
 ## Useful copy-paste commands
@@ -57,18 +70,6 @@
 `$ eb -S OpenFOAM` will return the matched string.  
 `$ eb -D OpenFOAM-2.3.1-foss-2015a.eb` will check the dependency. If there is error, check the packages and do the same for the dependant package. If still missing packages, create the *.eb missing if it does not exist and do `eb -D`. Until all packages missing have no error output on `eb -D`. At this stage, check the `eb -D OpenFOAM-2.3.1-foss-2015a.eb` and see if it will work.  
 `$ eb OpenFOAM-2.3.1-foss-2015a.eb -r` will lance the build using *.eb file at the robot search directory and look recursively for dependancies. Without `-r` may need to have already installed the packages.
-
-### unar [CentOS]
-Follow [Install unar](http://elearning.wsldp.com/pcmagazine/unrar-centos-rar-file-format/):  
-```bash
-$ yum install epel-release
-$ yum install unar
-# don't miss spell "unar"
-$ unar example.rar
-```
-
-### meld > vimdiff
-`meld OpenFOAM-4.0-foss-2016*` or `meld OpenFOAM-4.0-foss-2016a.eb OpenFOAM-4.0-foss-2016b.eb` will give the comparison bewtween two files with nice graphic.
 
 ### BASH
 ```bash
@@ -95,7 +96,7 @@ $ chmod -R 755 somedir  # this will change subdirectories and files ! Which is n
 
 ```
 
-### vi
+### visofts
 When editing mulitple files at the same time.
 ```bash
 :bf            # Go to first file.
@@ -103,6 +104,39 @@ When editing mulitple files at the same time.
 :bn            # Go to next file.
 :bp            # Go to previous file.
 :bw            # Close file.
+```
+
+## softs
+### *.pdf : evince  
+### *.djvu : atril 
+Tried djvulibre.x86_64 on CentOS, doesn't work  
+### *.png : eog 
+Abbr. eye of gnome
+### extract data from pictures : engauge-digitize 
+yum installed v10.2
+### meld > vimdiff
+`meld OpenFOAM-4.0-foss-2016*` or `meld OpenFOAM-4.0-foss-2016a.eb OpenFOAM-4.0-foss-2016b.eb` will give the comparison bewtween two files with nice graphic.
+### *.tex : texmaker
+### *.py : spyder
+An ipython is also implemented. Get from package anaconda.
+### *.c *.cpp : eclipse
+### visualization : gnuplot, matplotlib, paraview
+gnuplot is yum installed
+matplotlib is from anaconda
+paraview can get compiled version
+```bash
+# env setting to call system installed paraview by invoking 
+# "paraFoam -builtin". This commend will create automatically a *.foam
+ParaView_DIR=/usr/bin/paraview
+```
+### *.stl : paraview
+### *tar : unar [CentOS]
+Follow [Install unar](http://elearning.wsldp.com/pcmagazine/unrar-centos-rar-file-format/):  
+```bash
+$ yum install epel-release
+$ yum install unar
+# don't miss spell "unar"
+$ unar example.rar
 ```
 
 ## manage different version of executable
