@@ -41,7 +41,7 @@
 - [matlab](#matlab)
 - [Python](#python)
 
-
+# OS linux
 ## managing difference version of java
 ### Ubuntu packages management on Java (gcc can also been tuned)  
 ```bash
@@ -73,35 +73,6 @@ python2            python2-jsondiff   python3            python3.4m
 ```
 So the  python3 will call the higer version interpreter.
 
-## Setting up Hexo on zaurak
-1. get the ssh key authentication from zaurak
-2. $ wget -qO- https://raw.github.com/creationix/nvm/master/install.sh | sh
-3. $ nvm install stable
-4. $ npm install -g hexo-cli
-5. $ hexo init
-6. $ hexo clean
-7. $ hexo g
-8. $ hexo d
-
-
-## newton visualization   
-donnee brute -(aquerir)> donne importees -(traiter)> donne enrichi -(cartographier)[mapping]> premiere geometric ex: polygone -> rendering (sortie OpenGL)  
-
-### Gratuit (1D 2D)
-gnuplot
-xmgrace
-matplotlib
-R
-scilab
-
-### Payants (1D 2D)
-excel
-kaleidag
-
-### visualisation couplage avec le code du calcul (catalyst du paraview) : pas necessaire pour le moment.
-
-### palette on matplotlib [choosing colormaps](https://matplotlib.org/users/colormaps.html)
-
 ## Github
 词汇：  
 1. 仓库 repository
@@ -125,36 +96,15 @@ $ git fetch ss-hello
 # after this I didn't see any files in the repository hello-world fectch 貌似只取分支信息不取file, clone全取
 ```
 
-## Latex decoding **directly** French Alphabet like "é"
-### Env : Win10 bash texmaker and x11
-After setting the environment variable DISPLAY, invoke texmaker we get a GUI. However, typing French using Canadian Multilanguage input method (which is in principle in windows OS) won't do in this GUI.   
-More importantly, Incoding by UTF-8 will not give the right "é" decoded, instead it gives "Ã©".
-Whereas incode by ISO-8859-1 and all special characters are then well decoded.   
-Even if we can convert a ISO-8859-1 file to UTF-8 using texmaker, it won't change the incoding for these characters or UTF-8 doesn't do these alphabets. Anyway, converting is tested and it won't work.   
-### No-direct way? 
-法文断词 （一份不太简短的LATEX 2ε 介绍）
-
-
-## French input method
-### French alphabet with accent
-Sometimes when you type with "Canadian Multilingual Standard" in a .docx file, you found bizzare "é à ç". That may be you are having them in a Chinese format like "宋体".
-
-## hotmail
-### problem with some contacts : always not the right number
-Found out why. Several contacts have multiple phone numbers. When synchronizing with Huawei P9 via android APP Outlook, only the first number will appear. Therefore the most used number is then edited on outlook web. These number in France just appear properly !
-
-## latex
-### In Equations 
-make the letter bold and italic.
-```
-\usepackage{bm}
-...
-$ ... \bm{letter or symbol} ... $
-```
-write derivative using prime
-```
-$ ... f' ...$
-```
+## Setting up Hexo on zaurak
+1. get the ssh key authentication from zaurak
+2. $ wget -qO- https://raw.github.com/creationix/nvm/master/install.sh | sh
+3. $ nvm install stable
+4. $ npm install -g hexo-cli
+5. $ hexo init
+6. $ hexo clean
+7. $ hexo g
+8. $ hexo d
 
 ## job management
 ### find the working dir corresponding to some process ID
@@ -205,12 +155,68 @@ Provides    : libXss.so.1`
 `$ eb -S OpenFOAM` will return the matched string.  
 `$ eb -D OpenFOAM-2.3.1-foss-2015a.eb` will check the dependency. If there is error, check the packages and do the same for the dependant package. If still missing packages, create the *.eb missing if it does not exist and do `eb -D`. Until all packages missing have no error output on `eb -D`. At this stage, check the `eb -D OpenFOAM-2.3.1-foss-2015a.eb` and see if it will work.  
 `$ eb OpenFOAM-2.3.1-foss-2015a.eb -r` will lance the build using *.eb file at the robot search directory and look recursively for dependancies. Without `-r` may need to have already installed the packages.
+
+## OS win10
+
 ## prevent win10 from auto-updating 
 ### only via WIFI-control. Not valid for wired-Ethernet connections
 network settings - wifi - manage known networks - choose one - properties - **set as metered connection**
 ### if you are win10 PRO or higher - defer the update !
 How to know my win10 version? at start "about your PC"  
 settings - update & security - windows update - Advanced options - defer updates
+
+## newton visualization   
+donnee brute -(aquerir)> donne importees -(traiter)> donne enrichi -(cartographier)[mapping]> premiere geometric ex: polygone -> rendering (sortie OpenGL)  
+
+### Gratuit (1D 2D)
+gnuplot
+xmgrace
+matplotlib
+R
+scilab
+
+### Payants (1D 2D)
+excel
+kaleidag
+
+### visualisation couplage avec le code du calcul (catalyst du paraview) : pas necessaire pour le moment.
+
+### palette on matplotlib [choosing colormaps](https://matplotlib.org/users/colormaps.html)
+
+
+
+## Latex decoding **directly** French Alphabet like "é"
+### Env : Win10 bash texmaker and x11
+After setting the environment variable DISPLAY, invoke texmaker we get a GUI. However, typing French using Canadian Multilanguage input method (which is in principle in windows OS) won't do in this GUI.   
+More importantly, Incoding by UTF-8 will not give the right "é" decoded, instead it gives "Ã©".
+Whereas incode by ISO-8859-1 and all special characters are then well decoded.   
+Even if we can convert a ISO-8859-1 file to UTF-8 using texmaker, it won't change the incoding for these characters or UTF-8 doesn't do these alphabets. Anyway, converting is tested and it won't work.   
+### No-direct way? 
+法文断词 （一份不太简短的LATEX 2ε 介绍）
+
+
+## French input method
+### French alphabet with accent
+Sometimes when you type with "Canadian Multilingual Standard" in a .docx file, you found bizzare "é à ç". That may be you are having them in a Chinese format like "宋体".
+
+## hotmail
+### problem with some contacts : always not the right number
+Found out why. Several contacts have multiple phone numbers. When synchronizing with Huawei P9 via android APP Outlook, only the first number will appear. Therefore the most used number is then edited on outlook web. These number in France just appear properly !
+
+## latex
+### In Equations 
+make the letter bold and italic.
+```
+\usepackage{bm}
+...
+$ ... \bm{letter or symbol} ... $
+```
+write derivative using prime
+```
+$ ... f' ...$
+```
+
+
 
 ## win10 connexion ethernet ADOMA
 ### services (search for app) - wired AutoConfig - change to "automatic" - start - OK
