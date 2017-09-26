@@ -74,27 +74,40 @@
 ### BASH
 ```bash
 $ rsync --dry-run -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
+# test and let you see the output
 $ rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
+# execution
 
 $ mkdir processor{0..11}
-$ rm -r processor{0..3}/0.002865 # rm directories under processor0, processor1, processor2, processor3
-$ rm */XEq*-cellPoint_{p,U}.xy   # this is cool, delete files in any directory named as XEq*-cellPoint_p.xy or XEq*-cellPoint_U.xy
+$ rm -r processor{0..3}/0.002865 
+# rm directories under processor0, processor1, processor2, processor3 which is named 0.002865
+$ rm */XEq*-cellPoint_{p,U}.xy   
+# this is cool, delete files in any directory named as XEq*-cellPoint_p.xy or XEq*-cellPoint_U.xy
 
-$ sort slice00.csv -n -t "," -k 22 -k 23 -o output # sort file *.csv by colon 22 then by colon 23
+$ sort slice00.csv -n -t "," -k 22 -k 23 -o output 
+# sort file *.csv by colon 22 then by colon 23
 
-$ find . -type d | grep "2.3625" # find directories in . and grep the str (**fast**)
-$ find . -type d -name '2.365' -print # (**slower**) but only will not produce results of sub directory of '2.365' as the previous one did.
+$ find . -type d | grep "2.3625" 
+# find directories in . and grep the str (**fast**)
+$ find . -type d -name '2.365' -print 
+# (**slower**) but only will not produce results of sub directory of '2.365' as the previous one did.
 
-$ find . -maxdepth 1 -type d -print| wc -l # counts for the number of directories including it self so the number of directories are 7 this returns 8. But this also counts the hidden directories prefixed by '.'
+$ find . -maxdepth 1 -type d -print | wc -l 
+# counts for the number of directories including it self "." This also counts the hidden directories prefixed by '.'. This is actually a count for "newlines" because wc -l counts for newlines and -print produces output separated by newlines. Changing -print to -print0 which will separates output by null, then there will be no newline and wc -l will always give 0 as result.
 
-$ find . -type f -name 'plotoverline.*.csv' -delete # find folder/dir matching pattern then delete them.
+$ find . -type f -name 'plotoverline.*.csv' -delete 
+# find file matching pattern then delete them.
+$ foamListTimes -noZero | xargs rm -r 
+# xargs just takes the ouput from the pipe then make it input of its following command
+$ find somedir -type d -exec chmod 775 {} \;  
+# find in somedir all subdirectories and chmod to defaut 775
 
 $ cp -r css images js backups ar/  # copy folders into folder ar
-$ cp -r css/ images/ js/ backups/ ar/ # copy contents into folder ar
+$ cp -r css/ images/ js/ backups/ ar/ # copy contents into folder ar 
+# win10 bash ?!
 
-$ find somedir -type d -exec chmod 775 {} \;  # find in somedir all subdirectories and chmod to defaut 775
-$ chmod -R 755 somedir  # this will change subdirectories and files ! Which is normally not GOOD. You don't want to have files all green/executable. 
-
+$ chmod -R 755 somedir  
+# this will change subdirectories and files ! Which is normally not GOOD. You don't want to have files all green/executable. 
 ```
 
 ### visofts
