@@ -6,9 +6,11 @@
 - [OpenFOAM variations](#openfoam-variations)
   - [Between versions](#between-versions)
   - [FOAM-extend](#foam-extend)
-  - [[Rheologic](https://rheologic.net/en)](#rheologichttpsrheologicneten)
+  - [Rheologic](#rheologic)
     - [Included features](#included-features)
     - [Not included](#not-included)
+  - [simflow](#simflow)
+  - [simscale](#simscale)
 - [OpenFOAM build](#openfoam-build)
   - [build with icc](#build-with-icc)
   - [Debug build on HPC](#debug-build-on-hpc)
@@ -72,7 +74,8 @@ A3 : Uf is specific for pimpleDyMFoam for the face velocity.
 ### Between versions
 C++ 11 standards... [OF-4.x and OF-1606+](https://www.cfd-online.com/Forums/openfoam/174109-what-differences-between-openfoam-4-0-openfoam-v1606.html)
 ### FOAM-extend
-### [Rheologic](https://rheologic.net/en)
+### Rheologic
+[Rheologic](https://rheologic.net/en)
 For more info : [RheologicRemix](https://gumroad.com/l/wumiA#). 付费($10)：What you are paying for here is not the software but the (considerable) effort to compile it for CentOS.  
 #### Included features  
 1. OpenFOAM-4.1 solvers ready to run  
@@ -84,6 +87,10 @@ For more info : [RheologicRemix](https://gumroad.com/l/wumiA#). 付费($10)：Wh
 2. foamyHexMesh (experimental mesh generator)  
 3. sloanRenumber (node renumbering algorithm)  
 4. CGAL (used **only** by foamyHexMesh) **which is suggesting CGAL maybe not necessary for OpenFOAM compilation**
+### simflow
+OS : windows linux
+### simscale
+Online version 
 
 ## OpenFOAM build
 Official instructions : [OpenFOAM_LinuxBuild](http://openfoamwiki.net/index.php/Installation/Linux)  
