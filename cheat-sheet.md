@@ -272,40 +272,12 @@ Sometimes when you type with "Canadian Multilingual Standard" in a .docx file, y
 ### problem with some contacts : always not the right number
 Found out why. Several contacts have multiple phone numbers. When synchronizing with Huawei P9 via android APP Outlook, only the first number will appear. Therefore the most used number is then edited on outlook web. These number in France just appear properly !
 
-## latex
-### In Equations 
-make the letter bold and italic.
-```
-\usepackage{bm}
-...
-$ ... \bm{letter or symbol} ... $
-```
-write derivative using prime
-```
-$ ... f' ...$
-```
-
-
-
 ## win10 connexion ethernet ADOMA
 Step1. services (search for app) - wired AutoConfig - change to "automatic" - start - OK  
 Step2. control panel - Network and internet - Network Connections - choose ethernet and see its properties
 If the first step is well done, there will be an "authentication" option - additional settings - user authentication - enter the login and passwd. In the settings - make sure it's protected EAP (PEAP)
 
 # General Notes
-
-## Latex decoding "directly" French Alphabet like "é"
-### Env : Win10 bash texmaker and x11
-After setting the environment variable DISPLAY, invoke texmaker we get a GUI. However, typing French using Canadian Multilanguage input method (which is in principle in windows OS) won't do in this GUI.   
-More importantly, Incoding by UTF-8 will not give the right "é" decoded, instead it gives "Ã©".
-Whereas incode by ISO-8859-1 and all special characters are then well decoded.   
-Even if we can convert a ISO-8859-1 file to UTF-8 using texmaker, it won't change the incoding for these characters or UTF-8 doesn't do these alphabets. Anyway, converting is tested and it won't work.   
-### No-direct way? 
-法文断词 （一份不太简短的LATEX 2ε 介绍）
-### What am I applying ? 
-Use ISO-8859-1 and type using Canadian Multilanguage of windows by using a "pure" windows editor like "Sublime Text 2". Compile using texmaker in win10 Bash.  
-Or the 法文断词 using always the UTF-8 encoding. Typing `\'e` will give `é`, which is tiring.  
-I am applying the first.
 
 ## Visualization   
 donnee brute -(aquerir)> donne importees -(traiter)> donne enrichi -(cartographier)[mapping]> premiere geometric ex: polygone -> rendering (sortie OpenGL)  
