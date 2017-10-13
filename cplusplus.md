@@ -257,9 +257,10 @@ To be read
 # Notes
 
 ## sources
-Good pratice [Very Nice code paste and explaination](http://www.learncpp.com/cpp-tutorial/122-virtual-functions/)
+Good practice [Very Nice code paste and explaination](http://www.learncpp.com/cpp-tutorial/122-virtual-functions/)
 Learn C++ [French web site C++](https://openclassrooms.com/courses/programmez-avec-le-langage-c)  
 Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/)
+Finance example and matrix lib of C++ [Quantitative Finance](https://www.quantstart.com/articles)
 
 ## programming tips
 1. if a method needs to compute a new class object, consider using a constructor. It is the right way and proper way to do.
