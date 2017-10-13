@@ -110,16 +110,6 @@ $ chmod -R 755 somedir
 # this will change subdirectories and files ! Which is normally not GOOD. You don't want to have files all green/executable. 
 ```
 
-### visofts
-When editing mulitple files at the same time.
-```bash
-:bf            # Go to first file.
-:bl            # Go to last file
-:bn            # Go to next file.
-:bp            # Go to previous file.
-:bw            # Close file.
-```
-
 ## softs
 ### *.pdf : evince  
 ### *.djvu : atril 
