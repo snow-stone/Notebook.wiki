@@ -1,0 +1,79 @@
+## latex
+### In Equations 
+make the letter bold and italic.
+```
+\usepackage{bm}
+...
+$ ... \bm{letter or symbol} ... $
+```
+write derivative using prime
+```
+$ ... f' ...$
+```
+
+## What do we do when we have missing packages? 
+Follow the first answer from [tex.stackexchange](https://tex.stackexchange.com/questions/1137/where-do-i-place-my-own-sty-or-cls-files-to-make-them-available-to-all-my-te/20121#20121) and do the following steps. Take "missing authblk.ins" as example.
+1. Search for package name from site [CTAN](https://ctan.org/pkg/authblk?lang=en) and download
+2. There is a README introducing how to install for example *.sty.
+```bash
+$ latex authblk.ins
+```
+and the authblk.sty will be generated. The question mark is "where to put it".
+3. I have on my system a precompiled version of texmaker which is dependent on texlive packages residing at `/usr/share/texlive/*` which requires administrator permission. You will not want to mess up with original packages (which are not necessarily complete... That's why I am doing this). Take advice from the answer and do step 4
+4. Create a directory at `$HOME` and put the *sty at particularly named subdirectory.
+```bash
+$ kpsewhich -var-value=TEXMFHOME  # Directory name need to be
+/home/hluo/texmf
+$ mkdir /home/hluo/texmf
+$ cd /home/hluo/texmf
+$ mkdir -p tex/latex/local/
+$ mv authblk.sty /home/hluo/texmf/tex/latex/local/
+```
+And that's it (don't need to hash it to the database as the second answer proposes. Because it is a small package). I recompile the *.tex containing `authblk` and texlive just find the package when it's invoked. See log for clearance
+```bash
+*************************************
+* Local config file frenchb.cfg used
+*
+(/usr/share/texlive/texmf-dist/tex/generic/babel/frenchb.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/carlisle/scalefnt.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1enc.def))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/bm.sty)
+(/home/hluo/texmf/tex/latex/local/authblk.sty)                   # this is local
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(./HowPlanesFLy.aux) (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd)
+(/usr/share/texlive/texmf-dist/tex/context/base/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/generic/oberdiek/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/ifluatex.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/ifpdf.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/grfext.sty
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/kvdefinekeys.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/kvsetkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/etexcmds.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+```
+
+## Latex decoding "directly" French Alphabet like "é"
+### Env : Win10 bash texmaker and x11
+After setting the environment variable DISPLAY, invoke texmaker we get a GUI. However, typing French using Canadian Multilanguage input method (which is in principle in windows OS) won't do in this GUI.   
+More importantly, Incoding by UTF-8 will not give the right "é" decoded, instead it gives "Ã©".
+Whereas incode by ISO-8859-1 and all special characters are then well decoded.   
+Even if we can convert a ISO-8859-1 file to UTF-8 using texmaker, it won't change the incoding for these characters or UTF-8 doesn't do these alphabets. Anyway, converting is tested and it won't work.   
+### No-direct way? 
+法文断词 （一份不太简短的LATEX 2ε 介绍）
+### What am I applying ? 
+Use ISO-8859-1 and type using Canadian Multilanguage of windows by using a "pure" windows editor like "Sublime Text 2". Compile using texmaker in win10 Bash.  
+Or the 法文断词 using always the UTF-8 encoding. Typing `\'e` will give `é`, which is tiring.  
+I am applying the first.
