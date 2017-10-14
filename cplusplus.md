@@ -276,8 +276,9 @@ $ g++ main.cpp // with #include "class.cpp" in main.cpp and #include "class.h" i
 ```
 If got error like `no reference to main`, maybe there is no main in files that we try to compile. `No reference to someFunction` may also reveal that compile cannot find the corresponding someFunction in the list of includes.
 
-## basics
-use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library : `gcc *.C -lstdc++`. "cout" is one of the function in c++ standard library. It may not be recognized using `gcc *.C`.
+### basics
+use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library: `gcc *.C -lstdc++`. C++ code containing `cout` will complain "undefined reference to `std::cout`" without.   
+In a word, use g++ instead of gcc.
 
 ## upcasting & downcasting
 Upcasting means to take a child type as a parent type. As inheritance says "child is a parent", child type is a parent type. However "is-a" is not symmetric in general, the following code (downcasting) won't compile : 
