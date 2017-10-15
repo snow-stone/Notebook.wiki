@@ -274,7 +274,7 @@ $ g++ main.cpp class.cpp // with both #include "class.h" in main.cpp and class.c
 
 $ g++ main.cpp // with #include "class.cpp" in main.cpp and #include "class.h" in class.cpp
 ```
-If got error like `no reference to main`, maybe there is no main in files that we try to compile. `No reference to someFunction` may also reveal that compile cannot find the corresponding someFunction in the list of includes.
+If got error like `no reference to main`, there is no main function in files from which we try to compile, link and create an executable. `No reference to someFunction` may also reveal that compile cannot find the corresponding someFunction in the list of includes.
 
 ### basics
 use `g++` as compiler instead of `gcc` because gcc will require explicite link to c++ library: `gcc *.C -lstdc++`. C++ code containing `cout` will complain "undefined reference to `std::cout`" without.   
