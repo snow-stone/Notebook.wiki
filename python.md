@@ -7,6 +7,22 @@
 - [matplotlib](#matplotlib)
   - [sources](#sources)
 
+# module
+## module search path
+sys.path 和 $PYTHONPATH
+```python
+>>> import sys
+>>> sys.path.append('somedir')
+```
+如果当前目录下有写一个fibo.py,直接
+```python
+>>>　import fibo
+# 或者
+>>> from fibo import *  # all names except those begin with underscore
+
+>>> dir(fibo)  # 显示module里面的names
+```
+
 
 # ipython
 ## run a script
