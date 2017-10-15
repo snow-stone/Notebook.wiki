@@ -1,3 +1,11 @@
+## Sources
+[git-recipes中文附有实用指南](https://github.com/geeeeeeeeek/git-recipes/wiki)   
+[git中文](https://git-scm.com/book/zh/v2/Git-%E5%88%86%E6%94%AF-%E5%88%86%E6%94%AF%E7%9A%84%E6%96%B0%E5%BB%BA%E4%B8%8E%E5%90%88%E5%B9%B6)   
+[github方方面面](https://github.com/xirong/my-git/blob/master/how-to-use-github.md)   
+[github中文cheatsheet](https://github.com/tiimgreen/github-cheat-sheet/blob/master/README.zh-cn.md)   
+[markdown好例子](https://gist.github.com/fanfeilong/9974180)   
+[markdown好例子](https://github.com/guodongxiaren/README)
+ 
 ## Github
 词汇：  
 1. 仓库 repository
