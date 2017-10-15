@@ -21,8 +21,8 @@ $ git fetch ss-hello
 # after this I didn't see any files in the repository hello-world fectch 貌似只取分支信息不取file, clone全取
 ```
 
-fetch是从remote取出分支信息
 ```bash
+# (之前clone了仓库，所以remote叫origin），现在remote上面的branch又更新了，用fetch从remote取出 origin/master branch
 $ git fetch origin
 remote: Counting objects: 3, done.
 remote: Compressing objects: 100% (2/2), done.
@@ -32,11 +32,13 @@ From https://github.com/snow-stone/LatexNote
    950b361..9b07de7  master     -> origin/master
    #master  #origin/master
 
+# 有几个branch？
 $ git branch
 * (detached from origin/master)
   master
-$ git log -2 --decorate
-commit 9b07de764466ca5d0978a23fb5d8f59f277986fd (HEAD, origin/master, origin/HEAD)  # confirm that 9b07de7 is the SHA-1 for origin/master
+# origin/master 分支
+$ git log -2 --decorate    # confirm that 9b07de7 is the SHA-1 for origin/master
+commit 9b07de764466ca5d0978a23fb5d8f59f277986fd (HEAD, origin/master, origin/HEAD)  
 Author: snow-stone <xxxxxxx@xxxxxxx.com>
 Date:   Sun Oct 15 15:22:36 2017 +0200
 
@@ -48,20 +50,22 @@ Date:   Sun Oct 15 15:10:12 2017 +0200
 
     add entries
 
+# HEAD 回 master 分支
 $ git checkout master
 Previous HEAD position was 9b07de7... just for fun
 Switched to branch 'master'
 Your branch is behind 'origin/master' by 1 commit, and can be fast-forwarded.
   (use "git pull" to update your local branch)
 
+# 合并分支 此处 git merge 不行，不知道为啥
 $ git pull origin
 Updating 950b361..9b07de7
 Fast-forward
  README.md | 2 ++
  1 file changed, 2 insertions(+)
 
-$ git log -2 --decorate
-commit 9b07de764466ca5d0978a23fb5d8f59f277986fd (HEAD, origin/master, origin/HEAD, master)  # now that master and origin/master are the same
+$ git log -2 --decorate           # now that master and origin/master are the same
+commit 9b07de764466ca5d0978a23fb5d8f59f277986fd (HEAD, origin/master, origin/HEAD, master)  
 Author: snow-stone <xxxxxxx@xxxxxxx.com>
 Date:   Sun Oct 15 15:22:36 2017 +0200
 
