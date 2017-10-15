@@ -16,6 +16,7 @@
 6. 提取 pull
 7. 分支 branch (master 主分支 HEAD 当前指针) [git branch] 查看分支
 8. 检出 checkout (git checkout -b someBranch 做两件事 1. **在当前HEAD处**创建someBranch [git branch someBranch] 2. 让HEAD指向someBranch [git checkout someBranch])   
+9. 错误的commit回滚 `$ git revert <SHA-1>`
 
 查看commit历史：git log --oneline -p（查看文件差异） -2（最近两次commit） --graph（查看分支） --stat（统计信息） --since=2.weeks --since="2008-10-01" --before="2008-11-01"   
 
@@ -29,6 +30,7 @@ $ git fetch ss-hello
 # after this I didn't see any files in the repository hello-world fectch 貌似只取分支信息不取file, clone全取
 ```
 
+解释 `git fetch`
 ```bash
 # (之前clone了仓库，所以remote叫origin），现在remote上面的branch又更新了，用fetch从remote取出 origin/master branch
 $ git fetch origin
