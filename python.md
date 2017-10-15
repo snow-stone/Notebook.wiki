@@ -22,7 +22,9 @@ sys.path 和 $PYTHONPATH
 
 >>> dir(fibo)  # 显示module里面的names
 ```
-
+## install and use module **Geodesics**
+[python doc](https://geographiclib.sourceforge.io/1.46/python/geodesics.html#background)   
+[paper Bessel on 地测线](https://arxiv.org/abs/0908.1824)
 
 # ipython
 ## run a script
