@@ -222,6 +222,60 @@ $ git fetch ss-hello
 # after this I didn't see any files in the repository hello-world fectch 貌似只取分支信息不取file, clone全取
 ```
 
+fetch是从remote取出分支信息
+```bash
+$ git fetch origin
+remote: Counting objects: 3, done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 1), reused 3 (delta 1), pack-reused 0
+Unpacking objects: 100% (3/3), done.
+From https://github.com/snow-stone/LatexNote
+   950b361..9b07de7  master     -> origin/master
+   #master  #origin/master
+
+$ git branch
+* (detached from origin/master)
+  master
+$ git log -2 --decorate
+commit 9b07de764466ca5d0978a23fb5d8f59f277986fd (HEAD, origin/master, origin/HEAD)  # confirm that 9b07de7 is the SHA-1 for origin/master
+Author: snow-stone <xxxxxxx@xxxxxxx.com>
+Date:   Sun Oct 15 15:22:36 2017 +0200
+
+    just for fun
+
+commit 950b361d68e276286ca6616b3a1edc33a3547c4a (master)  # current branch (where HEAD is) is one commit ahead of master 950b361
+Author: snow-stone <xxxxxxx@xxxxxxx.com>
+Date:   Sun Oct 15 15:10:12 2017 +0200
+
+    add entries
+
+$ git checkout master
+Previous HEAD position was 9b07de7... just for fun
+Switched to branch 'master'
+Your branch is behind 'origin/master' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+
+$ git pull origin
+Updating 950b361..9b07de7
+Fast-forward
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+$ git log -2 --decorate
+commit 9b07de764466ca5d0978a23fb5d8f59f277986fd (HEAD, origin/master, origin/HEAD, master)  # now that master and origin/master are the same
+Author: snow-stone <xxxxxxx@xxxxxxx.com>
+Date:   Sun Oct 15 15:22:36 2017 +0200
+
+    just for fun
+
+commit 950b361d68e276286ca6616b3a1edc33a3547c4a
+Author: snow-stone <xxxxxxx@xxxxxxx.com>
+Date:   Sun Oct 15 15:10:12 2017 +0200
+
+    add entries
+
+```
+
 ## Set Hexo blog on zaurak
 1. get the ssh key authentication from zaurak
 2. $ wget -qO- https://raw.github.com/creationix/nvm/master/install.sh | sh
