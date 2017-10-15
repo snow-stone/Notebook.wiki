@@ -107,7 +107,11 @@ $ cp -r css/ images/ js/ backups/ ar/ # copy contents into folder ar
 # win10 bash ?!
 
 $ chmod -R 755 somedir  
-# this will change subdirectories and files ! Which is normally not GOOD. You don't want to have files all green/executable. 
+# this will change subdirectories and files ! Which is normally not GOOD. You don't want to have files all green/executable.
+
+$ file *.so        shared object
+$ file executable  dynamically/statically linked
+$ file *.a         ar archive
 ```
 
 ## softs
