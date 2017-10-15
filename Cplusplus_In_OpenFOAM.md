@@ -44,10 +44,12 @@ $ gcc test.c -lhello -L. -o test
 # 但此时test找不到对应的libhello.so
 # 怎么办？加入当前目录到环境变量 $LD_LIBRARY_PATH
 ```
-Executable will go through /etc/ld.so.conf 和 $LD_LIBRARY_PATH 来寻找相应的 *.so，加上`-L.`是不够的
+Executable will go through /etc/ld.so.conf 和 $LD_LIBRARY_PATH 来寻找相应的 *.so，加上`-L.`是不够的。既然有搜索路径，那么意味着把动态库挪个位置会找不到对应的libhello.so
 ### 静态库
 *.a <- *.o
 ```bash
 $ gcc -c hello.c             # output hello.o 
 $ ar -r libhello.a hello.o   # ar is tar for binaries
+$ gcc test.c -lhello -L. -static -o test.static # 或者 $ gcc test.c libhello.a -L. -o hello.static
 ```
+因为用的静态链接 hello.static 就跟 libhello.a 没干系了
