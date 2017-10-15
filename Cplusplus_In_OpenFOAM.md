@@ -52,4 +52,5 @@ $ gcc -c hello.c             # output hello.o
 $ ar -r libhello.a hello.o   # ar is tar for binaries
 $ gcc test.c -lhello -L. -static -o test.static # 或者 $ gcc test.c libhello.a -L. -o hello.static
 ```
-因为用的静态链接 hello.static 就跟 libhello.a 没干系了
+因为用的静态链接 hello.static 就跟 libhello.a 没干系了   
+[动态库静态库](http://blog.csdn.net/benpaobagzb/article/details/51364005)
