@@ -17,6 +17,7 @@
 7. 分支 branch (master 主分支 HEAD 当前指针) [git branch] 查看分支
 8. 检出 checkout (git checkout -b someBranch 做两件事 1. **在当前HEAD处**创建someBranch [git branch someBranch] 2. 让HEAD指向someBranch [git checkout someBranch])   
 9. 错误的commit回滚 `$ git revert <SHA-1>`
+10. 移除并未暂存的文件 git clean -f，务必确定不再需要这些文件，操作过后‵nothing to commit, working directory clean‵
 
 查看commit历史：git log --oneline -p（查看文件差异） -2（最近两次commit） --graph（查看分支） --stat（统计信息） --since=2.weeks --since="2008-10-01" --before="2008-11-01"   
 
