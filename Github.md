@@ -21,7 +21,7 @@
 
 查看commit历史：git log --oneline -p（查看文件差异） -2（最近两次commit） --graph（查看分支） --stat（统计信息） --since=2.weeks --since="2008-10-01" --before="2008-11-01"   
 
-在git下移除文件和改变命名：git rm 和 git mv   
+在git暂存区移除文件和重命名：git rm 和 git mv   
 
 不想push的时候老输用户名密码：git config --global credential.helper cache　默认缓存上诉信息900s
 
