@@ -2,7 +2,7 @@
 Why bother? If all that is in `*.H` has only declaration and **repetitive declarations** are accepted in C++ whereas **repetitive definitions** won't be, we then will not no problem when doing big projects with a lot of **includes**.   
 Exception : inline function's definition must be done in the same file as its declaration. (OpenFOAM style of doing this: create a `*I.H` and include it at the end of `*.H`. Not exactly the same file considering source code, but "together" after pre-processing `#include`)
 ### Do it properly
-1. Add header guards for `*.H` to prevent including multiple time the same `*.H` to the same source file.
+1. Add header guards for `*.H` to prevent including multiple time the same `*.H` to the same source file. Do it also for `*.C`
 2. Make sure there is only declaration in `*.H` (Exception : inline functions)   
 [xiaopingqiu](http://xiaopingqiu.github.io/2016/03/06/separationOfDeclarationAndDefiniton/)   
 [header guards is not enough but a good habit](http://www.learncpp.com/cpp-tutorial/1-10a-header-guards/)
