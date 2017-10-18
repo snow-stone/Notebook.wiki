@@ -6,6 +6,7 @@
 1. [Today] VisualCFD Mesh creation or refinement
 3. [Today] Biblio on Non-newtonian fluid.
 2. Synthese and drawing on TJunction. PPT for 12 Dec
+8. [Friday] 整合之前的算例，记录，尤其是TaylorCouette 久了就忘了
 
 ## Scattered job stack
 1. `/home/hluo/Downloads/postAverageTurbulenceFields`   postAverageTurbulenceFields and postAverageTurbulenceFields2 have only one line diff.
@@ -16,5 +17,7 @@
 2. python 地测线那个库的使用 [python-geodesics](https://github.com/snow-stone/Notebook/wiki/python#install-and-use-module-geodesics)
 3. 时间安排：工作、锻炼、放松
 4. 算个2D湍流的例子，用paraview来画流线，是不是三维情况下paraview还是用3D流场的值所以在Tjunctin里面流线很短（出了slice平面？）如果paraview不可控，那么matplotlib可以吗？
-5. ChannelFlow里面的三个小程序串联，[Today] 还有就是 IOobject and volVectorField不能重名的事
+5. ChannelFlow里面的三个小程序串联，[Thursday] 还有就是 IOobject and volVectorField不能重名的事
+6. ChannelFlow synthese，skewness算得为什么不对
+7. newton整理disk空间
 6. OpenFOAM三类非求解器程序小结
