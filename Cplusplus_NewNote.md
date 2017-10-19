@@ -8,7 +8,7 @@ Vector v2(Point(1,2), Point(3,4));  //nested constructor, inside the first paren
 
 Point(99,99).print(); // if Point has a method print(), this works.
 ```
-There are more not-very-seen way to do like in the link [ConvertingConstructor](http://en.cppreference.com/w/cpp/language/converting_constructor). Not sure if `struct` and `class` are equivalent. More or less so.
+There are more not-very-usual ways to do like in the link [ConvertingConstructor](http://en.cppreference.com/w/cpp/language/converting_constructor). Not sure if `struct` and `class` are equivalent. More or less so.
 ```cpp
 struct A
 {
