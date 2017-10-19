@@ -20,7 +20,6 @@
     - [An Implementation Comment](#an-implementation-comment)
     - [Automatic Conversions and Type Casts for Classes](#automatic-conversions-and-type-casts-for-classes)
 - [Notes](#notes)
-  - [sources](#sources)
   - [programming tips](#programming-tips)
   - [built-in math functions](#built-in-math-functions)
   - [compiling](#compiling)
@@ -255,12 +254,6 @@ It can happen that the user interface will not change while the implementation c
 To be read
 
 # Notes
-
-## sources
-Good practice [Very Nice code paste and explaination](http://www.learncpp.com/cpp-tutorial/122-virtual-functions/)
-Learn C++ [French web site C++](https://openclassrooms.com/courses/programmez-avec-le-langage-c)  
-Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/)
-Finance example and matrix lib of C++ [Quantitative Finance](https://www.quantstart.com/articles)
 
 ## programming tips
 1. if a method needs to compute a new class object, consider using a constructor. It is the right way and proper way to do.
