@@ -1,3 +1,6 @@
+## Cpluscplus types
+[TypeHiearchy](http://howardhinnant.github.io/TypeHiearchy.pdf)
+
 ## syntax for constructor
 Normally, We initialize an object of class T with `T variable(...)` or `T variable = ...`. We can also do without a variable name by `T(...)`. Like
 ```cpp
