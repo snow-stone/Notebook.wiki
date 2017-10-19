@@ -22,4 +22,4 @@
 6. ChannelFlow synthese，skewness算得为什么不对
 7. newton整理disk空间
 6. OpenFOAM三类非求解器程序小结
-7. struct 和 class 有什么不同吗？ (StructAndClass)[https://github.com/snow-stone/Notebook/wiki/Cplusplus_NewNote#syntax-for-constructor] 看斯坦福公开课 编程範式
+7. struct 和 class 有什么不同吗？ [StructAndClass](https://github.com/snow-stone/Notebook/wiki/Cplusplus_NewNote#syntax-for-constructor) 看斯坦福公开课 编程範式
