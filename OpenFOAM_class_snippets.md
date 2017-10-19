@@ -7,7 +7,7 @@ A: It is perfectly normal. Like vector(scalar(1),scalar(1),scalar(1)). Different
 // IOobject and dictionaries
 IOdictionary transportProperties
 (
-     IOobject
+     IOobject  // no need to have a variable name anyway
      (
           "transportProperties",
           runTime.constant(),
