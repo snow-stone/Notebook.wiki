@@ -9,7 +9,6 @@
 8. [Friday] 整合之前的算例，记录，尤其是TaylorCouette 久了就忘了
 
 ## Scattered job stack
-0. [Not finished][IOobject](https://github.com/snow-stone/Notebook/wiki/OpenFOAM_class_snippets#ioobject)
 1. `/home/hluo/Downloads/postAverageTurbulenceFields`   postAverageTurbulenceFields and postAverageTurbulenceFields2 have only one line diff.
 2. `/home/hluo/Downloads/RungeKuttaImplementationOpenFOAM`   Runge-Kutta at solver level
 3. BC coding. Failed case on fluctuation envelope.
