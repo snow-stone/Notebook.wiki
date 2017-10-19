@@ -1,3 +1,9 @@
+## sources
+[Very Nice code paste and explaination](http://www.learncpp.com/cpp-tutorial/122-virtual-functions/)   
+[French web site C++](https://openclassrooms.com/courses/programmez-avec-le-langage-c)   
+Basic on C++ (less systematic than 7) [c++](http://www.site.uottawa.ca/~lucia/courses/2131-05/labs/Lab3/)   
+Finance example and matrix lib of C++ [Quantitative Finance](https://www.quantstart.com/articles)   
+
 ## Cpluscplus types
 [TypeHiearchy](http://howardhinnant.github.io/TypeHiearchy.pdf)
 
