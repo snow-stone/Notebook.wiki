@@ -72,6 +72,9 @@
 
 ### BASH
 ```bash
+# To have a nice print of $LD_LIBRARY_PATH
+$ echo $LD_LIBRARY_PATH  | cut -d: --output-delimiter=$'\n' -f1-
+
 $ rsync --dry-run -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
 # test and let you see the output
 $ rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
