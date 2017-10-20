@@ -7,6 +7,8 @@
 3. [Weekend] Biblio on Non-newtonian fluid.
 2. Synthese and drawing on TJunction. PPT for 12 Dec
 8. [Weekend] 整合之前的算例，记录，尤其是TaylorCouette 久了就忘了
+9. [weekend] install pointwise on windows and see T-Rex. Boundary layer with tetraedre, surement ca ne marchera pas.
+10. snappy /home/hluo/OpenFOAM/VE13/MartinBuissonCAO with /home/hluo/Downloads/Holzmann/45DegreePipe
 
 ## Scattered job stack
 1. `/home/hluo/Downloads/postAverageTurbulenceFields`   postAverageTurbulenceFields and postAverageTurbulenceFields2 have only one line diff.
