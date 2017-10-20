@@ -3,10 +3,10 @@
 2. Gitlab repository
 
 ## Work Stack
-1. [Today] VisualCFD Mesh creation or refinement
-3. [Today] Biblio on Non-newtonian fluid.
+1. [Not finished] VisualCFD Mesh creation or refinement
+3. [Weekend] Biblio on Non-newtonian fluid.
 2. Synthese and drawing on TJunction. PPT for 12 Dec
-8. [Friday] 整合之前的算例，记录，尤其是TaylorCouette 久了就忘了
+8. [Weekend] 整合之前的算例，记录，尤其是TaylorCouette 久了就忘了
 
 ## Scattered job stack
 1. `/home/hluo/Downloads/postAverageTurbulenceFields`   postAverageTurbulenceFields and postAverageTurbulenceFields2 have only one line diff.
@@ -22,3 +22,4 @@
 7. newton整理disk空间
 6. OpenFOAM三类非求解器程序小结
 7. struct 和 class 有什么不同吗？ [StructAndClass](https://github.com/snow-stone/Notebook/wiki/Cplusplus_NewNote#syntax-for-constructor) 看斯坦福公开课 编程範式
+0. nice colon output [output](https://unix.stackexchange.com/questions/47832/is-there-a-simple-command-for-outputting-tab-delimited-columns)
