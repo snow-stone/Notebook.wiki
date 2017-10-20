@@ -94,6 +94,9 @@ OS : windows linux
 Online version 
 
 ## OpenFOAM build
+### Environment setting
+Remember to do `source $FOAM_BASH` instead of `bash $FOAM_BASH`. **It's different !** This is found while testing easybuild's OpenFOAM builds.
+
 Official instructions : [OpenFOAM_LinuxBuild](http://openfoamwiki.net/index.php/Installation/Linux)  
 Auxiliary scripts for compiling 3rd Party dependencies for OpenFOAM : [scripts4OpenFOAM3rdParty](https://github.com/wyldckat/scripts4OpenFOAM3rdParty)
 ### build with icc
