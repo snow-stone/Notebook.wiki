@@ -13,6 +13,7 @@
 12. [Weekend] set up M2 M3 for different yPlus probes with m4
 
 ## Scattered job stack
+0. Snappy Holzmann-cfd Meshing a pipe 45 degre. Q1. How to remove the boundary box. Q2. Scale back `* 1000` and forth `* 0.001`
 1. `/home/hluo/Downloads/postAverageTurbulenceFields`   postAverageTurbulenceFields and postAverageTurbulenceFields2 have only one line diff.
 2. `/home/hluo/Downloads/RungeKuttaImplementationOpenFOAM`   Runge-Kutta at solver level
 3. BC coding. Failed case on fluctuation envelope.
