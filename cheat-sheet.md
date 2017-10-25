@@ -131,14 +131,10 @@ yum installed v10.2
 An ipython is also implemented. Get from package anaconda.
 ### *.c *.cpp : eclipse
 ### visualization : gnuplot, matplotlib, paraview
-gnuplot is yum installed
-matplotlib is from anaconda
-paraview can get compiled version
-```bash
-# env setting to call system installed paraview by invoking 
-# "paraFoam -builtin". This commend will create automatically a *.foam
-ParaView_DIR=/usr/bin/paraview
-```
+gnuplot is yum installed   
+matplotlib is from anaconda   
+paraview can get compiled version. And usually the compiled version on official website is better than precompiled version that yum installed. Ex: Edit -> Find Data is not working on my yum installed paraview.
+
 ### *.stl : paraview
 ### *tar : unar [CentOS]
 Follow [Install unar](http://elearning.wsldp.com/pcmagazine/unrar-centos-rar-file-format/):  
