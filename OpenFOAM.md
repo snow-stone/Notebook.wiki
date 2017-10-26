@@ -111,6 +111,14 @@ This is the most simple way to do while the disadvantage is that the source code
 Awkward that changing the global DebugSwitch/controDict dictionary (`$WM_PROJECT_DIR/etc/controDict`) on HPC that I am working on is not gonna work. But from OpenFOAM-2.3, the DebugSwitch can be overwritten in the local `system/controDict` file.   
 Good news: it can work both on Opt and Debug mode of openfoam thus providing additional info for both modes.
 Advantage over the first one: You can turn off `these particular Info` by just switching to 0.
+```cpp
+// a particular Debug swith block
+if (debug)
+{
+...
+// often some Info<<
+}
+```
 ### FullDebug
 Recompile all libraries with Debug flags on. This provides the most useful and detailed info.   
 And you can then use GDB to do the debug.
