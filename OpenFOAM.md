@@ -121,7 +121,8 @@ if (debug)
 ```
 ### FullDebug
 Recompile all libraries with Debug flags on. This provides the most useful and detailed info.   
-And you can then use GDB to do the debug.
+And you can then use GDB to do the debug.   
+However when trying to print variable in gdb with ofLocal23xDebug -> `value has been optimized out`. May need to recompile with option `gcc -O0`. Could try a simple program first though to be sure.
 
 ## OpenFOAM 容易忽略的setting
 1. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
