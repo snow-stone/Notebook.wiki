@@ -104,6 +104,17 @@ Not recommended. See [scotch may not be built by icc](https://www.cfd-online.com
 ### Debug build on HPC 
 [Debug build](https://gitlab.mecaflu.ec-lyon.fr/hluo/openfoamNewtonian_CuveMelange/wikis/installation-and-setting-of-localinstall-2.3.x-on-newton)
 
+## Debug
+### Info
+This is the most simple way to do while the disadvantage is that the source code need to be recompiled and once the debug is done you need to clean all Info you have added.
+### DebugSwitch
+Awkward that changing the global DebugSwitch/controDict dictionary (`$WM_PROJECT_DIR/etc/controDict`) on HPC that I am working on is not gonna work. But from OpenFOAM-2.3, the DebugSwitch can be overwritten in the local `system/controDict` file.   
+Good news: it can work both on Opt and Debug mode of openfoam thus providing additional info for both modes.
+Advantage over the first one: You can turn off `these particular Info` by just switching to 0.
+### FullDebug
+Recompile all libraries with Debug flags on. This provides the most useful and detailed info.   
+And you can then use GDB to do the debug.
+
 ## OpenFOAM 容易忽略的setting
 1. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
 2. 计算的时候可以试一试不要满载，因为communication也很重要，用全部的核也许会让mpi更吃力也说不定
