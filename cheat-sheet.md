@@ -6,6 +6,7 @@
     - [BASH](#bash)
     - [vi](#vi)
   - [softs](#softs)
+    - [gdb](#gdb)
     - [*.pdf : evince](#pdf-evince)
     - [*.djvu : atril](#djvu-atril)
     - [*.png : eog](#png-eog)
@@ -117,6 +118,15 @@ $ file *.a         ar archive
 ```
 
 ## softs
+### gdb
+```cpp
+$ gdb icoFoam
+$ b icoFoam.C:75  # insert break point at line 75
+$ run             # run the executable
+$ n               # next line : not include files nor functions
+$ s               # next line : include files or functions
+$ p a             # print value of variable a
+```
 ### *.pdf : evince  
 ### *.djvu : atril 
 Tried djvulibre.x86_64 on CentOS, doesn't work  
