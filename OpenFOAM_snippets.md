@@ -92,6 +92,15 @@ The important point is : the only difference between equations of full resolved 
 
 In Holzmann's derivation (P85), says that we are actually resolving a modified pressure field. And that's true. How far it is from the real pressure then? It seems to be negligable [Isotropic part of Reynolds/SGS stress](https://www.cfd-online.com/Forums/openfoam-programming-development/148084-issues-modelling-isotropic-part-reynolds-sgs-stresses.html). Again, if no turbulence model is introduced, we resolve the real pressure. If there is turbulence model, the only difference will be "we are actually resolving the modified pressure" while the resolution procedure remains the same. Again beautiful in a programming sense.
 
+Here rewrite the Equations to demonstrate the beauty:   
+sigma = 2 * nu_ * D + ( (2/3*mu_ + kappa_) * div(U) - p) * I  (Most general form of stress term for Newtonian fluid)   
+with kappa_ = 0   
+sigma = 2 * nu_ * D + ( 2/3*mu_ * div(U) - p) * I   
+with incompressibility   
+sigma = 2 * nu_ * D - p * I   
+When turbulent   
+sigma = 2 * nut_ * D - (p*) * I (nu_ -> nut_ and p -> p* and that's all !)   
+
 # Utility
 ## R
 R for Reynolds stress, which is composed with an isotropic part and Reynolds-Averaged shear rate stress.   
