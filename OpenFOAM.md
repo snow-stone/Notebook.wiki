@@ -69,7 +69,8 @@ A3 : Uf is specific for pimpleDyMFoam for the face velocity.
 8. Slides with some tips [programming in OpenFOAM](http://www.ara.bme.hu/~hernadi/OpenFOAM/_downloads/) Quite vaste presentation  
 9. Github wyldckat (utilities, OpenFOAM-ibm... ) [wyldckat](https://github.com/wyldckat)
 10. Forum : [cfd-china](http://www.cfd-china.com/categories?loggedin)  [CFDpedia](http://dyfluid.com/CFDpedia.html)
-11. [OpenFOAM training archive](http://caelinux.org/wiki/index.php/Doc:OpenFOAM) 
+11. [OpenFOAM training archive](http://caelinux.org/wiki/index.php/Doc:OpenFOAM)
+12. [OpenFOAM_Workshops](https://sourceforge.net/projects/openfoam-extend/files/OpenFOAM_Workshops/) 
 
 ## OpenFOAM variations
 ### Between versions
