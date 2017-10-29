@@ -142,6 +142,18 @@ An ipython is also implemented. Get from package anaconda.
 ### *.c *.cpp : eclipse
 ### visualization : gnuplot, matplotlib, paraview
 gnuplot is yum installed   
+```bash
+# this is a snippet to plot Residuals
+set logscale y
+set title "Residuals"
+set ylabel 'Residual'
+set xlabel 'Iteration'
+plot "< cat log.icoFoam | grep 'Solving for Ux' | cut -d' ' -f9" title 'Ux' with lines,\
+"< cat log.icoFoam | grep 'Solving for Uy' | cut -d' ' -f9" title 'Uy' with lines,\
+"< cat log.icoFoam | grep 'Solving for Uz' | cut -d' ' -f9" title 'Uz' with lines,\
+"< cat log | grep 'Solving for p' | cut -d' ' -f9 | tr -d ','" title 'p' with lines
+pause 1000
+```
 matplotlib is from anaconda   
 paraview can get compiled version. And usually the compiled version on official website is better than precompiled version that yum installed. Ex: Edit -> Find Data is not working on my yum installed paraview.
 
