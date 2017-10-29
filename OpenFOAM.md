@@ -108,6 +108,10 @@ Not recommended. See [scotch may not be built by icc](https://www.cfd-online.com
 ### Info
 This is the most simple way to do while the disadvantage is that the source code need to be recompiled and once the debug is done you need to clean all Info you have added.
 ### DebugSwitch
+DebugSwitch level  
+Global `$WM_PROJECT_DIR/etc/controlDict`   
+Secondary `$HOME/.OpenFOAM/$WM_PROJECT_VERSION/controlDict`   
+Personal  `$case/system/controlDict`   
 Awkward that changing the global DebugSwitch/controDict dictionary (`$WM_PROJECT_DIR/etc/controDict`) on HPC that I am working on is not gonna work. But from OpenFOAM-2.3, the DebugSwitch can be overwritten in the local `system/controDict` file.   
 Good news: it can work both on Opt and Debug mode of openfoam thus providing additional info for both modes.
 Advantage over the first one: You can turn off `these particular Info` by just switching to 0.
