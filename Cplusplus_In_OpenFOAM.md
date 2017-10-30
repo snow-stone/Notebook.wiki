@@ -19,6 +19,14 @@
   - [turbulenceModel](#turbulencemodel)
 - [Utility](#utility)
   - [R](#r)
+- [Old Notes : cplusplus in OpenFOAM](#old-notes-cplusplus-in-openfoam)
+  - [Overloading:](#overloading)
+  - [Inline](#inline)
+  - [Examples: Class Vector](#examples-class-vector)
+  - [autoPtr](#autoptr)
+  - [pTraits 封装 scalar label bool](#ptraits-scalar-label-bool)
+- [OpenFOAM研究博文集](#openfoam)
+
 
 
 # Basis
@@ -188,3 +196,182 @@ R for Reynolds stress, which is composed with an isotropic part and Reynolds-Ave
 -I*p + tau   
 or   
 `((2.0/3.0)*I)*k_ - nut_*twoSymm(fvc::grad(U_))` in KEpsilon.
+
+# Old Notes : cplusplus in OpenFOAM
+## Overloading:
+1. Overloading of functions: same function name but different parameters are "different functions" in C++  
+2. Overloading operators (ref lecture.MIT Cpp Leture 9)
+
+The use of reference in OpenFOAM :  
+1. Would like to change the variable passed in the function.
+```cpp
+void change(double &x){...}
+```
+In the function call, pass the name of an array is in fact passing a pointer variable (or its reference ?)  
+2. Avoid copy of big arrays in the function.
+```cpp
+void checkword(const string& s){...}
+```
+## Inline
+When compiling, inlined functions will be, in the form of part of the executable, at the place of the function call so that at execuation the program need not to search for this function. This increases the size of executable but reduce the memory required.  
+**Includes:**  
+Normally, .cpp or .C will include .H. But it seems in OpenFOAM, .H includes also .C.  
+**Inline and includes:**  
+Take Vector.H (openFOAM-4.0) as exemple
+```cpp
+Class Vector
+:
+      public VectorSpace ...
+// some lines
+// then begins the constructors declaration, the inlined constructors
+      inline Vector();
+// more inlined constructors
+// some other lines
+
+// outside the class declaration
+#include "VectorI.H"  // do the implementation of all inlined functions in "vectorI.H".
+```
+
+## Examples: Class Vector
+Vector is father class of vector(vector of scalar), labelVector, floatVector, complexVector.  
+In folder vector: vector.H contains typedef
+```cpp
+typedef Vector<scalar> vector;
+```
+And in vector.C contains static members' initialization (static members need absolutely initialization and must be outside the declaration, maybe this is why they made vector.C outside the vector.H). Take a closer look at these members (inherited from VectorSpace, didn't see initialization at level VectorSpace though...), we see something like
+```cpp
+const Foam::vector Foam::vector::vsType::one(vector::uniform(1));
+//    type         namespace::vector::vsType::one(vector::uniform(1));
+//                            class name defined in vector.H     
+//                                    vsType is defined in VectorSpace, inherited (as a member) by Vector thus vector
+//                                            one is a function of father class
+//                                                wait a minite, why referering back to vector....?? Except that uniform is recongnizable by vector
+```
+Here the vsType is defined by typedef so it's a type or class, but it is at the same time member of father class, so we can do things like : 
+```cpp
+vector::vsType::one
+// son class :: father class :: father class methods. I think this is what this means.
+```
+Go back to Class Vector. In file VectorI.H
+```cpp
+template<class Cmpt>
+inline Foam::Vector<Cmpt>::Vector(const Foam::zero)
+:
+    Vector::vsType(Zero)
+{}
+```
+This may be confusing, there seems to be an excess use of word "Vector". But remember Vector<Cmpt> is declared as class template so if we say Class Vector we mean Class Vector<Cmpt>. And this is outside the class delcaration, we must have the **complete naming** of the class then name of function (here, Vector is a constructor, which will bear the same name "Vector", but remember it is still a templated constructor). And this templated constructor defines itself by using vsType(Zero). Hope this is a Car(data for initialization) expression.  
+The Zero in parenthese is defined (eclipse finds it way to) zero.H
+```cpp
+// Attention, this is outside declaration class zero, so Global in the meanning of namespace Foam
+// Global zero
+static const zero Zero;
+```
+_Details_: in the call above vsType(Zero), it is not vsType(Foam::Zero), Maybe it's not necessary.  
+Apart from this, we need to pay very attention to the inheritage relationship : the class VectorSpace is not exactly the same at all places because:
+```cpp
+// VectorSpace.H
+template<class Form, class Cmpt, direction Ncmpts>
+class VectorSpace
+{
+public:
+// some lines
+
+    //- VectorSpace type
+    typedef VectorSpace<Form, Cmpt, Ncmpts> vsType;
+
+// Vector.H
+template<class Cmpt>
+class Vector
+:
+    public VectorSpace<Vector<Cmpt>, Cmpt, 3>
+{...}
+```
+The `Form` in the general template is replcaced by `Vector<Cmpt>` and `Ncmpts` by `3`. So the `vsType` may already changes in the scope of Vector. Its equivalence may be `VectorSpace<Vector<Cmpt>, Cmpt, 3>`. We at abstraction (here more of replacement of arguments) level.
+
+**_Conclusion_**: vsType(Zero) is not a CarObject(data for initialization), it merely use Zero (a constructor other than data) as the Vector's constructor. But a constructor in parenthese. Maybe because it's static??
+
+This is a CarObject(data for initilization)   
+**A primitive class template instantiation example:**  
+[cplusplus.com](http://www.cplusplus.com/doc/tutorial/templates/)
+```cpp
+template <class T>
+class mypair {
+    T values [2];
+  public:
+    mypair (T first, T second)
+    {
+      values[0]=first; values[1]=second;
+    }
+};
+// Object initialization
+mypair<int> myobject (115, 36);
+mypair<double> myfloats (3.0, 2.18);
+```
+**_Conclusion_**: this is an object instantiation and initialization whereas above is not (nothing objects, we are at level of class templates and more specifically its constructor). _**Need to see implementation of constructors.**_
+
+## autoPtr
+in file autoPtr.H  
+Class   
+`Foam::autoPtr`  
+Description :  
+An auto-pointer similar to the STL `auto_ptr` but with automatic casting to a reference to the type and with pointer allocation checking on access.
+
+this is expected to work (to my understanding) with `runTimeSelectionTables.H` with many macros. 
+
+## pTraits 封装 scalar label bool
+在各种比较顶层的类中还在用到非常底层的类pTraits，为什么？为了flexibility，比如在fixedValueFvPatchField的构造函数中赋值处出现：
+```cpp
+// In file fvPatchField.C
+        fvPatchField<Type>::operator=(pTraits<Type>::zero);
+```
+代码里面的pTraits<Type>::zero是一个static成员，是template specialization后的具体实现
+```cpp
+// scalar
+pTraits<Scalar>::zero = 0.0; // 此处为Scalar，最终编译器会明白其实是pTraits<scalar>::zero = 0.0
+// label
+pTraits<label>::zero = 0;
+// bool
+Foam::pTraits<bool>::zero = false;
+```
+Scalar类 = pTraits<Scalar>，属于pTraits模板(C++)类的一种可能，而它又是doubleScalar和floatScalar两个类的模板(Macro)，这样减少了代码的量，用Scalar类衍生出（非继承）了doubleScalar和floatScalar，最后再运用Macro通过WM_DP的值typedef(typedef可以理解成别名)其中一个为scalar。最终暴露在外面的就仅仅有scalar而已。
+
+# OpenFOAM研究博文集
+我基于OF-2.3.x代码来研究
+
+3. OpenFOAM 中不可压缩湍流大涡求解器oodles说明 [oodles replaced by pisoFoam from OF-1.6](https://openfoamwiki.net/index.php/Oodles)
+Make/Options里面的
+```cpp
+#用到的动态连接库
+EXE_LIBS = \
+```
+其中`pEqn.solve(mesh.solver(p.name() + "Final"))`表示在最后一次迭代使用fvSolution里面的pFinal的求解器
+
+4. OpenFOAM的神奇方程定义方式的背后  
+fvMatrix有两个基本变量A,b，初始化为0，用于解方程AX=b(`tmp<volScalarField> A() const ?`).
+fvMatrices.C里面有Debug Flag，可能可以用于Debug使用
+```cpp
+defineTemplateTypeNameAndDebug(fvScalarMatrix, 0);
+defineTemplateTypeNameAndDebug(fvVectorMatrix, 0);
+defineTemplateTypeNameAndDebug(fvSphericalTensorMatrix, 0);
+defineTemplateTypeNameAndDebug(fvSymmTensorMatrix, 0);
+defineTemplateTypeNameAndDebug(fvTensorMatrix, 0);
+```
+我印象中N-S方程都是右边是-gradP，再对照看一下`== -fvc::grad(p)`  
+对于`solve(UEqn);`和`UEqn.solve();`一个是全局的函数（怎么看出来呢？），一个是fvMatrix类的成员函数  
+fvMatrix类里面还有重要变量psi_存储当前object的地址，以防将`fvm::ddt(U1)+fvm::div(phi,U2)`加到一起（实际求解的方程中有这样的情况？）
+```cpp
+        //- Const reference to GeometricField<Type, fvPatchField, volMesh>
+        //  Converted into a non-const reference at the point of solution.
+        const GeometricField<Type, fvPatchField, volMesh>& psi_;
+```
+ClassName类中定义有static int debug
+
+5. OpenFOAM 中雷诺时均湍流求解器turbFoam 使用  
+RASProperties里面：
+//是否运用湍流进行计算，on 为运用湍流模型，off 为不运用湍流模型
+turbulence on;
+//在创建湍流模型对象时候是否将下面设定的参数打印到屏幕上，on 打印，off 不打印
+printCoeffs on;
+
+6. pimple 算法简述  
