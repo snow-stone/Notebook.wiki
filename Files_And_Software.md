@@ -53,12 +53,10 @@
 1. Programmer en langage C++ - Claude Delannoy
 2. Je voudrais que quelqu'un m'attende quelque part - Anna Gavalda
 7. Réussir le DELF B2 - Auréliane Baptiste, Roselyne Marty
-3. Les eaux troubles du mojito - Philippe Delerm (chez gzhu)
 4. Fa yu TEF ci hui jing jie yu zi ce - Huo Feng, Su Zi
 
 ### A la maison tiroir de la desserte
-1. Dossier 10k : manque la convocation !
-2. Papier de soin. Envoyer-le apres re-inscription.
+1. Papier de soin. Envoyer-le apres re-inscription.
 
 # Softwares
 
@@ -101,6 +99,7 @@ b) how to specify the boundary name in 0/U and 0/p for the surfaces of *.stl ? I
 
 ### IDE
 1. Eclipse ptp neon.1 (both on windows and linux)
+2. Spyder
 
 
 **Maybe Mesh**
