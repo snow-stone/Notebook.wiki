@@ -34,6 +34,7 @@
 2. paraview doc
 3. notes/ppt on MPI (Cours d'idris)
 4. Physique des écoulements turbulents - Christophe Bailly
+5. FoamHouse. OpenFOAM GUIDE FOR BEGINNERS
 #### French Learning
 5. Lectures d'auteurs - Marie Barthe, Bernadette Chovelon
 6. Réussir le DELF B1 - Gilles Breton, Sylvie Lepage, Marie Rousse
