@@ -27,6 +27,5 @@
 7. newton整理disk空间
 6. OpenFOAM三类非求解器程序小结
 7. struct 和 class 有什么不同吗？ [StructAndClass](https://github.com/snow-stone/Notebook/wiki/Cplusplus_NewNote#syntax-for-constructor) 看斯坦福公开课 [编程範式](https://see.stanford.edu/Course/CS107/198)
-0. nice colon output [output](https://unix.stackexchange.com/questions/47832/is-there-a-simple-command-for-outputting-tab-delimited-columns)
 1. [channelFlow Validation](https://www.cfd-online.com/Forums/openfoam-verification-validation/183243-validation-turbulent-channel-flow-pisofoam-les.html)
 1. What is common "formally" for RAS AND LES. old paper printed at home.
