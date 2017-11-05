@@ -73,6 +73,9 @@
 
 ### BASH
 ```bash
+# To get a pretty print of columns 
+$ column -t someFile (From some package named bsdmainutils)
+
 # To have a nice print of $LD_LIBRARY_PATH
 $ echo $LD_LIBRARY_PATH  | cut -d: --output-delimiter=$'\n' -f1-
 
