@@ -139,3 +139,14 @@ foamyHexMesh的理念很好，它会生成规则的六面体网格，对于一�
 SimpleGrading 计算器
 https://openfoamwiki.net/index.php/Scripts/blockMesh_grading_calculation
 
+### checkMesh criteria
+```cpp
+// OpenFOAM-2.3.x/src/OpenFOAM/meshes/primitiveMesh/primitiveMeshCheck/primitiveMeshCheck.C
+// * * * * * * * * * * * * * * Static Data Members * * * * * * * * * * * * * //
+
+Foam::scalar Foam::primitiveMesh::closedThreshold_  = 1.0e-6;
+Foam::scalar Foam::primitiveMesh::aspectThreshold_  = 1000;
+Foam::scalar Foam::primitiveMesh::nonOrthThreshold_ = 70;    // deg
+Foam::scalar Foam::primitiveMesh::skewThreshold_    = 4;
+Foam::scalar Foam::primitiveMesh::planarCosAngle_   = 1.0e-6;
+```
