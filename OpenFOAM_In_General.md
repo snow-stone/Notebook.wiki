@@ -43,6 +43,11 @@
 11. [OpenFOAM training archive](http://caelinux.org/wiki/index.php/Doc:OpenFOAM)
 12. [OpenFOAM_Workshops](https://sourceforge.net/projects/openfoam-extend/files/OpenFOAM_Workshops/) 
 
+## Usage tips
+1. Remember to do `source $FOAM_BASH` instead of `bash $FOAM_BASH`. **It's different !** This is found while testing easybuild's OpenFOAM builds.
+2. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
+3. 计算的时候可以试一试不要满载，因为communication也很重要，用全部的核也许会让mpi更吃力也说不定
+
 ## OpenFOAM variations
 ### Between versions
 C++ 11 standards... [OF-4.x and OF-1606+](https://www.cfd-online.com/Forums/openfoam/174109-what-differences-between-openfoam-4-0-openfoam-v1606.html)
@@ -66,18 +71,16 @@ OS : windows linux
 Online version 
 
 ## OpenFOAM build
-### Environment setting
-Remember to do `source $FOAM_BASH` instead of `bash $FOAM_BASH`. **It's different !** This is found while testing easybuild's OpenFOAM builds.
-
+### Build with gcc
 Official instructions : [OpenFOAM_LinuxBuild](http://openfoamwiki.net/index.php/Installation/Linux)  
 Auxiliary scripts for compiling 3rd Party dependencies for OpenFOAM : [scripts4OpenFOAM3rdParty](https://github.com/wyldckat/scripts4OpenFOAM3rdParty)
-### build with icc
+### Build with icc
 Not recommended. See [scotch may not be built by icc](https://www.cfd-online.com/Forums/blogs/kindle/3323-scotch-may-not-built-icc.html)
-### Debug build on HPC 
+### Debug build 
 [Debug build](https://gitlab.mecaflu.ec-lyon.fr/hluo/openfoamNewtonian_CuveMelange/wikis/installation-and-setting-of-localinstall-2.3.x-on-newton)
 
 ## Debug
-[debug](https://openfoamwiki.net/index.php/HowTo_debugging)
+[debug_openfoamwiki](https://openfoamwiki.net/index.php/HowTo_debugging)
 ### Info
 This is the most simple way to do while the disadvantage is that the source code need to be recompiled and once the debug is done you need to clean all Info you have added.
 ### DebugSwitch   
@@ -105,13 +108,8 @@ Tools are
 4. Qt4?
 However when trying to print variable in gdb with ofLocal23xDebug -> `value has been optimized out`. May need to recompile with option `gcc -O0`. (However by verifying the log.Debug, it is compiled so) Could try a simple program first though to be sure.
 
-## OpenFOAM 容易忽略的setting
-1. 求散度，应该求的是phi通量在控制体上的和，而且phi需要是二进制，要不然精度不够  
-2. 计算的时候可以试一试不要满载，因为communication也很重要，用全部的核也许会让mpi更吃力也说不定
-3. vim的自动补全和高亮的插件用起来
-
-## OpenFOAM 助力
-### eclispe
+## 辅助使用 OpenFOAM
+### Eclispe
 Setting eclipse for openfoam [Setting](https://gitlab.mecaflu.ec-lyon.fr/hluo/openfoamNewtonian_CuveMelange/wikis/archive/setting-eclipse-for-openfoam)  
 ### vim 部分关键词高亮+自动补全
 vim插件可以补充一大部分的openfoam关键词，有两个相关链接：  
@@ -120,7 +118,7 @@ vim插件可以补充一大部分的openfoam关键词，有两个相关链接：
 使用：输入关键字的头几个字母，只需要按 ctrl n 或 ctrl p 就会显示出所有候选补全选项。但是，这个插件没有包括所有的 OpenFOAM 关键字，比如标准求解器以及 LES 湍流模型就没有包括。可以通过编辑 ~/.vim/syntax/foam256目录下的相应设置文件进行修改来对其进行扩展。
 ### swak4Foam
 
-## Mesh
+## 关于Mesh
 CFD界：网格对FVM计算重要性如何？
 
 Henry：当然网格大小对流体结构的求解是一个关键的因素。网格对LES/DES更加重要，因为在LES/DES中，网格和湍流尺度有关。网格大小、密度、分布应该小心处理。
@@ -138,6 +136,10 @@ foamyHexMesh的理念很好，它会生成规则的六面体网格，对于一�
 配合m4使用可以减少错误的发生，尤其是pimpleDyMFoam/mixerVesselAMI2D里面的Macro Script可以用于一般的2D extruded Mesh  
 SimpleGrading 计算器
 https://openfoamwiki.net/index.php/Scripts/blockMesh_grading_calculation
+
+### SnappyHexMesh
+
+### Pointwise
 
 ### checkMesh criteria
 ```cpp
