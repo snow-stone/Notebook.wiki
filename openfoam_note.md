@@ -1,3 +1,6 @@
+## controlDict
+可以在runTime把输出间隔改成(runTime;0.2s)<-(timeStep;20)
+
 ## utility
 
 ### sample
