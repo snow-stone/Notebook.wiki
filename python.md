@@ -72,4 +72,5 @@ solved by `$ conda install basemap`
 
 Plot csv data with mask [basic-plotting-in-python](http://research.endlessfernweh.com/basic-plotting-in-python/)   
 
-When saving a fig with legend outside the drawing, savefig will not include the legend but in spyder window you can `save image as`. This will do the trick.
+When saving a fig with legend outside the drawing, savefig will not include the legend but in spyder window you can `save image as`. This will do the trick. Or see
+[Placing the legend (bbox_to_anchor)](https://stackoverflow.com/questions/4700614/how-to-put-the-legend-out-of-the-plot)
