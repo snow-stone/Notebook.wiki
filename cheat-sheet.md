@@ -80,6 +80,9 @@ find . -name "*.[HC]" | xargs grep -sl "mesh.C()"
 
 ### BASH
 ```bash
+$ find . -maxdepth 2 -name 'job.72283.*'
+# Actually this will find ./xxx/job.72283.* (-maxdepth 2) if they exist.
+
 # To get a pretty print of columns 
 $ column -t someFile (From some package named bsdmainutils)
 
