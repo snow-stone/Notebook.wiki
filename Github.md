@@ -5,6 +5,14 @@
 [github中文cheatsheet](https://github.com/tiimgreen/github-cheat-sheet/blob/master/README.zh-cn.md)   
 [markdown好例子](https://gist.github.com/fanfeilong/9974180)   
 [markdown好例子](https://github.com/guodongxiaren/README)
+
+## Typical work flow
+```bash
+$ git add ** (file or folder)
+$ git status
+$ git commit -m '****'
+$ git push Notebook
+```
  
 ## Github
 词汇：  
