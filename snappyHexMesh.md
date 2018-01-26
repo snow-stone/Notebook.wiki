@@ -1,6 +1,14 @@
 # work flow
 
-## starting point
+## prepare one single *.stl renamed by part
+Why one single file ? Because I only know how to process snappyHexMesh with one single stl at hand.   
+Why renamed ? Because a stl file can be easily obtained from any CAD software without naming the right surfaces (where you will have to refer to their names in snappyHexMeshDict. That's also where you will set your boundary conditions afterwards. Surface mesh should have this information : which is entry1 which is entry2 which is outlet which is the wall.). This is how I hack:   
+1. _FreeCAD_ to create "fusion" of two crossing cylinders and export *.stl   
+2. _simflow_ (for one cylinder I used "split" and specify a "split angle 120" and "create a single geometry". I get three parts seperated and renamed. After saving simflow project. I got one single *.stl with three parts. End of game. However didn't work with fusion of cylinders) to create "New Face Group", choose the face by "Ctrl + click" and rename them. But when they are saved, there will be several *.stl files. Which seems not bad, we just need to stitch the files except for the fact that **most of them** are binary coded. Stitching is not evident for me.
+3. I said most of them, but there is one : the original one from which every thing is sperated which is human-readable. When I import this stl into _vcfd_(not for free!) I got two parts so I stitch them into one using text editor. How about the other stls ? File->Append->Append Options(merge with active submodel). This way the other stls are then known as "simflow_generated_STL". You can rename them in _vcfd_. After setting your snappyHexMesh options, save Project will create one single human-readable stl in constant/triSurface with all parts renamed.
+4. You can then use the snappyHexMeshDict generated from _vcfd_ to start snappying !
+
+## start snappying
 ```bash
 $ tree
 .
