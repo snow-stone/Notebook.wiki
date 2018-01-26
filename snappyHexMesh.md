@@ -8,7 +8,7 @@ Why renamed ? Because a stl file can be easily obtained from any CAD software wi
 3. I said most of them, but there is one : the original one from which every thing is sperated which is human-readable. When I import this stl into _vcfd_ (software not for free!) I got two parts so I stitch them into one using text editor. How about the other stls ? File->Append->Append Options(merge with active submodel). This way the other stls are then known as "simflow_generated_STL". You can rename them in _vcfd_. After setting your snappyHexMesh options, save Project will create one single human-readable stl in constant/triSurface with all parts renamed.
 4. You can then use the snappyHexMeshDict generated from _vcfd_ to start snappying !   
    
-Note : I think _vcfd_ can do this alone but I didn't figure out how...
+Note : I think _vcfd_ can do this alone (from CAD to the renamed stl) but I didn't figure out how...
 
 ## start snappying
 ```bash
@@ -24,6 +24,7 @@ $ tree
 |-- constant
 |   |-- LESProperties
 |   |-- transportProperties
+
 |   |-- triSurface
 |   |   `-- myHandStiching.stl
 |   `-- turbulenceProperties
