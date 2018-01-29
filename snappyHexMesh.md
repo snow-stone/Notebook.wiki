@@ -10,6 +10,8 @@ Why renamed ? Because a stl file can be easily obtained from any CAD software wi
    
 Note : I think _vcfd_ can do this alone (from CAD to the renamed stl) but I didn't figure out how...
 
+[Using simFlow : How to separate faces from a geometry](https://help.sim-flow.com/userguide/how-to-separate-faces-from-a-geometry/)
+
 ## start snappying
 ```bash
 $ tree
