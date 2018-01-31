@@ -7,6 +7,16 @@
 - [matplotlib](#matplotlib)
   - [sources](#sources)
 
+# debug
+```bash
+$ python -t script.py
+# This will warn you if you have mixed tabs and spaces
+
+$ cat -A script.py
+# On *nix systems, you can see where the tabs
+```
+Choose a programming editor not a word editor. (vim > gedit)
+
 # module
 ## module search path
 sys.path 和 $PYTHONPATH
