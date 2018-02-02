@@ -80,6 +80,10 @@ find . -name "*.[HC]" | xargs grep -sl "mesh.C()"
 
 ### BASH
 ```bash
+$ nvidia-smi
+# check for graphic card status
+# both Xorg and gnome-shell stores for cache (computer has already run for many days). After rebooting, there will be much less.
+
 $ find . -maxdepth 2 -name 'job.72283.*'
 # Actually this will find ./xxx/job.72283.* (-maxdepth 2) if they exist.
 
