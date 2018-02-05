@@ -77,3 +77,8 @@ Even if we can convert a ISO-8859-1 file to UTF-8 using texmaker, it won't chang
 Use ISO-8859-1 and type using Canadian Multilanguage of windows by using a "pure" windows editor like "Sublime Text 2". Compile using texmaker in win10 Bash.  
 Or the 法文断词 using always the UTF-8 encoding. Typing `\'e` will give `é`, which is tiring.  
 I am applying the first.
+
+
+## bibtex
+bibtex seems to load the *.bib file at the head of *.tex then proceed. But there will be no special character like "&", if there is tex will bring up error.   
+How to escape then `&` ? Use `\&`
