@@ -11,6 +11,12 @@ write derivative using prime
 $ ... f' ...$
 ```
 
+## latexdiff
+Requires installation
+```bash
+$ latexdiff draft.tex revision.tex > diff.tex
+```
+
 ## What do we do when we have missing packages? 
 Follow the first answer from [tex.stackexchange](https://tex.stackexchange.com/questions/1137/where-do-i-place-my-own-sty-or-cls-files-to-make-them-available-to-all-my-te/20121#20121) and do the following steps. Take "missing authblk.ins" as example.
 1. Search for package name from site [CTAN](https://ctan.org/pkg/authblk?lang=en) and download
