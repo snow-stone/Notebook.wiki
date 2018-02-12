@@ -14,7 +14,7 @@ $ ... f' ...$
 ## What do we do when we have missing packages? 
 Follow the first answer from [tex.stackexchange](https://tex.stackexchange.com/questions/1137/where-do-i-place-my-own-sty-or-cls-files-to-make-them-available-to-all-my-te/20121#20121) and do the following steps. Take "missing authblk.ins" as example.
 1. Search for package name from site [CTAN](https://ctan.org/pkg/authblk?lang=en) and download
-2. There is a README introducing how to install for example *.sty.
+2. There is a README introducing how to install for example *.sty. (or *.sty which requires no installation [ex: ulem.sty required by latexdiff], just put it at the right place /home/hluo/texmf/tex/latex/local/)
 ```bash
 $ latex authblk.ins
 ```
