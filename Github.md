@@ -14,6 +14,7 @@ $ git commit -m '****'
 $ git push Notebook
 
 $ git pull Notebook # get update from remote without cloning all
+$ git reset HEAD <file> # get file unstaged
 ```
  
 ## Github
