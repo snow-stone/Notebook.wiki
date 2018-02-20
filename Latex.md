@@ -1,4 +1,28 @@
 ## latex
+
+### Install texlive
+A full installation is different from an ordinary one.   
+```
+$ sudo yum install texlive
+$ sudo yum install texlive-*  # much more packages 
+```
+Fonts installation : folder 'fonts' at the same level as 'tex' 
+```
+[texmf]$ tree
+.
+|-- fonts 
+|   `-- truetype
+|       `-- chinese
+|           `-- simsun.ttf
+`-- tex 
+    `-- latex
+        `-- local
+            |-- authblk.sty
+            |-- siunitx.sty
+            `-- ulem.sty
+
+```
+
 ### In Equations 
 make the letter bold and italic.
 ```
