@@ -101,19 +101,49 @@ For additional information on amsmath, use the `?' option.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
 ```
 
-## Latex decoding "directly" French Alphabet like "é"
-### Env : Win10 bash texmaker and x11
+## Latex input French Alphabet like "é" 
+### A ISO-8859-1 encoding solution
+Env : Win10 bash texmaker and x11   
 After setting the environment variable DISPLAY, invoke texmaker we get a GUI. However, typing French using Canadian Multilanguage input method (which is in principle in windows OS) won't do in this GUI.   
 More importantly, Incoding by UTF-8 will not give the right "é" decoded, instead it gives "Ã©".
 Whereas incode by ISO-8859-1 and all special characters are then well decoded.   
-Even if we can convert a ISO-8859-1 file to UTF-8 using texmaker, it won't change the incoding for these characters or UTF-8 doesn't do these alphabets. Anyway, converting is tested and it won't work.   
-### No-direct way? 
-法文断词 （一份不太简短的LATEX 2ε 介绍）
-### What am I applying ? 
-Use ISO-8859-1 and type using Canadian Multilanguage of windows by using a "pure" windows editor like "Sublime Text 2". Compile using texmaker in win10 Bash.  
-Or the 法文断词 using always the UTF-8 encoding. Typing `\'e` will give `é`, which is tiring.  
-I am applying the first.
+Even if we can convert a ISO-8859-1 file to UTF-8 using texmaker. Anyway, converting only the tex file format is tested and it won't work.   
+So what am I applying ? 
+Use ISO-8859-1 and type using Canadian Multilanguage of windows by using a "pure" windows editor like "Sublime Text 2". Compile using texmaker in win10 Bash.
+### Two UTF-8 encoding solutions  
+#### 1.法文断词 
+using always the UTF-8 encoding. Typing `\'e` will give `é`, which is tiring.
+#### 2.Package inputenc
+`\usepackage[utf8]{inputenc}`
+```latex
+% !TEX encoding = UTF-8
+% !TEX program = pdflatex
+\documentclass{article}
+\usepackage{CJKutf8}
+\usepackage[utf8]{inputenc} % optional
+\usepackage[T1]{fontenc}
 
+\begin{document}
+% We always use CJK package globally to prevent some bugs.
+\begin{CJK}{UTF8}{gbsn}
+
+Without \texttt{CJKutf8} package, the result will be wrong.
+
+Café: 咖啡厅
+
+Gödel: 哥德尔
+
+© 版权所有
+
+\clearpage\end{CJK}
+\end{document}
+```
+##### Upside
+Works with Chinese, French and German
+##### Downside
+Well, if we want to add **section** names in Chinese for example and put it in the table of contents, this will cause trouble. But if we just want to have several words as comments to ease reading, this solution works perfectly.
+##### Note
+If using bibtex, the `*.bib` file must also be encoded in UTF-8
 
 ## bibtex
 bibtex seems to load the *.bib file at the head of *.tex then proceed. But there will be no special character like "&", if there is tex will bring up error.   
