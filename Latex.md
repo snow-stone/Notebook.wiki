@@ -101,6 +101,70 @@ For additional information on amsmath, use the `?' option.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
 ```
 
+## Latex write in Chinese
+### solution ctex
+Not included in defaut texlive full package
+### solution CJKutf8 (see also in Latex input French Alphabet)
+```latex
+\documentclass{article}
+\usepackage{CJKutf8}
+ 
+\begin{document}
+ 
+\begin{CJK*}{UTF8}{gbsn}  % gkai : this is 楷体
+ 
+\section{前言}
+在该第一部分中的一些额外的元素可以被添加。巴贝尔包将采取的翻译服务.
+
+\section{关于数学部分}
+在本节中的一些数学会使用数学模型含中文字符显示。
+ 
+\end{CJK*}
+ 
+\vspace{0.5cm} % A white space
+ 
+\noindent
+You can also insert Latin text in your document
+ 
+\vspace{0.5cm}
+ 
+\noindent
+\begin{CJK*}{UTF8}{bsmi} % bkai : this is 楷体
+這是一個傳統的中國文字
+\end{CJK*}
+ 
+\end{document}
+```
+### xeCJK solution
+```latex
+% !TEX encoding = UTF-8
+% !TEX program = xelatex
+
+% package xeCJK utilise xelatex to compile
+
+\documentclass{article}
+ 
+\usepackage{xeCJK}
+ 
+\setCJKmainfont{simsun.ttf}
+\setCJKsansfont{simhei.ttf}
+\setCJKmonofont{simfang.ttf}
+ 
+\begin{document}
+ 
+\section{前言}
+在该第一部分中的一些额外的元素可以被添加。巴贝尔包将采取的翻译服务.
+ 
+\section{关于数学部分}
+在本节中的一些数学会使用数学模型含中文字符显示。
+ 
+\vspace{0.5cm}
+ 
+這是一個傳統的中國文字
+\end{document}
+
+```
+
 ## Latex input French Alphabet like "é" 
 ### A ISO-8859-1 encoding solution
 Env : Win10 bash texmaker and x11   
