@@ -1,11 +1,13 @@
 ## latex
 
-### Install texlive
-A full installation is different from an ordinary one.   
+### Installation
+#### Texlive
+A full installation of texlive is different from an ordinary one.  
 ```
 $ sudo yum install texlive
-$ sudo yum install texlive-*  # much more packages 
+$ sudo yum install texlive-*  # much more packages including /usr/share/texlive/texmf-dist/tex/xelatex/xecjk/xecjk.sty
 ```
+#### Fonts
 Fonts installation : folder 'fonts' at the same level as 'tex' 
 ```
 [texmf]$ tree
@@ -21,6 +23,10 @@ Fonts installation : folder 'fonts' at the same level as 'tex'
             |-- siunitx.sty
             `-- ulem.sty
 
+```
+#### Texmaker
+```
+$ sudo yum install texmaker # here only the editor will be installed as texlive has set compilers and packages ready.
 ```
 
 ### In Equations 
