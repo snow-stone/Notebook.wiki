@@ -12,6 +12,8 @@ $ git add ** (file or folder)
 $ git status
 $ git commit -m '****'
 $ git push Notebook
+# or 
+$ git push Notebook master
 
 $ git pull Notebook # get update from remote without cloning all
 $ git reset HEAD <file> # get file unstaged
