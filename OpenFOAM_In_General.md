@@ -107,6 +107,21 @@ Tools are
 3. Eclipse?
 4. Qt4?
 However when trying to print variable in gdb with ofLocal23xDebug -> `value has been optimized out`. May need to recompile with option `gcc -O0`. (However by verifying the log.Debug, it is compiled so) Could try a simple program first though to be sure.
+### mpi configration [openfoam-installation](https://www.cfd-online.com/Forums/openfoam-installation/71741-pstream-library-error-parallel-mode.html)
+#### for openmpi in system's environment
+```bash
+# $WM_PROJECT_DIR/etc/bashrc
+$ export WM_MPLIB=SYSTEMOPENMPI
+# $WM_PROJECT_DIR/etc/config/settings.sh
+$ export FOAM_MPI=openmpi-system
+```
+#### for openmpi in thirdParty
+```bash
+# $WM_PROJECT_DIR/etc/bashrc
+$ export WM_MPLIB=OPENMPI
+# $WM_PROJECT_DIR/etc/config/settings.sh
+$ export FOAM_MPI=openmpi-1.6.5   # the very version in ThirdParty dir
+```
 
 ## 辅助使用 OpenFOAM
 ### Eclispe
