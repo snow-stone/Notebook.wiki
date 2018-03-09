@@ -84,3 +84,14 @@ Plot csv data with mask [basic-plotting-in-python](http://research.endlessfernwe
 
 When saving a fig with legend outside the drawing, savefig will not include the legend but in spyder window you can `save image as`. This will do the trick. Or see
 [Placing the legend (bbox_to_anchor)](https://stackoverflow.com/questions/4700614/how-to-put-the-legend-out-of-the-plot)
+
+# MY NOTES
+## numpy.ndarray
+Operators for accessing element of a ndarray : `[]`. Like a list
+```python
+data=np.genfromtxt('fileName',delimiter=' ') # returns a numpy.ndarray. File is 2 dimensional : 2darray
+
+data.shape # returns dimension of data : data.shape[0]=nb of lines; data.shape[1]=nb of colons
+
+data1=data[data[:,1].argsort()] # sort by data's 2nd colon and return a 2darray
+```
