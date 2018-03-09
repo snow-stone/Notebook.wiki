@@ -94,4 +94,6 @@ data=np.genfromtxt('fileName',delimiter=' ') # returns a numpy.ndarray. File is 
 data.shape # returns dimension of data : data.shape[0]=nb of lines; data.shape[1]=nb of colons
 
 data1=data[data[:,1].argsort()] # sort by data's 2nd colon and return a 2darray
+
+yPlus=np.zeros(length) # initialization 
 ```
