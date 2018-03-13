@@ -263,7 +263,19 @@ $ screen -ls # check running screen sessions
 $ screen -r  # re-attach to session
 ```
 
-
+When runnning in screen, may have problem with dynamic library. Because [LD_LIBRARY_PATH is set to empty](https://unix.stackexchange.com/questions/43729/how-does-screen-impact-environment-variables). Need to reload the whole openfoam environment.
+```bash
+$ which pimpleFoam | xargs ldd
+# openfoam libraries properly found
+$ screen
+$ echo $LD_LIBRARY_PATH
+# there is none !
+$ which pimpleFoam | xargs ldd
+# libOpenFOAM.so not found etc...
+# so reload the whole openfoam environment
+$ which pimpleFoam | xargs ldd
+# properly found. 
+```
 
 # OS win10
 
