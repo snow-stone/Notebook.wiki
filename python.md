@@ -84,6 +84,19 @@ Plot csv data with mask [basic-plotting-in-python](http://research.endlessfernwe
 
 When saving a fig with legend outside the drawing, savefig will not include the legend but in spyder window you can `save image as`. This will do the trick. Or see
 [Placing the legend (bbox_to_anchor)](https://stackoverflow.com/questions/4700614/how-to-put-the-legend-out-of-the-plot)
+## trick
+```python
+# print in latex mode and variable values using ax.legend
+from matplotlib import pyplot as plt
+import matplotlib.mlab as mlab
+
+fig,ax = plt.subplots()
+mu = np.mean(variable)
+sigma = np.std(variable)
+y = mlab.normpdf(bins, mu, sigma)
+ax.plot(bins, y, '--', color='blue', linewidth=5, label='Gauss fit '+r'$\mu=%.4f, \sigma=%.4f$'%(mu, sigma))
+ax.legend(...)
+```
 
 # MY NOTES
 ## numpy.ndarray
