@@ -169,7 +169,7 @@ mean=np.zeros(***.shape) # some primitive type : list has no attribute "shape".
 data1=data[data[:,1].argsort()] # sort by data's 2nd colon and return a 2darray
 
 # change of coordinates
-# original (coordinate x): x[0]   0 |---------> 1   r[-1]
+# original (coordinate x): x[0]   0 |---------> 1   x[-1]
 # objectif (coordinate r): r[-1]  1 <---------| 0   r[0]
 
 # x = 1-r => r = -x+1    BUT!!! It's not true in python !!!
@@ -177,11 +177,17 @@ data1=data[data[:,1].argsort()] # sort by data's 2nd colon and return a 2darray
 # explanation :
 
 # x is an uniform serie from 0 to 1
-#    math(but not true)  python               or just look at x[0]
-# or x   = [0, 1]        [0,  1]                 x[0] = 0
-#   -x   = [-1,0]        [0, -1]                -x[0] = -0 = 0
-# r=-x+1 = [0, 1]        [1,  0]           r[0]=-x[0] + 1 = 1     What we are expecting is r[0]=0 !
-# r=r[::-1]              [0,  1]
+#    math(but not true)    python             or just look at x[0]
+# or x   = [0, 1]          [0,  1]               x[0] = 0
+#   -x   = [-1,0]          [0, -1]              -x[0] = -0 = 0
+# r=-x+1 = [0, 1]          [1,  0]         r[0]=-x[0] + 1 = 1     What we are expecting is r[0]=0 !
+# r=r[::-1]                [0,  1]
+
+# corollary : if we don't do the last inversion operation.
+#             r will be a decreasing "interval". When calculating integrals
+#             delta(r) = delta(r_n) - delta(r_{n-1}) which will be negative
+#             For each x in [0, 1], f(x)>0. integrate.simps(f,x) > 0
+#             whereas                       integrate.simps(f,r) < 0
 
 # conclusion : an interval is not a array. The convention is
 #              set to [a,b] where a =< b in the sense of intervals
