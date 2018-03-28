@@ -99,14 +99,34 @@ ax.legend(...)
 ```
 
 # MY NOTES
+## system
+```python
+# this will do "echo $HOME" in a bash env. 
+# When lancing the script in Spyder. Nothing is printed.
+# When lancing like in terminal "python *.py" there will be $HOME echoed.
+os.system("echo $HOME")
+ 
+# retrieve return values from bash
+# this will get you the hostname of the current machine
+hostname = os.popen("hostname").read().strip() 
+print hostname
+
+```
 ## numpy.ndarray
 Operators for accessing element of a ndarray : `[]`. Like a list
 ```python
+# dimension
 data=np.genfromtxt('fileName',delimiter=' ') # returns a numpy.ndarray. File is 2 dimensional : 2darray
-
 data.shape # returns dimension of data : data.shape[0]=nb of lines; data.shape[1]=nb of colons
+data[N] # will indicate then the N-th line of the 2D data
+data[:,0] # the first colon of the 2D data
+data[:3,0] # first 3 lines of the first colon : as a 1D array
 
+# initialization
+yPlus=np.zeros(length)  
+mean=np.zeros(***.shape) # some primitive type : list has no attribute "shape".
+
+# sort
 data1=data[data[:,1].argsort()] # sort by data's 2nd colon and return a 2darray
-
-yPlus=np.zeros(length) # initialization 
+ 
 ```
