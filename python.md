@@ -172,7 +172,8 @@ data1=data[data[:,1].argsort()] # sort by data's 2nd colon and return a 2darray
 # original (coordinate x): x[0]   0 |---------> 1   x[-1]
 # objectif (coordinate r): r[-1]  1 <---------| 0   r[0]
 
-# x = 1-r => r = -x+1    BUT!!! It's not true in python !!!
+# intuitively we have
+# x = 1-r => r = -x+1    BUT!!! The result will not be what we expect above in python language !!!
 # f(r) = f(1-x)
 # explanation :
 
