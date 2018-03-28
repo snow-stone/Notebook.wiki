@@ -99,6 +99,9 @@ ax.legend(...)
 ```
 
 # MY NOTES
+## keyword global
+Don't know how to use. Want to use this functionality taking **global parameters** like `sizeLabel` for plot in different modules.
+
 ## system
 ```python
 # this will do "echo $HOME" in a bash env. 
@@ -112,6 +115,31 @@ hostname = os.popen("hostname").read().strip()
 print hostname
 
 ```
+## list
+```python
+# get things(iteratable but not a list) into a list
+# for example a numpy.array
+l = np.linspace(0.005,0.035,num=10)
+listStr = [str(x) for x in l]       # here is a list of str
+
+# read several files and put them seperately in a list of data named : data
+def readLines(location,baseName,i):
+    data=np.genfromtxt(
+                        location
+                        +baseName
+                        +str(i)
+                        +'_U'
+                        +'.xy'
+                        ,delimiter=' ')
+    return data
+
+Nb_lines=160
+data=[]
+for i in range(Nb_lines):
+    #data[i] = readLines('../postProcessing/sets/1/','line',i)  ## list index out of range
+    data.append(readLines('../postProcessing/sets/0.5/','line',i))
+```
+
 ## numpy.ndarray
 Operators for accessing element of a ndarray : `[]`. Like a list
 ```python
@@ -128,5 +156,10 @@ mean=np.zeros(***.shape) # some primitive type : list has no attribute "shape".
 
 # sort
 data1=data[data[:,1].argsort()] # sort by data's 2nd colon and return a 2darray
- 
+
+# sqrt
+# var is a numpy array
+import numpy as np
+np.sqrt(var) # is good
+var.sqrt()   # is bad. Why?? object.method() does not work? (need sqrt to be implemented as sqrt(self) ??) or is it linked with the way I imported numpy?
 ```
