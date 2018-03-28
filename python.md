@@ -168,6 +168,26 @@ mean=np.zeros(***.shape) # some primitive type : list has no attribute "shape".
 # sort
 data1=data[data[:,1].argsort()] # sort by data's 2nd colon and return a 2darray
 
+# change of coordinates
+# original (coordinate x): x[0]   0 |---------> 1   r[-1]
+# objectif (coordinate r): r[-1]  1 <---------| 0   r[0]
+
+# x = 1-r => r = -x+1    BUT!!! It's not true in python !!!
+# f(r) = f(1-x)
+# explanation :
+
+# x is an uniform serie from 0 to 1
+#    math(but not true)  python               or just look at x[0]
+# or x   = [0, 1]        [0,  1]                 x[0] = 0
+#   -x   = [-1,0]        [0, -1]                -x[0] = -0 = 0
+# r=-x+1 = [0, 1]        [1,  0]           r[0]=-x[0] + 1 = 1     What we are expecting is r[0]=0 !
+# r=r[::-1]              [0,  1]
+
+# conclusion : an interval is not a array. The convention is
+#              set to [a,b] where a =< b in the sense of intervals
+#  => interval [0, -1] doesn't exist it changes automatically to [-1, 0] 
+#              换元仅仅需要一一对应的变换
+
 # sqrt
 # var is a numpy array
 import numpy as np
