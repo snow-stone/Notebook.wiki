@@ -137,6 +137,9 @@ $ file *.a         ar archive
 ## vim
 `ctrl + v` (visual block) -> use `cursor` (h j k l) to move and select a multi-line-block -> `s` (insert) -> input "#" -> Esc -> all select block is then replcaced by "#"
 
+## sublime text
+shift + mouse right = mode on to select multiple lines
+
 ## softs
 ### gdb
 ```cpp
