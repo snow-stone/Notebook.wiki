@@ -4,7 +4,7 @@
   - [Useful copy-paste commands](#useful-copy-paste-commands)
     - [easybuild](#easybuild)
     - [BASH](#bash)
-    - [vi](#vi)
+    - [vim](#vim)
   - [softs](#softs)
     - [gdb](#gdb)
     - [*.pdf : evince](#pdf-evince)
@@ -133,6 +133,9 @@ $ file *.so        shared object
 $ file executable  dynamically/statically linked
 $ file *.a         ar archive
 ```
+
+## vim
+`ctrl + v` (visual block) -> use `cursor` (h j k l) to move and select a multi-line-block -> `s` (insert) -> input "#" -> Esc -> all select block is then replcaced by "#"
 
 ## softs
 ### gdb
