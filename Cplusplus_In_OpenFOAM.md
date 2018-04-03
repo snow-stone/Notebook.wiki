@@ -19,6 +19,7 @@
 - [Class](#class)
   - [IOobject](#ioobject)
   - [turbulenceModel](#turbulencemodel)
+  - [option](#option)
 - [Utility](#utility)
   - [R](#r)
 - [Old Notes : cplusplus in OpenFOAM](#old-notes-cplusplus-in-openfoam)
@@ -28,6 +29,7 @@
   - [autoPtr](#autoptr)
   - [pTraits 封装 scalar label bool](#ptraits-scalar-label-bool)
 - [OpenFOAM研究博文集](#openfoam)
+
 
 
 
@@ -219,6 +221,50 @@ with incompressibility
 sigma = 2 * nu_ * D - p * I   
 When turbulent   
 sigma = 2 * nut_ * D - (p*) * I (nu_ -> nut_ and p -> p* and that's all !)   
+
+## option
+In fvOption dict, the name/object "fvOptions" is of type `optionList : public PtrList<option>`.
+```cpp
+// pimpleFoam 
+// ...
+  ==
+    fvOptions(U)      // optionList object called operator() and put the variable in parenthesis
+
+//...
+template<class Type>
+Foam::tmp<Foam::fvMatrix<Type> > Foam::fv::optionList::operator()
+(
+    GeometricField<Type, fvPatchField, volMesh>& fld
+)
+{
+    return this->operator()(fld, fld.name());    // called another operator()(two parameters after parenthsis)
+}
+
+//...
+//In which function we have
+option& source = this->operator[](i); // this is the Ptr pointing to a List of options. Now going through the whole list. operator[] usage : not the usual fvOptions[i] but fvOptions[](i)
+//...
+source.addSup(mtx, fieldI);           // down to the level of class option call addSup which is abstract virtual function -> by polymorphism -> for example pressureGradientExplicitSource::addSup(two parameters in parenthsis)
+```
+
+```cpp
+// pimpleFoam
+// ...
+fvOptions.constrain(UEqn);          // similar to operator()
+
+source.setValue(eqn, fieldI);       // get down to class option
+```
+
+```cpp
+// pimpleFoam
+// ...
+fvOptions.correct(U);               // similar to operator()
+
+source.correct(fld);                // get down to class option
+```
+
+Ref : [meanVelocityForce](http://caefn.com/openfoam/fvoptions-meanvelocityforce)
+
 
 # Utility
 ## R
