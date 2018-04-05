@@ -185,6 +185,11 @@ When encounter some complicated not very comprehensive errors, consider restart 
 
 
 # matplotlib
+## NOTE
+1. when plotting multiple figures : `plt.show()` can cause some fig BEFORE the current one not to have the proper axis label.   
+Explanation : plt is a global name meaning it is the same for all figures. Use it carefully. Actually I don't need it when using spyder <= figures just come out in console not pop out in another window.
+2. spyder cannot have animation as far as I know : [system monitor](https://matplotlib.org/gallery/specialty_plots/system_monitor.html). Need to run this without spyder.
+
 ## sources
 Resources from [Nicolas P. Rougier](http://www.labri.fr/perso/nrougier/teaching/matplotlib/)
 
