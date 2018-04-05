@@ -101,6 +101,8 @@ $ rm -r processor{0..3}/0.002865
 # rm directories under processor0, processor1, processor2, processor3 which is named 0.002865
 $ rm */XEq*-cellPoint_{p,U}.xy   
 # this is cool, delete files in any directory named as XEq*-cellPoint_p.xy or XEq*-cellPoint_U.xy
+$ rm -r processor*/2.[89]*
+# '2.8*' '2.9*'
 
 $ sort slice00.csv -n -t "," -k 22 -k 23 -o output 
 # sort file *.csv by colon 22 then by colon 23
