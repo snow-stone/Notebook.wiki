@@ -88,7 +88,27 @@ Not recommended. See [scotch may not be built by icc](https://www.cfd-online.com
 [Debug build](https://gitlab.mecaflu.ec-lyon.fr/hluo/openfoamNewtonian_CuveMelange/wikis/installation-and-setting-of-localinstall-2.3.x-on-newton)
 
 ## pyFoam build
-Before building pyFoam. Checked OpenFOAM/4.0-foss-2016b is dependant on Python/2.7.12-foss-2016b. So I install Python/2.7.12-foss-2016a only for pyFoam build. Note `$PYTHONPATH` needs to be taken care of because the defaut one is (`/home/hluo/.local/easybuild/software/EasyBuild/3.2.1/lib/python2.7/site-packages`) due to the python package for Easybuild (Easybuild is running all the time using python).
+Before building pyFoam. Checked OpenFOAM/4.0-foss-2016b is dependant on Python/2.7.12-foss-2016b. So I install Python/2.7.12-foss-2016a only for pyFoam build. Note `$PYTHONPATH` needs to be taken care of because the defaut one is (`$HOME/.local/easybuild/software/EasyBuild/3.2.1/lib/python2.7/site-packages`) due to the python package for Easybuild (Easybuild is running all the time using python).   
+
+Steps:
+```bash
+$ export PYTHONPATH=$HOME/.local/easybuild/software/Python/2.7.12-foss-2016a/lib/python2.7/site-packages:$PYTHONPATH
+$ python setup.py install --prefix=$HOME/.local/easybuild/software/Python/2.7.12-foss-2016a
+...
+
+# PyFoam-0.6.6-py2.7.egg is created at $HOME/.local/easybuild/software/Python/2.7.12-foss-2016a/lib/python2.7/site-packages
+# python scripts are put at $HOME/.local/easybuild/software/Python/2.7.12-foss-2016a/bin
+```
+
+### use pyFoam
+```bash
+$ module load Python/2.7.12-foss-2016a
+$ which python
+~/.local/easybuild/software/Python/2.7.12-foss-2016a/bin/python
+$ which pyFoamExecute.py 
+~/.local/easybuild/software/Python/2.7.12-foss-2016a/bin/pyFoamExecute.py
+
+```
 
 ## Debug
 [debug_openfoamwiki](https://openfoamwiki.net/index.php/HowTo_debugging)
