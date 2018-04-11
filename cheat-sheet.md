@@ -88,7 +88,7 @@ find . -name "*.[HC]" | xargs grep -sl "mesh.C()"
 ### easybuild
 `$ eb -S OpenFOAM` will return the matched string.  
 `$ eb -D OpenFOAM-2.3.1-foss-2015a.eb` will check the dependency. If there is error, check the packages and do the same for the dependant package. If still missing packages, create the *.eb missing if it does not exist and do `eb -D`. Until all packages missing have no error output on `eb -D`. At this stage, check the `eb -D OpenFOAM-2.3.1-foss-2015a.eb` and see if it will work.  
-`$ eb OpenFOAM-2.3.1-foss-2015a.eb -r` will lance the build using *.eb file at the robot search directory and look recursively for dependancies. Without `-r` may need to have already installed the packages.
+`$ eb OpenFOAM-2.3.1-foss-2015a.eb -r` will lance the build using *.eb file at the robot search directory and look recursively for dependancies. Without `-r` may need to have already installed the packages. Note : this `-r` need absolutely be put at the end of the command otherwise it won't work.
 
 ### BASH
 ```bash
