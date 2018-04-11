@@ -11,16 +11,15 @@
   - [simflow](#simflow)
   - [simscale](#simscale)
 - [OpenFOAM build](#openfoam-build)
-  - [Build with gcc](#build-with-gcc)
-  - [Build with icc](#build-with-icc)
-  - [Debug build](#debug-build)
-- [Debug](#debug)
-  - [Info](#info)
-  - [DebugSwitch](#debugswitch)
-  - [FullDebug](#fulldebug)
-  - [mpi configration [openfoam-installation](https://www.cfd-online.com/Forums/openfoam-installation/71741-pstream-library-error-parallel-mode.html)](#mpi-configration-openfoam-installationhttpswwwcfd-onlinecomforumsopenfoam-installation71741-pstream-library-error-parallel-modehtml)
+  - [Compiler](#compiler)
+    - [Build with gcc](#build-with-gcc)
+    - [Build with icc](#build-with-icc)
+  - [mpi](#mpi)
     - [for openmpi in system's environment](#for-openmpi-in-systems-environment)
     - [for openmpi in thirdParty](#for-openmpi-in-thirdparty)
+  - [Option Debug](#option-debug)
+    - [Full Debug](#full-debug)
+    - [DebugSwitch](#debugswitch)
 - [辅助使用 OpenFOAM](#openfoam)
   - [Eclispe](#eclispe)
   - [vim 部分关键词高亮+自动补全](#vim)
@@ -30,9 +29,6 @@
   - [SnappyHexMesh](#snappyhexmesh)
   - [Pointwise](#pointwise)
   - [checkMesh criteria](#checkmesh-criteria)
-
-
-
 
 
 
@@ -78,43 +74,14 @@ OS : windows linux
 Online version 
 
 ## OpenFOAM build
-### Build with gcc
+### Compiler
+#### Build with gcc
 Official instructions : [OpenFOAM_LinuxBuild](http://openfoamwiki.net/index.php/Installation/Linux)  
 Auxiliary scripts for compiling 3rd Party dependencies for OpenFOAM : [scripts4OpenFOAM3rdParty](https://github.com/wyldckat/scripts4OpenFOAM3rdParty)
-### Build with icc
+#### Build with icc
 Not recommended. See [scotch may not be built by icc](https://www.cfd-online.com/Forums/blogs/kindle/3323-scotch-may-not-built-icc.html)
-### Debug build 
-[Debug build](https://gitlab.mecaflu.ec-lyon.fr/hluo/openfoamNewtonian_CuveMelange/wikis/installation-and-setting-of-localinstall-2.3.x-on-newton)
-
-## Debug
-[debug_openfoamwiki](https://openfoamwiki.net/index.php/HowTo_debugging)
-### Info
-This is the most simple way to do while the disadvantage is that the source code need to be recompiled and once the debug is done you need to clean all Info you have added.
-### DebugSwitch   
-DebugSwitch level  
-1. Global `$WM_PROJECT_DIR/etc/controlDict`   
-2. Secondary `$HOME/.OpenFOAM/$WM_PROJECT_VERSION/controlDict`   
-3. Personal  `$case/system/controlDict`   
-Awkward that changing the global DebugSwitch/controDict dictionary (`$WM_PROJECT_DIR/etc/controDict`) on HPC that I am working on is not gonna work. But from OpenFOAM-2.3, the DebugSwitch can be overwritten in the local `system/controDict` file.   
-Good news: it can work both on Opt(defaut) and Debug mode(the following paragraph) of openfoam thus providing additional info for both modes.
-Advantage over the first one: You can turn off `these particular Info` by just switching to 0.
-```cpp
-// a particular Debug swith block
-if (debug)
-{
-...
-// often some Info<<
-}
-```
-### FullDebug
-Recompile all libraries with Debug flags on. This provides the most useful and detailed info. When running applications `print stack` will then output the exact line number instead of `?` and `??`.   
-Tools are      
-1. gdb    
-2. [gdbOF](https://openfoamwiki.net/index.php/Contrib_gdbOF).   
-3. Eclipse?
-4. Qt4?
-However when trying to print variable in gdb with ofLocal23xDebug -> `value has been optimized out`. May need to recompile with option `gcc -O0`. (However by verifying the log.Debug, it is compiled so) Could try a simple program first though to be sure.
-### mpi configration [openfoam-installation](https://www.cfd-online.com/Forums/openfoam-installation/71741-pstream-library-error-parallel-mode.html)
+### mpi
+[openfoam-installation](https://www.cfd-online.com/Forums/openfoam-installation/71741-pstream-library-error-parallel-mode.html)
 #### for openmpi in system's environment
 ```bash
 # $WM_PROJECT_DIR/etc/bashrc
@@ -128,6 +95,32 @@ $ export FOAM_MPI=openmpi-system
 $ export WM_MPLIB=OPENMPI
 # $WM_PROJECT_DIR/etc/config/settings.sh
 $ export FOAM_MPI=openmpi-1.6.5   # the very version in ThirdParty dir
+```
+### Option Debug
+[debug_openfoamwiki](https://openfoamwiki.net/index.php/HowTo_debugging)
+#### Full Debug
+Recompile all libraries with Debug flags on. This provides the most useful and detailed info. When running applications `print stack` will then output the exact line number instead of `?` and `??`.   
+Debug Tools are      
+1. gdb    
+2. [gdbOF](https://openfoamwiki.net/index.php/Contrib_gdbOF).   
+3. Eclipse?   
+4. Qt4?   
+However when trying to print variable in gdb with ofLocal23xDebug -> `value has been optimized out`. May need to recompile with option `gcc -O0`. (However by verifying the log.Debug, it is compiled so) Could try a simple program first though to be sure.
+#### DebugSwitch   
+DebugSwitch level  
+1. Global `$WM_PROJECT_DIR/etc/controlDict`   
+2. Secondary `$HOME/.OpenFOAM/$WM_PROJECT_VERSION/controlDict`   
+3. Personal  `$case/system/controlDict`   
+Awkward : changing the global DebugSwitch/controDict dictionary (`$WM_PROJECT_DIR/etc/controDict`) on HPC that I am working on is not gonna work. But from version OpenFOAM-2.3, the DebugSwitch `should be` overrided by the local `system/controDict` file.   
+Good news: it can work both on Opt(defaut) and Debug mode(the following paragraph) of openfoam thus providing additional info for both modes.
+Advantage over the full debug : You can turn off `these particular Info` by just switching to 0.
+```cpp
+// a particular Debug swith block
+if (debug)
+{
+...
+// often some Info<<
+}
 ```
 
 ## 辅助使用 OpenFOAM
