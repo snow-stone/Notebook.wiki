@@ -14,9 +14,12 @@
 - [ipython](#ipython)
   - [run a script](#run-a-script)
 - [spyder](#spyder)
+  - [print to pdf](#print-to-pdf)
 - [matplotlib](#matplotlib)
+  - [NOTE](#note)
   - [sources](#sources)
   - [trick](#trick)
+
 
 
 # sources
@@ -182,7 +185,8 @@ In [2]: print somevariable # to verify
 
 # spyder
 When encounter some complicated not very comprehensive errors, consider restart session for spyder. This worked for me one time on Error `TypeError: 'str' object is not callable`
-
+## print to pdf
+File -> Print -> Print to File (PDF) [So all syntax will be highlighted]
 
 # matplotlib
 ## NOTE
