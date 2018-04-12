@@ -13,6 +13,7 @@
   - [install and use module **Geodesics**](#install-and-use-module-geodesics)
 - [ipython](#ipython)
   - [run a script](#run-a-script)
+- [Anaconda](#anaconda)
 - [spyder](#spyder)
   - [print to pdf](#print-to-pdf)
 - [matplotlib](#matplotlib)
@@ -182,6 +183,15 @@ In [1]: run script.py
 # and it is interactive !
 In [2]: print somevariable # to verify
 ```
+
+# Anaconda
+```bash
+# List all packages and versions installed in active environment
+$ conda list
+# List the history of each change to the current environment
+$ conda list --revisions
+```
+
 
 # spyder
 When encounter some complicated not very comprehensive errors, consider restart session for spyder. This worked for me one time on Error `TypeError: 'str' object is not callable`
