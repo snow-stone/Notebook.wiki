@@ -54,7 +54,22 @@ Dictionaries can be created by placing a comma-separated list of key: value pair
 
 # MY NOTES
 ## keyword global
-Don't know how to use. Want to use this functionality taking **global parameters** like `sizeLabel` for plot in different modules.
+Want to use this functionality taking **global parameters** like `sizeLabel` for plot in different modules.   
+Solution1:   
+```python
+# In scripts using variable sizeLabel but never initialize it
+import settings # where in settings.py just put the simple "sizeLabel = 15"
+
+# replace every "sizeLabel" by "settings.sizeLabel"
+```
+Solution2:   
+```python
+# at the head of script
+sizeLabel = 15
+
+# functions          # whenever you want to use sizeLabel
+# main()             # just write "global sizeLabel" in the respective function !
+```
 
 ## system
 ```python
