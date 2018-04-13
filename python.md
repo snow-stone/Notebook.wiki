@@ -53,6 +53,11 @@ Dictionaries can be created by placing a comma-separated list of key: value pair
 
 
 # MY NOTES
+## \_\_main\_\_
+[what does if `"__name__"` == `"__main__"` do](https://stackoverflow.com/questions/419163/what-does-if-name-main-do)
+
+I assume that this is implying that even if you have commanded to execute some function in the module but when A is just importing the module and use let's-say other functions, using this `__main__` technique the script will **ignore the execution that you have written** only executing the ones that are used by A.
+
 ## keyword global
 Want to use this functionality taking **global parameters** like `sizeLabel` for plot in different modules.   
 Solution1:   
