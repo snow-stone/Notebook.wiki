@@ -159,7 +159,26 @@ import numpy as np
 np.sqrt(var) # is good
 var.sqrt()   # is bad. Why?? object.method() does not work? (need sqrt to be implemented as sqrt(self) ??) or is it linked with the way I imported numpy?
 ```
+## mpi4py
+```python
+$ which mpiexec
+~/bin/anaconda2/bin/mpiexec
 
+# mpi4py_test1.py
+from mpi4py import MPI
+comm = MPI.COMM_WORLD
+rank = MPI.COMM_WORLD.Get_rank()
+size = MPI.COMM_WORLD.Get_size() 
+print(size)
+#
+$ mpirun -n 4 python mpi4py_test1.py 
+4
+4
+4
+4
+
+
+```
 
 # debug
 ```bash
