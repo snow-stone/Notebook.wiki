@@ -9,3 +9,123 @@
 2. No times selected => `mkdir 100` (only a directory, no real data needed) => Cannot find file "points" in directory "polyMesh" in times 100 down to constant => cp -r some_where/polyMesh constant/polyMesh
 3. asking for system/fvSchemes and system/fvSolution
 4. `TurbulentKineticEnergy` running now with error of course because there's no real data in `100` or anywhere. But the task is completed in the sense that this is the minimum amount of file openfoam will ask for when a `simple but typical postProcessing program` is being executed.
+
+## mapfields
+粗网格往细网格映射(consistent)，可以先把细网格的时间目录删掉然后（就是耗时有点长）:
+```bash
+$ mapFields source_dir -consistent -sourceTime '105.4' -fields '(U p)'
+```
+
+## OF version LocalInstall-2.3.x on Newton
+ 
+### OpenFOAM output format
+Well, when I was swithing binary compressed to ascii uncompressed (Cuve64sism-output240) I wasn't getting any trouble from time step 2.1. Well, when doing the opposite (Cuve64sism_New0) I got job.42198.err. So I will take the data at 2.1 and continue to use binary compressed to be consistent.
+
+### functionObjects at runTime
+There must only be one functionObject in controDict and only one ! Made two functionObjects, one probe one at the end of controDict "karlman filter mean and forces" in which forces are good from the beginning (And U_KalmanFilterMean is also working). The one with probe (no name of dir is specified though in the dict, so maybe this is a mistake). But after modifying it the Hi_probes is not created. Move it in the body of the running functionObject body (the one with previous two), the Hi_probes is immediately created at runTime !  
+That one with `# include some dict` is not working. Try Maybe `#include` because normally there is no space before *include*
+
+### Constraint : Reconstruction and decomposition takes so long (As Satish indicated)
+Utility : *distributePar* (expecting to be able to run in parallel) is not good. Tried => errors. So use the standard *decomposePar* or *reconstructPar* (in serial)  
+Example : tutorial/pimpleFoam/channel395  
+Flag : -time (to specify time step), -lastTime (last time step), -force (remove processor* and redo the decomposePar), -fields (do not decompose the geometry/so leave the processor* dirs as they are. Just decompose the fields)
+Usage   :   
+```bash
+#don't need to define latestTime in controDict
+$ reconstructPar -latestTime [v]
+$ reconstructPar -time '20'  [v]
+$ reconstructPar -time '0:20' [v]
+$ decomposePar -force -latestTime [v]
+$ decomposePar -force -time '4:8' [v]
+$ decomposePar -fields -time '1' [v]
+```
+Or after -time we can specifiy time directory like this ':10,20,40:70,1000:'  
+
+For the Cuve case : It takes ~10 min for a 12-processor-case to be decomposed and ~7 min for 64-processor-case.
+Usage    :  
+```bash
+#-latestTime does not work
+$ decomposePar -force -time '0.04'
+$ reconstructPar -time '0.18'
+```
+### mapFields for averaging:  
+Utility : mapFields  
+Cuve case has blades or solids occupying space where there is no velocity. Satish applied mapFields to map the field data from the calculated case to a mesh without blades. So after mapping we will find out that where there was blades, the velocity will be zero.  
+Usage : **now only for serial run and I am testing if it works!!**  
+```bash
+$ mapFields thin/Cuve64sismC1/ -case Cuve_LMFA-SISM_noblades -noFunctionObjects -fields '(U)' -sourceTime latestTime > log.mapFields
+#for short
+$ mapFields $caseToBeMapped -case $obejectiveCase -noFunctionObjects -fields '(U)' -sourceTime latestTime > log.mapFields
+```
+If "-consistent" is added, then we will get error
+```bash
+$ mapFields thin/Cuve64sismC1/ -case Cuve_LMFA-SISM_noblades -sourceTime latestTime -consistent > log.mapFields
+
+
+--> FOAM FATAL ERROR: 
+Source patch rotwall_blade not found in target mesh. Available target patches are 
+7
+(
+fixwall_baffle
+fixwall_bottom
+fixwall_shaft
+fixwall_tank
+fixwall_top
+rotwall_hub
+rotwall_shaft
+)
+
+
+    From function Foam::meshToMesh::meshToMesh(const polyMesh&, const polyMesh&, const interpolationMethod&, bool)
+    in file meshToMeshInterpolation/meshToMesh/meshToMesh.C at line 468.
+
+FOAM exiting
+```
+Better submit the job via sbatch. For partition test, the memory for each cpu is by defaut 1GB which is not enough for this mapFields.  
+Solution : #SBATCH --mem-per-cpu=4000 to specify 4GB memory for each cpu.  
+How to check if the job is running and its status ?  
+Solution : when the job is running on for example newton-t-35, do `ssh newton-t-35` and `htop`. See that jobs are distributed by the `mpirun` to multiple `mapFields`.  
+
+Note: mapFields sourceDir -consistent may not work because of the existence of the time dir we are trying to map in the targetDir. OpenFOAM will just throw an Error
+```bash
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Source: "../OpenFOAM_setup" ""
+Target: "/home/hluo/Downloads/lesituu/channel_flow_data" "M2"
+
+Create databases as time
+Case   : ../OpenFOAM_setup
+nProcs : 1
+
+Source time: 95000
+Target time: 95000
+
+Create meshes
+
+Source mesh size: 135000	Target mesh size: 1080000
+
+
+Consistently creating and mapping fields for time 95000
+
+Creating mesh-to-mesh addressing for region0 and region0 regions using cellVolumeWeight
+    Overlap volume: 36
+Creating AMI between source patch bottomWall and target patch bottomWall using faceAreaWeightAMI
+    AMI: Creating addressing and weights between 2700 source faces and 10800 target faces
+    AMI: Patch source sum(weights) min/max/average = 1, 1, 1
+    AMI: Patch target sum(weights) min/max/average = 1, 1, 1
+Creating AMI between source patch topWall and target patch topWall using faceAreaWeightAMI
+    AMI: Creating addressing and weights between 2700 source faces and 10800 target faces
+    AMI: Patch source sum(weights) min/max/average = 1, 1, 1
+    AMI: Patch target sum(weights) min/max/average = 1, 1, 1
+    interpolating p       # actually in the process of the interpolation already. OOps ...
+
+
+--> FOAM FATAL IO ERROR: 
+size 135000 is not equal to the given value of 1080000  # telling you that size is not consistent and telling you which file is not consistent.
+
+file: /home/hluo/Downloads/lesituu/channel_flow_data/M2/95000/p from line 18 to line 135066.
+
+    From function Field<Type>::Field(const word& keyword, const dictionary&, const label)
+    in file /home/hluo/.local/easybuild/software/OpenFOAM/2.3.1-foss-2016a/OpenFOAM-2.3.1/src/OpenFOAM/lnInclude/Field.C at line 292.
+
+FOAM exiting
+```
