@@ -17,6 +17,10 @@ $ git push Notebook master
 
 $ git pull Notebook # get update from remote without cloning all
 $ git reset HEAD <file> # get file unstaged
+
+# 通过SHA来找相应commit
+$ git show a2c25061 # 记得得在相应的repository里面查找，全部信息包括diff
+$ git show a2c25061 --stat # 只显示commit信息，没大段diff
 ```
  
 ## Github
