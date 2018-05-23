@@ -1,3 +1,14 @@
+## Tips
+### controlDict
+可以在runTime把输出间隔改成(runTime;0.2s)<-(timeStep;20)
+### utility
+#### sample
+想要在controlDict里面实现对line sampling，能够做到但是无法控制输出间隔，默认每个时间步长都输出，这样数据量太大
+退而求其次用 sample -dict system/sampleDict 来做后处理
+#### probes
+probes可以跟controlDict独立，用`#include`即可
+写点的坐标不能加`+`号
+
 1. 使用fieldAverage时一定要小心，可能会override controlDict里面的输出间隔(每一步都输出就坑了)
 2. paraview 读OF流场的时候，读的是文件里面的name: 150.4/UMean 其中 UMean文件里 `object U_mean;` 在paraview里面便是 U_mean
 3. reconstructPar 是将 processor*/[timeDir] 所有时间“目录名”重组.即：将目录名写入到了重组后的`U`文件里`location`，而不是将原流场文件`U`中的`location`写入到重组的`U`对应的`location`中.简单的来说，如果输出时间出现奇葩的"150.39999999438047"而不是"150.4"时，修改decompose之后的目录名可以不仅可以使得时间目录们清爽，而且重组之后还会保持同样的目录名（不仅是目录名，这时流场文件会被认为是"local 150.4;"而被复制到重组的流场文件中了）
