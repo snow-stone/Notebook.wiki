@@ -149,6 +149,19 @@ $ file *.a         ar archive
 ```
 
 ## vim
+### hot key
+When editing mulitple files at the same time.
+```bash
+:bf            # Go to first file.
+:bl            # Go to last file
+:bn            # Go to next file.
+:bp            # Go to previous file.
+:bw            # Close file.
+```
+### plugin
+use pathagon to manage plugins like here [autocompleteOpenFOAM](https://bitbucket.org/shor-ty/vimextensionopenfoam)   
+How to install vim plugins?   
+Just put them under .vim/bundle
 ### multiple lines selection
 `ctrl + v` (visual block) -> use `cursor` (h j k l) to move and select a multi-line-block -> `s` (insert) -> input "#" -> Esc -> all select block is then replcaced by "#"
 ### git rid of `^M`
