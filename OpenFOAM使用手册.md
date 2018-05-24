@@ -1,3 +1,15 @@
+## wmake
+wmake 有时候对于也许嵌套比较深的代码modification就忽略掉了.因此我遇到了改OpenFOAM/db/functionObjects/IOOutputFilter/IOOutputFilter.C而试图wmake更新`lOpenFOAM`直接给我说up to date.   
+=>   
+删掉离代码最近的`*.o`此例为`rm OpenFOAM/Make/linux64GccDPOpt/global.o`，然后wmake.但这样还不够，要让utility sample重新链接一次`lOpenFOAM`，所以到utility的目录再wmake.这样sample里面关于`IOOutputFilter`的部分就被修改了.   
+小结：   
+1. 可执行二进制文件和库函数(`lOpenFOAM`)之间不是runTime链接，需要手动连接.   
+2. OpenFOAM把`lOpenFOAM`这个大型库分了好几个层级的好处是如果只改了一小部分代码，把相应的`*.o`删掉重编译就好.   
+
+问题来了，如何找到我改的代码对应`Make/linux64GccDPOpt`里面哪一个`*.o`呢？   
+=>   
+目前解决方法是：第一次动源码的时候输出信息里面有某个`*.o`被重新编译。但不知道这个是否靠谱。问题在于忘了怎么办……
+
 ## Tips
 ### controlDict
 可以在runTime把输出间隔改成(runTime;0.2s)<-(timeStep;20)
