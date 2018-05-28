@@ -12,6 +12,9 @@
     - [plugin](#plugin)
     - [multiple lines selection](#multiple-lines-selection)
     - [git rid of `^M`](#git-rid-of-m)
+  - [hexo](#hexo)
+    - [Usage](#usage)
+    - [theme](#theme)
   - [git](#git)
     - [Sources](#sources)
     - [Projects](#projects)
@@ -179,6 +182,9 @@ hexo clean # 清除缓存文件 (db.json) 和已生成的静态文件 (public)
 hexo g # 等于hexo generate # 生成静态文件   
 hexo s # 等于hexo server # 本地预览   
 hexo d # 等于hexo deploy # 部署
+
+### theme
+after changing the theme in _config.yml. Need to `hexo clean; hexo g; hexo d`
 
 
 ## git
