@@ -183,6 +183,8 @@ hexo clean # 清除缓存文件 (db.json) 和已生成的静态文件 (public)
 hexo g # 等于hexo generate # 生成静态文件   
 hexo s # 等于hexo server # 本地预览   
 hexo d # 等于hexo deploy # 部署 也就是 生成网页
+### theme
+after changing the theme in _config.yml. Need to `hexo clean; hexo g; hexo d`
 ### 静态文件在git备份后如何在另一台电脑pull形成新的hexo目录
 ```bash
 $ git clone hexoBackUpRepository
@@ -192,11 +194,14 @@ $ npm install
 $ npm install hexo-deployer-git
 $ hexo g
 $ hexo d
+
+# 然后发表出来的页面是空的，原因是themes里面next（我用的这个）是空的
+$ git clone https://github.com/iissnan/hexo-theme-next themes/next
+$ hexo g
+$ hexo d
+
+# 但是呢 hello world 页面被摆到了最近时间。。
 ```
-
-### theme
-after changing the theme in _config.yml. Need to `hexo clean; hexo g; hexo d`
-
 
 ## git
 ### Sources
