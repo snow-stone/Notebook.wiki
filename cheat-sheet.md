@@ -208,6 +208,7 @@ $ hexo g
 $ hexo d
 
 # 加上about页面，虽然*.md文件仍然保留了，但还是得再走一遍包括hexo new page "about"的流程
+# 也许是因为index.md是静态的，所以直接修改无用，非得重新创建，然后重新写about(注意可能会因为已经存在index.md而重命名为index-1.md)
 $ hexo new page "about"
 $ INFO  Created: ~/work/hexo/source/about/index.md # 在里面写点 about 的台词
 # 修改 themes/next/_config.yml 把 menu 里 about 前面的注释去掉
