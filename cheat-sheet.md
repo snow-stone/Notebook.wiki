@@ -202,6 +202,15 @@ $ hexo d
 
 # 但是呢 hello world 页面被摆到了最近时间。。
 
+$ rm sources/_post/hello-world.md
+$ hexo clean
+$ hexo g
+$ hexo d
+
+# 加上about页面
+$ hexo new page "about"
+$ INFO  Created: ~/work/hexo/source/about/index.md
+# 修改 themes/next/_config.yml 把 menu 里 about 前面的注释去掉
 $ hexo clean
 $ hexo g
 $ hexo d
