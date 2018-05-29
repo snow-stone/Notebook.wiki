@@ -14,6 +14,7 @@
     - [git rid of `^M`](#git-rid-of-m)
   - [hexo](#hexo)
     - [Usage](#usage)
+    - [静态文件在git备份后如何在另一台电脑pull形成新的hexo目录](#gitpullhexo)
     - [theme](#theme)
   - [git](#git)
     - [Sources](#sources)
@@ -181,7 +182,17 @@ hexo new [layout] <title> # 新建一篇文章。如果没有设置 layout 的�
 hexo clean # 清除缓存文件 (db.json) 和已生成的静态文件 (public)   
 hexo g # 等于hexo generate # 生成静态文件   
 hexo s # 等于hexo server # 本地预览   
-hexo d # 等于hexo deploy # 部署
+hexo d # 等于hexo deploy # 部署 也就是 生成网页
+### 静态文件在git备份后如何在另一台电脑pull形成新的hexo目录
+```bash
+$ git clone hexoBackUpRepository
+$ cd hexoBackUpRepositoryDir
+$ npm install hexo-cli -g
+$ npm install
+$ npm install hexo-deployer-git
+$ hexo g
+$ hexo d
+```
 
 ### theme
 after changing the theme in _config.yml. Need to `hexo clean; hexo g; hexo d`
