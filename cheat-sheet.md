@@ -176,14 +176,14 @@ Just put them under .vim/bundle
 `dos2unix fileName`
 
 ## hexo
-### Usage
+### 基本命令
 hexo init [folder] # 初始化一个网站。如果没有设置 folder ，Hexo 默认在目前的文件夹建立网站   
 hexo new [layout] <title> # 新建一篇文章。如果没有设置 layout 的话，默认使用 _config.yml 中的 default_layout 参数代替。如果标题包含空格的话，请使用引号括起来   
 hexo clean # 清除缓存文件 (db.json) 和已生成的静态文件 (public)   
 hexo g # 等于hexo generate # 生成静态文件   
 hexo s # 等于hexo server # 本地预览   
 hexo d # 等于hexo deploy # 部署 也就是 生成网页
-### theme
+### 主题
 after changing the theme in _config.yml. Need to `hexo clean; hexo g; hexo d`
 ### 静态文件在git备份后如何在另一台电脑pull形成新的hexo目录
 ```bash
@@ -215,6 +215,18 @@ $ INFO  Created: ~/work/hexo/source/about/index.md # 在里面写点 about 的�
 $ hexo clean
 $ hexo g
 $ hexo d
+```
+### 典型工作流
+```bash
+# 跟hexo同步
+$ git pull hexoBackUpRepository
+# 写博客......写好了预览过了准备定稿
+$ hexo g -d  # 通过 git push 到了username.github.io
+# ...
+# 更新备份的静态文件到hexo
+$ git add .
+$ git commit ...
+$ git push hexo master
 ```
 
 ## git
