@@ -201,6 +201,10 @@ $ hexo g
 $ hexo d
 
 # 但是呢 hello world 页面被摆到了最近时间。。
+
+$ hexo clean
+$ hexo g
+$ hexo d
 ```
 
 ## git
