@@ -207,9 +207,9 @@ $ hexo clean
 $ hexo g
 $ hexo d
 
-# 加上about页面
+# 加上about页面，虽然*.md文件仍然保留了，但还是得再走一遍包括hexo new page "about"的流程
 $ hexo new page "about"
-$ INFO  Created: ~/work/hexo/source/about/index.md
+$ INFO  Created: ~/work/hexo/source/about/index.md # 在里面写点 about 的台词
 # 修改 themes/next/_config.yml 把 menu 里 about 前面的注释去掉
 $ hexo clean
 $ hexo g
