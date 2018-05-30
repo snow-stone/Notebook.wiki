@@ -203,7 +203,7 @@ $ hexo d
 # 但是呢 hello world 页面被摆到了最近时间。。
 
 $ rm sources/_post/hello-world.md
-$ hexo clean
+$ hexo clean # 重要
 $ hexo g
 $ hexo d
 
