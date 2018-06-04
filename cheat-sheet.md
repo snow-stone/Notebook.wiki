@@ -185,6 +185,19 @@ hexo s # 等于hexo server # 本地预览
 hexo d # 等于hexo deploy # 部署 也就是 生成网页
 ### 主题
 after changing the theme in _config.yml. Need to `hexo clean; hexo g; hexo d`
+### 图片引用
+#### 插件和配置
+npm install https://github.com/CodeFalling/hexo-asset-image --save
+一个`hexo new`对应一个同名图片目录，在`_config.yml`中配置`post_asset_folder: true`，这样在`hexo new`初始化的同时目录也生成了
+#### 步骤
+```bash
+# 1
+$ hexo new post_name
+# 2
+# put my *jpg to _posts/post_name/image.jpg
+# 3
+# on post_name.md 插入 ![](image.jpg)
+```
 ### 静态文件在git备份后如何在另一台电脑pull形成新的hexo目录
 ```bash
 $ git clone hexoBackUpRepository
