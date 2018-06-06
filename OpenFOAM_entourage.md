@@ -213,7 +213,7 @@ inp_copy.ShallowCopy(input)
 inp_copy.UnRegister(None)
 
 transf = vtk.vtkTransform()
-transf.RotateX(90)
+transf.RotateX(90)              ## well, how is the cylinder pointing? What does this rotaion mean?
 cyl = vtk.vtkCylinder()
 cyl.SetCenter(0,0,0)
 cyl.SetRadius(0.002)
