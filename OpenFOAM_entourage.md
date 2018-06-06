@@ -6,6 +6,12 @@
     - [start snappying](#start-snappying)
 - [Postprocessing](#postprocessing)
   - [paraview](#paraview)
+    - [some 'hidden' buttons](#some-hidden-buttons)
+    - [cylindrical cut](#cylindrical-cut)
+      - [Solution0 straight forward clip](#solution0-straight-forward-clip)
+      - [Solution1 calculator and Contour](#solution1-calculator-and-contour)
+      - [Solution2 prgramming a clipper](#solution2-prgramming-a-clipper)
+
 
 # Preprocessing
 ## snappyHexMesh workflow
@@ -190,6 +196,34 @@ $ tree
 1. The button `Decompose polyhedra`   
 In "Properties" there is a search panel at the right of which there is a gear for "toggle advanced properties" for example "Decompose polyhedra".
 ### cylindrical cut
-Not straight forward but it works
+#### Solution0 straight forward clip
+1. clip - clip Type : cylinder !
+#### Solution1 calculator and Contour
 1. calculator - calculating scalar field R (attribute mode `Point Data`) using `Point Data` coordsX and coordsY for example : R=sqrt(x^2+y^2).
 2. Filter contour - Contour By `R`
+#### Solution2 prgramming a clipper
+1. Filter - alphabet - programmable filter (paraview version > 3)
+2. 
+```python
+import vtk
+
+input = self.GetInputDataObject(0, 0)
+inp_copy = input.NewInstance()
+inp_copy.ShallowCopy(input)
+inp_copy.UnRegister(None)
+
+transf = vtk.vtkTransform()
+transf.RotateX(90)
+cyl = vtk.vtkCylinder()
+cyl.SetCenter(0,0,0)
+cyl.SetRadius(0.002)
+cyl.SetTransform(transf)
+
+clipper = vtk.vtkClipDataSet()
+clipper.SetClipFunction(cyl)
+clipper.SetInputData(inp_copy)
+#clipper.InsideOutOn()          ## inside out or not !
+clipper.Update()
+
+self.GetOutputDataObject(0).ShallowCopy(clipper.GetOutputDataObject(0))
+```
