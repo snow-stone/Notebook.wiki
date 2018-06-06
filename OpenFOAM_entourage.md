@@ -186,5 +186,10 @@ $ tree
 
 # Postprocessing
 ## paraview
+### some 'hidden' buttons
 1. The button `Decompose polyhedra`   
 In "Properties" there is a search panel at the right of which there is a gear for "toggle advanced properties" for example "Decompose polyhedra".
+### cylindrical cut
+Not straight forward but it works
+1. calculator - calculating scalar field R (attribute mode `Point Data`) using `Point Data` coordsX and coordsY for example : R=sqrt(x^2+y^2).
+2. Filter contour - Contour By `R`
