@@ -227,3 +227,4 @@ clipper.Update()
 
 self.GetOutputDataObject(0).ShallowCopy(clipper.GetOutputDataObject(0))
 ```
+Python sources from [this thread](https://www.cfd-online.com/Forums/openfoam-paraview/117815-paraview-slice-type-cylinder.html) will throw some error but [this one](https://www.cfd-online.com/Forums/paraview/155354-clip-filter-type-cylinder.html) corrects previous error and runs perfectly (which is exactly what is posted above).
