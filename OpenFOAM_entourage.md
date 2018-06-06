@@ -213,7 +213,9 @@ inp_copy.ShallowCopy(input)
 inp_copy.UnRegister(None)
 
 transf = vtk.vtkTransform()
-transf.RotateX(90)              ## well, how is the cylinder pointing? What does this rotaion mean?
+transf.RotateX(90)              ## try method0 you will find when creating `cylinder clipper`
+                                ## the cylinder is pointing (0 1 0). And it is the same here
+                                ## Rotate positive around axis X (0 1 0) => (0 0 1) which is what I wanted
 cyl = vtk.vtkCylinder()
 cyl.SetCenter(0,0,0)
 cyl.SetRadius(0.002)
