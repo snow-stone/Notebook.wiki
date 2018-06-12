@@ -157,6 +157,12 @@ $ file *.a         ar archive
 ```
 
 ## vim
+### cheat sheet
+```bash
+# replace all lines contains "string". Not containing use g!. "string" can also be regular expressions
+:g/string/d
+
+```
 ### hot key
 When editing mulitple files at the same time.
 ```bash
