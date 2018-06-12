@@ -7,6 +7,7 @@
 - [Postprocessing](#postprocessing)
   - [paraview](#paraview)
     - [some 'hidden' buttons](#some-hidden-buttons)
+    - [PVblockMeshReader](#pvblockmeshreader)
     - [cylindrical cut](#cylindrical-cut)
       - [Solution0 straight forward clip](#solution0-straight-forward-clip)
       - [Solution1 calculator and Contour](#solution1-calculator-and-contour)
@@ -195,6 +196,8 @@ $ tree
 ### some 'hidden' buttons
 1. The button `Decompose polyhedra`   
 In "Properties" there is a search panel at the right of which there is a gear for "toggle advanced properties" for example "Decompose polyhedra".
+### PVblockMeshReader
+`paraFoam -block` will only read the `blockMeshDict` even if there are errors. But... fail to compile `paraFoam`
 ### cylindrical cut
 #### Solution0 straight forward clip
 1. clip - clip Type : cylinder !
