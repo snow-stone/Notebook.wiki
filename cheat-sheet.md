@@ -159,9 +159,14 @@ $ file *.a         ar archive
 ## vim
 ### cheat sheet
 ```bash
-# replace all lines contains "string". Not containing use g!. "string" can also be regular expressions
+$ replace all lines contains "string". Not containing use g!. "string" can also be regular expressions
 :g/string/d
 
+# find in cases the folder "system" (only at level 1) then find "fvOptions" under "system". All above
+# results serving as input for grep
+$ find . -maxdepth 1 -type f -name 'system' | find -iname 'fvOptions' | xargs grep -rn 'userConstantExplicitPGradForce'
+# this will do also
+$ find . -maxdepth 1 -type f -name 'system' | xargs find -iname 'fvOptions' | xargs grep -rn 'userConstantExplicitPGradForce'
 ```
 ### hot key
 When editing mulitple files at the same time.
