@@ -162,6 +162,7 @@ $ file *.a         ar archive
 $ replace all lines contains "string". Not containing use g!. "string" can also be regular expressions
 :g/string/d
 
+### this may be not right....
 # find in cases the folder "system" (only at level 1) then find "fvOptions" under "system". All above
 # results serving as input for grep
 $ find . -maxdepth 1 -type f -name 'system' | find -iname 'fvOptions' | xargs grep -rn 'userConstantExplicitPGradForce'
