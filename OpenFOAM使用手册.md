@@ -1,3 +1,7 @@
+## foamToVTK
+Useful for first-topoSet-then-paraview   
+output format is like `*_1.vtk` or `_2000.vtk` where the number is the time step number
+
 ## wmake
 wmake 有时候对于也许嵌套比较深的代码modification就忽略掉了.因此我遇到了改OpenFOAM/db/functionObjects/IOOutputFilter/IOOutputFilter.C而试图wmake更新`lOpenFOAM`直接给我说up to date.   
 =>   
