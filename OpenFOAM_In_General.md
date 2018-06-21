@@ -44,7 +44,9 @@
 9. Github wyldckat (utilities, OpenFOAM-ibm... ) [wyldckat](https://github.com/wyldckat)
 10. Forum : [cfd-china](http://www.cfd-china.com/categories?loggedin)  [CFDpedia](http://dyfluid.com/CFDpedia.html)
 11. [OpenFOAM training archive](http://caelinux.org/wiki/index.php/Doc:OpenFOAM)
-12. [OpenFOAM_Workshops](https://sourceforge.net/projects/openfoam-extend/files/OpenFOAM_Workshops/) 
+12. [OpenFOAM_Workshops](https://sourceforge.net/projects/openfoam-extend/files/OpenFOAM_Workshops/)
+13. [智能指针 tmp RTS 中文解释](https://marinecfd.xyz/post/) 
+14. [objectRegistry中文翻译](https://blog.csdn.net/xxyhjy/article/details/21280137)
 
 ## Usage tips
 1. Remember to do `source $FOAM_BASH` instead of `bash $FOAM_BASH`. **It's different !** This is found while testing easybuild's OpenFOAM builds.
