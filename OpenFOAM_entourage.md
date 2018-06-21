@@ -208,6 +208,7 @@ $ tree
 In "Properties" there is a search panel at the right of which there is a gear for "toggle advanced properties" for example "Decompose polyhedra".
 ### PVblockMeshReader
 `paraFoam -block` will only read the `blockMeshDict` even if there are errors. But... fail to compile `paraFoam`
+2. To mesure distance ： Sources - Ruler
 ### cylindrical cut
 #### Solution0 straight forward clip
 1. clip - clip Type : cylinder !
