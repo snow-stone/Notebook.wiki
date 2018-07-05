@@ -13,6 +13,20 @@ wmake 有时候对于也许嵌套比较深的代码modification就忽略掉了.�
 问题来了，如何找到我改的代码对应`Make/linux64GccDPOpt`里面哪一个`*.o`呢？   
 =>   
 目前解决方法是：第一次动源码的时候输出信息里面有某个`*.o`被重新编译。但不知道这个是否靠谱。问题在于忘了怎么办……
+### Make/options
+Make/options里面允许使用变量
+```bash
+LIB_USER_SRC=/home/$USER/OpenFOAM/$USER-2.3.1/src
+EXE_INC = \
+    -I$(LIB_SRC)/finiteVolume/lnInclude  \
+    -I$(LIB_SRC)/meshTools/lnInclude \
+    -I$(LIB_USER_SRC)/viscoelastic/viscoelasticFluidFoam-1.0-OpenFOAM-2.1.x/src/transportModels/viscoelastic/lnInclude
+
+EXE_LIBS = \
+    -lfiniteVolume \
+    -lmeshTools \
+    -L$(WM_PROJECT_USER_DIR)/platforms/$(WM_OPTIONS)/lib -lviscoelasticTransportModels
+```
 
 ## Tips
 ### controlDict
