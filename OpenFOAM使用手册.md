@@ -13,6 +13,12 @@ wmake 有时候对于也许嵌套比较深的代码modification就忽略掉了.�
 问题来了，如何找到我改的代码对应`Make/linux64GccDPOpt`里面哪一个`*.o`呢？   
 =>   
 目前解决方法是：第一次动源码的时候输出信息里面有某个`*.o`被重新编译。但不知道这个是否靠谱。问题在于忘了怎么办……
+### 使用说明
+```bash
+  lib               build statically linked archive lib (.a)   
+  libo              build statically linked lib (.o)   
+  libso             build dynamically linked lib (.so)
+```
 ### Make/options
 Make/options里面允许使用变量
 ```bash
