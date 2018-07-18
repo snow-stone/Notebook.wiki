@@ -12,10 +12,6 @@
     - [plugin](#plugin)
     - [multiple lines selection](#multiple-lines-selection)
     - [git rid of `^M`](#git-rid-of-m)
-  - [hexo](#hexo)
-    - [Usage](#usage)
-    - [静态文件在git备份后如何在另一台电脑pull形成新的hexo目录](#gitpullhexo)
-    - [theme](#theme)
   - [git](#git)
     - [Sources](#sources)
     - [Projects](#projects)
@@ -187,72 +183,7 @@ Just put them under .vim/bundle
 ### git rid of `^M`
 `dos2unix fileName`
 
-## hexo
-### 基本命令
-hexo init [folder] # 初始化一个网站。如果没有设置 folder ，Hexo 默认在目前的文件夹建立网站   
-hexo new [layout] <title> # 新建一篇文章。如果没有设置 layout 的话，默认使用 _config.yml 中的 default_layout 参数代替。如果标题包含空格的话，请使用引号括起来   
-hexo clean # 清除缓存文件 (db.json) 和已生成的静态文件 (public)   
-hexo g # 等于hexo generate # 生成静态文件   
-hexo s # 等于hexo server # 本地预览   
-hexo d # 等于hexo deploy # 部署 也就是 生成网页
-### 主题
-after changing the theme in _config.yml. Need to `hexo clean; hexo g; hexo d`
-### 图片引用
-#### 插件和配置
-npm install https://github.com/CodeFalling/hexo-asset-image --save
-一个`hexo new`对应一个同名图片目录，在`_config.yml`中配置`post_asset_folder: true`，这样在`hexo new`初始化的同时目录也生成了
-#### 步骤
-```bash
-# 1
-$ hexo new post_name
-# 2
-# put my *jpg to _posts/post_name/image.jpg
-# 3
-# on post_name.md 插入 ![](image.jpg)
-```
-### 静态文件在git备份后如何在另一台电脑pull形成新的hexo目录
-```bash
-$ git clone hexoBackUpRepository
-$ cd hexoBackUpRepositoryDir
-$ npm install hexo-cli -g
-$ npm install
-$ npm install hexo-deployer-git
-$ hexo g
-$ hexo d
 
-# 然后发表出来的页面是空的，原因是themes里面next（我用的这个）是空的
-$ git clone https://github.com/iissnan/hexo-theme-next themes/next
-$ hexo g
-$ hexo d
-
-# 但是呢 hello world 页面被摆到了最近时间。。
-
-$ rm sources/_post/hello-world.md
-$ hexo clean # 重要
-$ hexo g
-$ hexo d
-
-# 加上about页面，虽然*.md文件仍然保留了，但还是得再走一遍包括hexo new page "about"的流程
-# 也许是因为index.md是静态的，所以直接修改无用，非得重新创建，然后重新写about(注意可能会因为已经存在index.md而重命名为index-1.md)
-$ hexo new page "about"
-$ INFO  Created: ~/work/hexo/source/about/index.md # 在里面写点 about 的台词
-# 修改 themes/next/_config.yml 把 menu 里 about 前面的注释去掉
-$ hexo clean
-$ hexo g
-$ hexo d
-```
-### 典型工作流
-```bash
-# 跟hexo同步
-$ git pull hexoBackUpRepository
-# 写博客......写好了预览过了准备定稿
-$ hexo g -d  # 通过 git push 到了username.github.io
-# ...
-# 更新备份的静态文件到hexo
-$ git add .
-$ git commit ...
-$ git push hexo master
-```
 
 ## git
 ### Sources
