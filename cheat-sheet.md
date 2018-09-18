@@ -96,6 +96,9 @@ find . -name "*.[HC]" | xargs grep -sl "mesh.C()"
 
 ### BASH
 ```bash
+# check for all jobs including "nohup"
+$ ps -eaf | grep $USER
+
 $ nvidia-smi
 # check for graphic card status
 # both Xorg and gnome-shell stores for cache (computer has already run for many days). After rebooting, there will be much less.
