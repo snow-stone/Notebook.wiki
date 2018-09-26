@@ -118,6 +118,8 @@ $ rsync --dry-run -av --progress sourcefolder /destinationfolder --exclude thefo
 # test and let you see the output
 $ rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
 # execution
+$ rsync -av occigen:$remote/{0.165,0.18,0.195,0.21,0.225} .
+# rsync multiple files at one line, passwd input only once
 
 $ mkdir processor{0..11}
 $ rm -r processor{0..3}/0.002865 
