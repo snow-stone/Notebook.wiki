@@ -6,12 +6,10 @@
   - [Useful copy-paste commands](#useful-copy-paste-commands)
     - [openfoam](#openfoam)
     - [easybuild](#easybuild)
-    - [BASH](#bash)
   - [vim](#vim)
+    - [cheat sheet](#cheat-sheet)
     - [hot key](#hot-key)
     - [plugin](#plugin)
-    - [multiple lines selection](#multiple-lines-selection)
-    - [git rid of `^M`](#git-rid-of-m)
   - [git](#git)
     - [Sources](#sources)
     - [Projects](#projects)
@@ -63,6 +61,7 @@
 
 
 
+
 # OS linux
 
 ## jobs
@@ -96,68 +95,6 @@ find . -name "*.[HC]" | xargs grep -sl "mesh.C()"
 `$ eb -D OpenFOAM-2.3.1-foss-2015a.eb` will check the dependency. If there is error, check the packages and do the same for the dependant package. If still missing packages, create the *.eb missing if it does not exist and do `eb -D`. Until all packages missing have no error output on `eb -D`. At this stage, check the `eb -D OpenFOAM-2.3.1-foss-2015a.eb` and see if it will work.  
 `$ eb OpenFOAM-2.3.1-foss-2015a.eb -r` will lance the build using *.eb file at the robot search directory and look recursively for dependancies. Without `-r` may need to have already installed the packages. Note : this `-r` need absolutely be put at the end of the command otherwise it won't work.
 
-### BASH
-```bash
-# check for all jobs including "nohup"
-$ ps -eaf | grep $USER
-
-$ nvidia-smi
-# check for graphic card status
-# both Xorg and gnome-shell stores for cache (computer has already run for many days). After rebooting, there will be much less.
-
-$ find . -maxdepth 2 -name 'job.72283.*'
-# Actually this will find ./xxx/job.72283.* (-maxdepth 2) if they exist.
-
-# To get a pretty print of columns 
-$ column -t someFile (From some package named bsdmainutils)
-
-# To have a nice print of $LD_LIBRARY_PATH
-$ echo $LD_LIBRARY_PATH  | cut -d: --output-delimiter=$'\n' -f1-
-
-$ rsync --dry-run -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
-# test and let you see the output
-$ rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
-# execution
-$ rsync -av occigen:$remote/{0.165,0.18,0.195,0.21,0.225} .
-# rsync multiple files at one line, passwd input only once
-
-$ mkdir processor{0..11}
-$ rm -r processor{0..3}/0.002865 
-# rm directories under processor0, processor1, processor2, processor3 which is named 0.002865
-$ rm */XEq*-cellPoint_{p,U}.xy   
-# this is cool, delete files in any directory named as XEq*-cellPoint_p.xy or XEq*-cellPoint_U.xy
-$ rm -r processor*/2.[89]*
-# '2.8*' '2.9*'
-
-$ sort slice00.csv -n -t "," -k 22 -k 23 -o output 
-# sort file *.csv by colon 22 then by colon 23
-
-$ find . -type d | grep "2.3625" 
-# find directories in . and grep the str (**fast**)
-$ find . -type d -name '2.365' -print 
-# (**slower**) but only will not produce results of sub directory of '2.365' as the previous one did.
-
-$ find . -maxdepth 1 -type d -print | wc -l 
-# counts for the number of directories including it self "." This also counts the hidden directories prefixed by '.'. This is actually a count for "newlines" because wc -l counts for newlines and -print produces output separated by newlines. Changing -print to -print0 which will separates output by null, then there will be no newline and wc -l will always give 0 as result.
-
-$ find . -type f -name 'plotoverline.*.csv' -delete 
-# find file matching pattern then delete them.
-$ foamListTimes -noZero | xargs rm -r 
-# xargs just takes the ouput from the pipe then make it input of its following command
-$ find somedir -type d -exec chmod 775 {} \;  
-# find in somedir all subdirectories and chmod to defaut 775
-
-$ cp -r css images js backups ar/  # copy folders into folder ar
-$ cp -r css/ images/ js/ backups/ ar/ # copy contents into folder ar 
-# win10 bash ?!
-
-$ chmod -R 755 somedir  
-# this will change subdirectories and files ! Which is normally not GOOD. You don't want to have files all green/executable.
-
-$ file *.so        shared object
-$ file executable  dynamically/statically linked
-$ file *.a         ar archive
-```
 
 ## vim
 ### cheat sheet
@@ -185,10 +122,6 @@ When editing mulitple files at the same time.
 use pathagon to manage plugins like here [autocompleteOpenFOAM](https://bitbucket.org/shor-ty/vimextensionopenfoam)   
 How to install vim plugins?   
 Just put them under .vim/bundle
-### multiple lines selection
-`ctrl + v` (visual block) -> use `cursor` (h j k l) to move and select a multi-line-block -> `s` (insert) -> input "#" -> Esc -> all select block is then replcaced by "#"
-### git rid of `^M`
-`dos2unix fileName`
 
 
 
