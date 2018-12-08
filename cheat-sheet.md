@@ -38,7 +38,6 @@
     - [How to find the package name which will correspond to the need?](#how-to-find-the-package-name-which-will-correspond-to-the-need)
     - [check what is in the package](#check-what-is-in-the-package)
     - [Ubuntu equivalence](#ubuntu-equivalence)
-  - [Set Hexo blog on zaurak](#set-hexo-blog-on-zaurak)
   - [manage job](#manage-job)
     - [find the working dir corresponding to some process ID](#find-the-working-dir-corresponding-to-some-process-id)
     - [Use screen](#use-screen)
@@ -340,18 +339,6 @@ Provides    : libXss.so.1`
 ### Ubuntu equivalence
 equivalence to `yum history`. Check the file `/var/log/apt/history.log and /var/log/dpkg.log`  
 equivalence to `repoquery -l packageName` there is `dpkg -L packageName`
-
-
-
-## Set Hexo blog on zaurak
-1. get the ssh key authentication from zaurak
-2. $ wget -qO- https://raw.github.com/creationix/nvm/master/install.sh | sh
-3. $ nvm install stable
-4. $ npm install -g hexo-cli
-5. $ hexo init
-6. $ hexo clean
-7. $ hexo g
-8. $ hexo d
 
 ## manage job
 ### find the working dir corresponding to some process ID
